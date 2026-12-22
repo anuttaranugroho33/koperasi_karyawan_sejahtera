@@ -44,9 +44,9 @@ var getData = window.getData;
 var saveData = window.saveData;
 
 // ==========================================
-// Single-Tenant Config (Koperasi Karyawan Sejahtera)
+// Single-Tenant Config (Koperasi Konsumen Karyawan APP Abadi)
 // ==========================================
-window.getDefaultCoopName = () => 'Koperasi Karyawan Sejahtera';
+window.getDefaultCoopName = () => 'Koperasi Konsumen Karyawan APP Abadi';
 
 // ==========================================
 // API Helper Functions (Terpusat & Single-Tenant)
@@ -555,7 +555,7 @@ try {
 // Dynamic Branding & Document Title Updater
 // ==========================================
 (function initDynamicBranding() {
-    const defaultCoopName = 'Koperasi Karyawan Sejahtera';
+    const defaultCoopName = 'Koperasi Konsumen Karyawan APP Abadi';
     window.getDefaultCoopName = () => defaultCoopName;
 
     window.applyCoopBrandElements = (brandName) => {
@@ -580,7 +580,7 @@ try {
         const liveName = window.KKMP_BRANDING && window.KKMP_BRANDING.nama_koperasi;
         const brandSpan = document.querySelector('.sidebar-brand span');
         if (brandSpan && !liveName) {
-            brandSpan.innerHTML = `KOPKAR <span class="text-danger">SEJAHTERA</span>`;
+            brandSpan.innerHTML = `KOPKAR <span class="text-danger">APP ABADI</span>`;
         }
         window.applyCoopBrandElements(liveName || window.getDefaultCoopName());
 

@@ -200,7 +200,7 @@ try {
         $settings = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
 
         if (empty($settings['nama_koperasi'])) {
-            $settings['nama_koperasi'] = 'Koperasi Karyawan Sejahtera';
+            $settings['nama_koperasi'] = 'Koperasi Konsumen Karyawan APP Abadi';
         }
 
         echo json_encode([

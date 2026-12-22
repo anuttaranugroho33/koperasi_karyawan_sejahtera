@@ -316,7 +316,7 @@ INSERT INTO `users` (`username`, `password`, `role`) VALUES
 
 -- Default Settings
 INSERT INTO `settings` (`setting_key`, `setting_value`) VALUES
-('nama_koperasi', 'Koperasi Karyawan Sejahtera'),
+('nama_koperasi', 'Koperasi Konsumen Karyawan APP Abadi'),
 ('alamat', ''),
 ('telepon', ''),
 ('logo', ''),

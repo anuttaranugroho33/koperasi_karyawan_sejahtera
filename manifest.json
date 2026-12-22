@@ -1,7 +1,7 @@
 {
-  "name": "Koperasi Karyawan Sejahtera",
-  "short_name": "KKS App",
-  "description": "Sistem Kasir Digital POS, Simpan Pinjam & Portal Anggota Koperasi Karyawan Sejahtera",
+  "name": "Koperasi Konsumen Karyawan APP Abadi",
+  "short_name": "Koperasi APP Abadi",
+  "description": "Sistem Kasir Digital POS, Simpan Pinjam & Portal Anggota Koperasi Konsumen Karyawan APP Abadi",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#ffffff",

@@ -23,7 +23,7 @@ if ($method === 'GET') {
             $stmt = $pdo->query("SELECT setting_key, setting_value FROM settings WHERE setting_key IN ('nama_koperasi', 'logo', 'telepon')");
             $settings = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
             if (empty($settings['nama_koperasi'])) {
-                $settings['nama_koperasi'] = 'Koperasi Karyawan Sejahtera';
+                $settings['nama_koperasi'] = 'Koperasi Konsumen Karyawan APP Abadi';
             }
             if (!isset($settings['telepon'])) {
                 $settings['telepon'] = '';

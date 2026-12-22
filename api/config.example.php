@@ -1,5 +1,5 @@
 <?php
-// api/config.php - Konfigurasi Database Single-Tenant (Koperasi Karyawan Sejahtera)
+// api/config.php - Konfigurasi Database Single-Tenant (Koperasi Konsumen Karyawan APP Abadi)
 // Salin file ini menjadi api/config.php dan sesuaikan kredensial MySQL Anda.
 
 date_default_timezone_set('Asia/Jakarta');
