@@ -1,0 +1,724 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKMP Koperasi - Pengaturan Sistem</title>
+    <!-- Open Graph / WhatsApp / Facebook / Telegram Meta Tags -->
+    <meta name="description" content="Konfigurasi Profil Koperasi, Pengguna, dan Backup Database KKMP.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KKMP Koperasi Kelurahan Merah Putih">
+    <meta property="og:title" content="KKMP Koperasi - Pengaturan Sistem">
+    <meta property="og:description" content="Konfigurasi Profil Koperasi, Pengguna, dan Backup Database KKMP.">
+    <meta property="og:image" content="assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KKMP Koperasi - Pengaturan Sistem">
+    <meta name="twitter:description" content="Konfigurasi Profil Koperasi, Pengguna, dan Backup Database KKMP.">
+    <meta name="twitter:image" content="assets/og-image.png">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
+    <link rel="shortcut icon" href="favicon.ico?v=4">
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=4.2">
+
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#dc3545">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    
+
+    <style>
+        :root {
+            --kkmp-red: #dc3545;
+            --kkmp-dark: #212529;
+            --soft-bg: #f8f9fa;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+        }
+        body { background-color: var(--soft-bg); font-family: 'Outfit', sans-serif; }
+        .card { border-radius: 24px; transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); border: none !important; }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important; }
+        .glass-header { backdrop-filter: blur(10px); background: var(--glass-bg); border-bottom: 1px solid rgba(255,255,255,0.3); }
+        .form-control, .form-select { border-radius: 12px; padding: 12px 18px; border: 1px solid #eee; transition: all 0.3s; }
+        .form-control:focus { box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.1); border-color: var(--kkmp-red); }
+        .btn-pill { border-radius: 50px; padding: 12px 28px; font-weight: 700; letter-spacing: 0.5px; transition: all 0.3s; }
+        .btn-pill:hover { transform: scale(1.02); box-shadow: 0 8px 20px rgba(220, 53, 69, 0.3); }
+        .section-tag { width: 40px; height: 6px; border-radius: 10px; background: var(--kkmp-red); margin-right: 15px; box-shadow: 0 2px 10px rgba(220, 53, 69, 0.3); }
+        .pulse-dot { width: 10px; height: 10px; background: #28a745; border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(40, 167, 69, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); } }
+        .premium-dark-card { background: linear-gradient(145deg, #212529, #343a40); border: 1px solid rgba(255,255,255,0.05); }
+        .audit-table thead th { background: #f1f3f5; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 1px; color: #6c757d; border: none; padding: 15px; }
+        .audit-table tbody tr { border-bottom: 8px solid var(--soft-bg); background: white; border-radius: 15px; overflow: hidden; transition: background 0.3s; }
+        .audit-table tbody tr:hover { background: #fff8f8; }
+        .audit-table td { padding: 15px; border: none; }
+        #form-branding .form-control { border: 1px solid rgba(220, 53, 69, 0.20) !important; background-color: #fff9f9 !important; }
+        #form-branding .form-control:focus { border-color: rgba(220, 53, 69, 0.55) !important; background-color: #fff !important; box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.08); }
+    </style>
+    <style id="flicker-fix">
+        body { opacity: 0; animation: pageEnter 0.1s ease-out forwards; }
+        @keyframes pageEnter { 
+            from { opacity: 0; transform: translateY(5px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+    </style>
+
+    <style id="kkmp-bulletproof-layout">
+/* ===== KKMP BULLETPROOF SIDEBAR & LAYOUT (Gambar 1 Match) ===== */
+:root {
+    --kkmp-red: #dc2626;
+    --kkmp-red-dark: #b91c1c;
+    --kkmp-red-light: #fee2e2;
+    --kkmp-dark: #0f172a;
+    --kkmp-text: #334155;
+    --kkmp-bg: #f8fafc;
+    --sidebar-w: 260px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    background-color: var(--kkmp-bg) !important;
+    color: var(--kkmp-text);
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh;
+}
+
+/* Sidebar Fixed Left */
+.sidebar, aside#sidebarMenu {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: var(--sidebar-w) !important;
+    height: 100vh !important;
+    background: #ffffff !important;
+    border-right: 1px solid #e2e8f0 !important;
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.04) !important;
+    z-index: 1040 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: transform 0.3s ease, margin-left 0.3s ease !important;
+}
+
+.sidebar .brand-wrapper {
+    padding: 20px 20px 16px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+}
+
+.sidebar-brand {
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    color: var(--kkmp-red) !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    line-height: 1.2 !important;
+}
+
+.sidebar-brand i {
+    font-size: 1.3rem !important;
+    color: var(--kkmp-red) !important;
+}
+
+/* Nav Menu Column */
+.sidebar ul.nav, .sidebar .nav {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    padding: 12px 10px !important;
+    margin: 0 !important;
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    list-style: none !important;
+}
+
+.sidebar ul.nav::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar ul.nav::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+
+.sidebar .nav-item {
+    margin: 2px 0 !important;
+    width: 100% !important;
+    list-style: none !important;
+}
+
+.sidebar .nav-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    color: #475569 !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+    width: 100% !important;
+}
+
+.sidebar .nav-link i {
+    font-size: 1.05rem !important;
+    width: 22px !important;
+    text-align: center !important;
+    color: #64748b !important;
+    transition: color 0.2s ease !important;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #fef2f2 !important;
+    color: var(--kkmp-red) !important;
+}
+
+.sidebar .nav-link:hover i {
+    color: var(--kkmp-red) !important;
+}
+
+.sidebar .nav-link.active {
+    background: var(--kkmp-red) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3) !important;
+}
+
+.sidebar .nav-link.active i {
+    color: #ffffff !important;
+}
+
+/* Sidebar Footer & Logout */
+.sidebar-footer {
+    padding: 14px 16px 16px !important;
+    border-top: 1px solid #f1f5f9 !important;
+    margin-top: auto !important;
+    background: #ffffff !important;
+}
+
+.sidebar-footer .btn-danger {
+    background-color: var(--kkmp-red) !important;
+    border-color: var(--kkmp-red) !important;
+    border-radius: 50px !important;
+    padding: 10px 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    font-size: 0.88rem !important;
+    width: 100% !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
+}
+
+.sidebar-footer .btn-danger:hover {
+    background-color: var(--kkmp-red-dark) !important;
+    border-color: var(--kkmp-red-dark) !important;
+}
+
+/* Main Content Area */
+.main-content {
+    margin-left: var(--sidebar-w) !important;
+    padding: 24px 32px !important;
+    min-height: 100vh !important;
+    background-color: var(--kkmp-bg) !important;
+    position: relative !important;
+    z-index: 1 !important;
+    transition: margin-left 0.3s ease !important;
+}
+
+/* Hide Mobile Header on Desktop */
+.mobile-header {
+    display: none !important;
+}
+
+/* Mobile Responsive (< 992px) */
+@media (max-width: 991.98px) {
+    .mobile-header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: 60px !important;
+        background: #ffffff !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0 16px !important;
+        z-index: 1030 !important;
+    }
+
+    .sidebar, aside#sidebarMenu {
+        transform: translateX(-100%) !important;
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .sidebar.show-mobile, .sidebar.active, aside#sidebarMenu.show-mobile {
+        transform: translateX(0) !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding: 16px !important;
+        padding-top: 76px !important;
+    }
+
+    .sidebar-overlay {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        background: rgba(0, 0, 0, 0.4) !important;
+        backdrop-filter: blur(2px) !important;
+        z-index: 1035 !important;
+        display: none !important;
+    }
+
+    .sidebar-overlay.show {
+        display: block !important;
+    }
+}
+</style>
+</head>
+<body>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="d-flex align-items-center">
+            <button class="btn btn-light me-3 border-0 shadow-sm" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <span class="fw-bold fs-5 text-danger"><i class="fas fa-store me-2"></i>KKMP</span>
+        </div>
+        <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="logoutUser()">
+            <i class="fas fa-sign-out-alt"></i>
+        </button>
+    </div>
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Dashboard -->
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="brand-wrapper">
+            <a class="sidebar-brand" href="app.html">
+                <i class="fas fa-store text-danger"></i>
+                <span class="text-dark">KKMP <span class="text-danger">CILILITAN</span></span>
+            </a>
+        </div>
+        <ul class="nav">
+            <li class="nav-item"><a class="nav-link" href="app.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="kasir.html"><i class="fas fa-cash-register"></i> Kasir</a></li>
+            <li class="nav-item"><a class="nav-link" href="produk.html"><i class="fas fa-box"></i> Produk</a></li>
+            <li class="nav-item"><a class="nav-link" href="opname.html"><i class="fas fa-clipboard-check"></i> Stok Opname</a></li>
+            <li class="nav-item"><a class="nav-link" href="belanja.html"><i class="fas fa-shopping-cart"></i> Belanja Stok</a></li>
+            <li class="nav-item"><a class="nav-link" href="member.html"><i class="fas fa-users"></i> Anggota</a></li>
+            <li class="nav-item"><a class="nav-link" href="supplier.html"><i class="fas fa-truck-loading"></i> Supplier</a></li>
+            <li class="nav-item"><a class="nav-link" href="laporan.html"><i class="fas fa-file-invoice-dollar"></i> Laporan</a></li>
+            <li class="nav-item"><a class="nav-link" href="pengeluaran.html"><i class="fas fa-wallet"></i> Pengeluaran</a></li>
+            <li class="nav-item"><a class="nav-link" href="neraca.html"><i class="fas fa-balance-scale"></i> Neraca</a></li>
+            <li class="nav-item"><a class="nav-link active" href="pengaturan.html"><i class="fas fa-cog"></i> Pengaturan</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn btn-danger w-100 rounded-pill fw-bold shadow-sm" onclick="logoutUser()">
+                <i class="fas fa-sign-out-alt me-2"></i>LOGOUT
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container my-5">
+        <!-- Header Section -->
+        <div class="row mb-5">
+            <div class="col-md-12 text-center text-md-start">
+                <span class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill mb-2 fw-bold">ADMIN CONSOLE</span>
+                <h1 class="fw-bold display-6 mb-1">Pengaturan Sistem</h1>
+                <p class="text-muted">Konfigurasi Identitas, Pembayaran, dan Keamanan Data KKMP.</p>
+            </div>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            
+            <!-- SECTION 1: PROFIL & IDENTITAS -->
+            <div class="col-12">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="section-tag"></div>
+                    <h4 class="fw-bold mb-0">Identitas & Operasional</h4>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <!-- Card: Branding Settings -->
+                <div class="card h-100 border-0 shadow-sm overflow-hidden" style="border: 1px solid rgba(220, 53, 69, 0.15) !important;">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex align-items-center mb-5">
+                            <div class="bg-danger bg-opacity-10 p-3 rounded-4 me-4 text-danger">
+                                <i class="fas fa-id-card fs-2"></i>
+                            </div>
+                            <div>
+                                <h4 class="fw-bold mb-1">Profil Koperasi</h4>
+                                <p class="text-muted mb-0">Identitas resmi yang akan muncul pada struk dan aplikasi.</p>
+                            </div>
+                        </div>
+                        
+                        <form id="form-branding">
+                            <div class="row g-4">
+                                <div class="col-md-5">
+                                    <div class="mb-4 text-center text-md-start">
+                                        <div class="bg-light p-4 rounded-5 border border-dashed d-inline-block position-relative shadow-sm">
+                                            <div id="logo-preview-wrap" class="bg-white rounded-circle d-flex align-items-center justify-content-center shadow-lg mb-3 mx-auto" style="width: 120px; height: 120px; border: 4px solid #fff;">
+                                                <img id="preview-logo" src="" alt="" class="img-fluid rounded-circle d-none" style="width: 100%; height: 100%; object-fit: cover;">
+                                                <i id="preview-icon" class="fas fa-camera fa-2x text-muted opacity-25"></i>
+                                            </div>
+                                            <label for="set-logo" class="btn btn-dark btn-sm rounded-pill px-3 py-2 shadow-sm x-small">
+                                                <i class="fas fa-cloud-upload-alt me-2"></i>GANTI LOGO
+                                            </label>
+                                            <input type="file" id="set-logo" accept="image/*" class="d-none">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="row g-3">
+                                        <div class="col-12">
+                                            <label class="small fw-bold text-muted mb-2 text-uppercase">Nama Koperasi</label>
+                                            <input type="text" class="form-control form-control-lg bg-light border-0 fw-bold" id="set-name" required placeholder="Contoh: Koperasi Merah Putih">
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="small fw-bold text-muted mb-1 text-uppercase">Modal Awal / Dana Cadangan (Rp)</label>
+                                            <input type="number" class="form-control border-0 bg-light fw-bold text-danger" id="set-modal-awal" required placeholder="0">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="small fw-bold text-muted mb-1 text-uppercase">Simp. Pokok (Rp)</label>
+                                            <input type="number" class="form-control border-0 bg-light fw-bold" id="set-pokok-default" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="small fw-bold text-muted mb-1 text-uppercase">Simp. Wajib (Rp)</label>
+                                            <input type="number" class="form-control border-0 bg-light fw-bold" id="set-wajib-default" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="small fw-bold text-muted mb-1 text-uppercase">Poin per Transaksi</label>
+                                            <input type="number" class="form-control border-0 bg-light fw-bold text-primary" id="set-point-trans" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="small fw-bold text-muted mb-1 text-uppercase">Poin per Kelipatan (Rp)</label>
+                                            <input type="number" class="form-control border-0 bg-light fw-bold text-primary" id="set-point-nominal" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="small fw-bold text-muted mb-2 text-uppercase">Nomor Telepon / WhatsApp Toko</label>
+                                    <input type="text" class="form-control bg-light border-0" id="set-phone" required placeholder="0812-xxxx-xxxx">
+                                    <small class="text-muted" style="font-size: 0.72rem;">Digunakan pada struk kasir &amp; nomor WhatsApp tujuan pesanan anggota (Portal Cek Saldo).</small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="small fw-bold text-muted mb-2 text-uppercase">Alamat Lengkap</label>
+                                    <input type="text" class="form-control bg-light border-0" id="set-address" required placeholder="Jl. Contoh No. 123">
+                                </div>
+                                <div class="col-12 mt-5 text-end">
+                                    <button type="submit" class="btn btn-danger btn-pill shadow">
+                                        <i class="fas fa-check-circle me-2"></i>SIMPAN PERUBAHAN
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <!-- Card: Payment Settings (Beside Branding) -->
+                <div class="card h-100 border-0 shadow-sm border-top border-danger border-5" style="border: 1px solid rgba(220, 53, 69, 0.15) !important; border-top: 5px solid #dc3545 !important;">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="bg-danger bg-opacity-10 p-3 rounded-4 me-3 text-danger">
+                                <i class="fas fa-wallet fs-3"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-0">Pembayaran</h5>
+                                <p class="small text-muted mb-0">Detail transfer & QRIS.</p>
+                            </div>
+                        </div>
+                        <form id="form-payment">
+                            <div class="mb-3">
+                                <label class="small fw-bold text-muted mb-1">Bank / E-Wallet</label>
+                                <input type="text" class="form-control border-0 bg-light py-2 text-uppercase" id="set-bank" placeholder="EAWIN/BCA/DANA">
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold text-muted mb-1">No. Rekening</label>
+                                <input type="text" class="form-control border-0 bg-light py-2 fw-bold" id="set-rekening" placeholder="123456XXXX">
+                            </div>
+                            <div class="mb-4">
+                                <label class="small fw-bold text-muted mb-1">Atas Nama</label>
+                                <input type="text" class="form-control border-0 bg-light py-2" id="set-atas-nama">
+                            </div>
+                            <div class="text-center bg-light p-3 rounded-4 mb-3 position-relative">
+                                <span class="badge bg-danger position-absolute top-0 start-50 translate-middle x-small fw-bold">QRIS CODE</span>
+                                <div id="qris-preview-wrap" class="bg-white rounded-3 mx-auto shadow-sm d-flex align-items-center justify-content-center mb-2 mt-2" style="width: 100px; height: 140px;">
+                                    <img id="preview-qris" src="" alt="" class="img-fluid d-none" style="height: 100%; object-fit: contain;">
+                                    <i id="qris-preview-icon" class="fas fa-qrcode fa-3x text-muted opacity-25"></i>
+                                </div>
+                                <input type="file" class="form-control form-control-sm rounded-pill" id="set-qris" accept="image/*">
+                            </div>
+                            <button type="submit" class="btn btn-danger text-white fw-bold w-100 py-2 rounded-pill shadow-sm">SIMPAN DATA</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 mt-4">
+                <!-- Card: Portal Mandiri (Banner Full-Width Vibrant Red) -->
+                <div class="card border-0 shadow-lg overflow-hidden position-relative" style="background: linear-gradient(135deg, #dc3545, #ff4d5a); min-height: auto; border-radius: 24px;">
+                    <div class="position-absolute end-0 top-0 h-100 w-50 bg-white" style="opacity: 0.1; filter: blur(80px); border-radius: 50%; pointer-events: none;"></div>
+                    <div class="card-body p-4 p-md-4 text-white">
+                        <div class="row align-items-center">
+                            <div class="col-md-8 mb-3 mb-md-0 px-md-4">
+                                <span class="badge bg-white text-danger px-2 py-1 rounded-pill mb-3 shadow-sm x-small fw-bold border-0">FITUR UNGGULAN</span>
+                                <h3 class="fw-bold mb-2">Portal Mandiri Anggota</h3>
+                                <p class="text-white text-opacity-90 small mb-0">Berikan transparansi bagi anggota untuk cek saldo, histori, dan poin secara mandiri via HP (URL: <code class="text-white bg-dark bg-opacity-25 px-2 rounded border-0">cek-saldo.html</code>).</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="bg-white p-3 rounded-4 shadow-sm">
+                                    <ul class="list-unstyled mb-3 small text-dark fw-bold">
+                                        <li class="mb-2 d-flex align-items-center"><i class="fas fa-check-circle text-success me-2"></i> Cek Saldo & Poin Mandiri</li>
+                                        <li class="mb-2 d-flex align-items-center"><i class="fas fa-check-circle text-success me-2"></i> Cetak Kartu Anggota Digital</li>
+                                        <li class="d-flex align-items-center"><i class="fas fa-check-circle text-success me-2"></i> Histori Simpanan Transparan</li>
+                                    </ul>
+                                    <div class="d-grid">
+                                        <a href="cek-saldo.html" target="_blank" class="btn btn-dark btn-sm rounded-pill py-2 fw-bold border-0">
+                                            <i class="fas fa-external-link-alt me-2"></i>BUKA PORTAL MANDIRI
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: KEAMANAN & DATA -->
+            <div class="col-12 mt-5">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="section-tag bg-primary shadow-primary"></div>
+                    <h4 class="fw-bold mb-0">Keamanan & Data</h4>
+                </div>
+            </div>
+
+            <div class="col-lg-4 d-none" id="admin-user-management">
+                <!-- Card: Admin Management -->
+                <div class="card h-100 border-0 shadow-sm" style="border: 1.5px solid rgba(25, 135, 84, 0.3) !important; border-radius: 24px;">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success bg-opacity-10 p-3 rounded-4 me-3 text-success">
+                                    <i class="fas fa-users-cog fs-3"></i>
+                                </div>
+                                <h5 class="fw-bold mb-0">Akses Akun</h5>
+                            </div>
+                            <button type="button" class="btn btn-success btn-sm rounded-pill px-4 fw-bold shadow-sm" onclick="window.openAccountModal()">
+                                <i class="fas fa-plus-circle me-1"></i>TAMBAH AKUN
+                            </button>
+                        </div>
+                        <p class="small text-muted mb-4">Kelola akses petugas admin dan kasir.</p>
+                        <div class="table-responsive flex-grow-1" style="max-height: 250px;">
+                            <table class="table table-hover align-middle mb-0">
+                                <tbody id="user-table-body" class="small">
+                                    <!-- Accounts listed here -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Row Inline Form (Hidden by Default) -->
+                        <div id="account-form-container" class="d-none mt-4 pt-4 border-top">
+                            <h6 class="fw-bold mb-3 text-kkmp" id="inlineFormTitle">Atur Akun</h6>
+                            <form id="form-account">
+                                <input type="hidden" id="account-index">
+                                <input type="hidden" id="account-id">
+                                <div class="mb-3">
+                                    <label class="x-small fw-bold text-muted mb-1 text-uppercase">Username</label>
+                                    <input type="text" id="acc-username" class="form-control form-control-sm bg-light border-0 fw-bold" required placeholder="Username akun">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="x-small fw-bold text-muted mb-1 text-uppercase">Password</label>
+                                    <input type="password" id="acc-password" class="form-control form-control-sm bg-light border-0 fw-bold" placeholder="Password">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="x-small fw-bold text-muted mb-1 text-uppercase">Hak Akses</label>
+                                    <select id="acc-role" class="form-select form-select-sm bg-light border-0 fw-bold" required>
+                                        <option value="admin">Administrator (Akses Penuh)</option>
+                                        <option value="kasir">Kasir (POS Saja)</option>
+                                    </select>
+                                </div>
+                                <div class="d-flex gap-2 mt-4">
+                                    <button type="submit" class="btn btn-danger btn-sm flex-grow-1 rounded-pill py-2 fw-bold shadow-sm">SIMPAN AKUN</button>
+                                    <button type="button" class="btn btn-light btn-sm rounded-pill px-3" onclick="window.closeAccountForm()">BATAL</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8 d-none" id="admin-data-maintenance">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                <!-- Card: Migration & Sync -->
+                <div class="card h-100 border-0 shadow-sm bg-info bg-opacity-10" style="border: 1.5px solid rgba(13, 202, 240, 0.3) !important; border-radius: 24px;">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="bg-info p-3 rounded-4 me-3 text-white shadow-sm">
+                                <i class="fas fa-cloud-upload-alt fs-3"></i>
+                            </div>
+                            <h5 class="fw-bold mb-0">Cloud Backup</h5>
+                        </div>
+                        <p class="small text-muted mb-auto">Sinkronisasi data ke cloud Google Firebase Anda.</p>
+                        
+                        <div class="bg-white p-3 rounded-4 text-center my-4">
+                            <div class="pulse-dot me-2"></div>
+                            <span class="small fw-bold text-muted">Status: Cloud Connected</span>
+                        </div>
+                        
+                        <button class="btn btn-info btn-pill text-white shadow-sm" onclick="window.syncAllToCloud()">
+                            <i class="fas fa-sync me-2"></i>SINKRONKAN SEKARANG
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+                    <div class="col-md-6">
+                <!-- Card: Backup & Restore (Local) -->
+                <div class="card h-100 border-0 shadow-sm" style="border: 1.5px solid rgba(13, 110, 253, 0.3) !important; border-radius: 24px;">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="bg-primary p-3 rounded-4 me-3 text-white shadow-sm">
+                                <i class="fas fa-database fs-3"></i>
+                            </div>
+                            <h5 class="fw-bold mb-0">File Fisik</h5>
+                        </div>
+                        <p class="small text-muted mb-auto">Ekspor basis data ke file JSON untuk cadangan offline.</p>
+                        
+                        <div class="d-grid gap-2 mt-4">
+                            <button class="btn btn-outline-primary btn-pill py-2" onclick="exportSystemData()">
+                                <i class="fas fa-file-export me-2"></i>EKSPOR DATABASE
+                            </button>
+                            <label for="import-json-file" class="btn btn-outline-dark btn-pill py-2">
+                                <i class="fas fa-file-import me-2"></i>IMPOR DATABASE
+                            </label>
+                            
+                            <hr class="my-2 border-secondary">
+                            
+                            <button class="btn btn-danger btn-pill py-2" onclick="factoryResetSystem()">
+                                <i class="fas fa-biohazard me-2"></i>FACTORY RESET
+                            </button>
+                            <input type="file" id="import-json-file" class="d-none" accept=".json" onclick="this.value=null;" onchange="importSystemData(this)">
+                        </div>
+                    </div>
+                    </div> <!-- End of Reset Card col -->
+                </div> <!-- End of Row -->
+            </div> <!-- End of Maintenance Admin Section -->
+
+            <!-- SECTION: DANA OPERASIONAL -->
+            <div class="col-12 mt-5">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="section-tag bg-warning shadow-warning"></div>
+                    <h4 class="fw-bold mb-0">Dana Operasional</h4>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="card h-100 border-0 shadow-sm" style="border: 1.5px solid rgba(255, 193, 7, 0.3) !important; border-radius: 20px;">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-warning bg-opacity-10 p-3 rounded-4 me-3 text-warning">
+                                        <i class="fas fa-hand-holding-usd fs-3"></i>
+                                    </div>
+                                    <div>
+                                        <h5 class="fw-bold mb-0">Dana Operasional (Info)</h5>
+                                        <p class="small text-muted mb-0">Dana alokasi per produk terjual.</p>
+                                    </div>
+                                </div>
+                                <div class="alert alert-info border-0 rounded-4 x-small mb-3">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Dana ini diatur <strong>manual pada produk</strong>. Sifatnya informatif & tidak dipotong otomatis.
+                                </div>
+                                <a href="produk.html" class="btn btn-warning text-dark fw-bold w-100 py-2 rounded-pill shadow-sm">
+                                    <i class="fas fa-boxes me-2"></i>ATUR DI MENU PRODUK
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card h-100 border-0 shadow-sm premium-dark-card text-white" style="border-radius: 20px;">
+                            <div class="card-body p-4 d-flex flex-column justify-content-center">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <h6 class="text-uppercase tracking-widest text-warning small fw-bold mb-0">Total Dana Operasional</h6>
+                                    <i class="fas fa-chart-pie text-warning opacity-50"></i>
+                                </div>
+                                <h2 class="display-6 fw-bold mb-1" id="display-total-dana-operasional">Rp 0</h2>
+                                <p class="text-white text-opacity-50 small mb-0">Akumulasi otomatis dari riwayat penjualan item produk.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: AUDIT & LOG -->
+            <div class="col-12 mt-5">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="section-tag bg-dark shadow-sm"></div>
+                    <h4 class="fw-bold mb-0">Audit Trail & Log Aktivitas</h4>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <div class="card border-0 shadow-sm mb-5" style="border: 1.5px solid rgba(33, 37, 41, 0.3) !important; border-radius: 24px;">
+                    <div class="card-body p-0">
+                        <div class="table-responsive" style="max-height: 400px; overflow-y: auto;">
+                            <table class="table audit-table align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="ps-4">Waktu Hari & Tanggal</th>
+                                        <th>Petugas</th>
+                                        <th>Aktifitas Tindakan</th>
+                                        <th>Keterangan Sistem</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="audit-log-body">
+                                    <!-- Logs injected here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                </div> <!-- Close Audit Row/Col -->
+            </div> <!-- Close Auditor Container -->
+        </div> <!-- Close Main Container -->
+    </main>
+
+    <!-- Modal removed (Converted to Inline) -->
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js?v=9.0"></script>
+    <script src="js/app.js?v=9.0"></script>
+    <script src="js/pengaturan.js?v=9.0"></script>
+</body>
+</html>

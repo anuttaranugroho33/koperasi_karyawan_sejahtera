@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koperasi Karyawan Sejahtera - Login</title>
+    <!-- Open Graph / WhatsApp / Facebook / Telegram Meta Tags -->
+    <meta name="description" content="Sistem Kasir Digital POS, Simpan Pinjam & Portal Anggota Koperasi Karyawan Sejahtera.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Koperasi Karyawan Sejahtera">
+    <meta property="og:title" content="Koperasi Karyawan Sejahtera - Login & Portal Layanan">
+    <meta property="og:description" content="Sistem Kasir Digital POS, Simpan Pinjam & Portal Anggota Koperasi Karyawan Sejahtera.">
+    <meta property="og:image" content="assets/logo.png">
+    <meta property="og:image:secure_url" content="assets/logo.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="500">
+    <meta property="og:image:height" content="500">
+    <meta property="og:image:alt" content="Logo KKMP Koperasi">
+    <link rel="image_src" href="assets/logo.png">
+
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="KKMP Koperasi - Login & Portal Layanan">
+    <meta name="twitter:description" content="Sistem Kasir Digital POS & Portal Manajemen Koperasi Kelurahan Merah Putih. Powered by DigitalForApp.">
+    <meta name="twitter:image" content="assets/logo.png">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
+    <link rel="shortcut icon" href="favicon.ico?v=4">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { font-family: 'Outfit', sans-serif; box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; min-height: 100vh; background-color: #f8f9fa; }
+        body { display: flex; }
+        
+        /* ===== PANEL KIRI (BRANDING) ===== */
+        .panel-left {
+            width: 45%;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #c0392b, #dc3545, #e74c3c);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 50px;
+            position: relative;
+            overflow: hidden;
+        }
+        .panel-left::before {
+            content: ''; position: absolute; width: 350px; height: 350px;
+            background: rgba(255,255,255,0.07); border-radius: 50%; top: -80px; left: -80px;
+        }
+        .panel-left::after {
+            content: ''; position: absolute; width: 250px; height: 250px;
+            background: rgba(255,255,255,0.05); border-radius: 50%; bottom: -60px; right: -60px;
+        }
+        .panel-left .brand-logo {
+            width: 130px; height: 130px; border-radius: 50%; background: white;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25); position: relative; z-index: 1;
+            overflow: hidden; transition: transform 0.4s ease;
+        }
+        .panel-left .brand-logo img { width: 85%; height: 85%; object-fit: contain; }
+        .panel-left .brand-name { font-size: 2.4rem; font-weight: 800; color: white; text-align: center; line-height: 1.15; margin-bottom: 16px; position: relative; z-index: 1; }
+        .panel-left .brand-desc { font-size: 0.95rem; color: rgba(255,255,255,0.8); text-align: center; line-height: 1.6; position: relative; z-index: 1; max-width: 320px; }
+        .panel-left .brand-badge { margin-top: 35px; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); border-radius: 50px; padding: 8px 22px; font-size: 0.78rem; color: white; font-weight: 600; position: relative; z-index: 1; }
+
+        /* ===== PANEL KANAN (FORM) ===== */
+        .panel-right { width: 55%; min-height: 100vh; background: #f9fafb; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 60px; position: relative; }
+        .panel-right .login-box { width: 100%; max-width: 420px; }
+        .panel-right .greeting { font-size: 2.2rem; font-weight: 800; color: #1a1a2e; margin-bottom: 8px; }
+        .panel-right .greeting-sub { font-size: 0.95rem; color: #6b7280; margin-bottom: 30px; }
+        .form-label-custom { font-size: 0.8rem; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 8px; display: block; }
+        .input-wrap { position: relative; margin-bottom: 20px; }
+        .input-wrap .input-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 1.1rem; }
+        .input-wrap input { width: 100%; padding: 14px 18px 14px 46px; border: 1.5px solid #e2e8f0; border-radius: 14px; background: white; outline: none; transition: all 0.2s ease; font-weight: 600; color: #1e293b; }
+        .input-wrap input:focus { border-color: #dc3545; box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.12); }
+        .btn-login { width: 100%; padding: 15px; background: #dc2626; color: white; border: none; border-radius: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35); font-size: 1rem; }
+        .btn-login:hover { background: #b91c1c; transform: translateY(-1px); box-shadow: 0 8px 25px rgba(220, 38, 38, 0.45); }
+        .btn-login:active { transform: scale(0.98); }
+        .login-divider { display: flex; align-items: center; gap: 12px; margin: 24px 0; color: #94a3b8; font-size: 0.8rem; }
+        .login-divider::before, .login-divider::after { content: ''; flex: 1; height: 1px; background: #e2e8f0; }
+        .btn-member { width: 100%; padding: 12px; background: white; color: #dc2626; border: 1.5px solid #fecaca; border-radius: 14px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; font-size: 0.9rem; }
+        .btn-member:hover { background: #fef2f2; color: #b91c1c; }
+        #login-error { background: #fef2f2; border: 1px solid #fecaca; color: #dc2626; border-radius: 12px; padding: 12px 16px; font-size: 0.88rem; margin-bottom: 20px; display: none; align-items: center; font-weight: 600; }
+        .footer-text { margin-top: 30px; font-size: 0.8rem; color: #94a3b8; text-align: center; }
+
+        @media (max-width: 900px) {
+            body { flex-direction: column; overflow-y: auto; }
+            .panel-left { width: 100%; min-height: 220px; padding: 30px 20px; }
+            .panel-right { width: 100%; padding: 35px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="panel-left">
+        <div class="brand-logo">
+            <img id="login-logo" src="assets/logo.png?v=2" alt="Logo" onerror="this.style.display='none'; document.getElementById('logo-fb').style.display='flex';">
+            <div id="logo-fb" style="display:none; font-size: 2.5rem; color: #dc3545; font-weight: 800;">K</div>
+        </div>
+        <div class="brand-name" id="login-panel-name">Koperasi Karyawan<br>Sejahtera</div>
+        <p class="brand-desc">Sistem Kasir Digital POS, Simpan Pinjam & Portal Anggota Karyawan.</p>
+        <div class="brand-badge"><i class="fas fa-shield-alt me-2"></i>SISTEM TERPERCAYA</div>
+    </div>
+    
+    <div class="panel-right">
+        <div class="login-box">
+            <h1 class="greeting">Selamat Datang 👋</h1>
+            <p class="greeting-sub">Masukkan kredensial Anda untuk mengakses sistem.</p>
+            
+            <div id="login-error"></div>
+            
+            <form id="login-form" onsubmit="return window.handleLoginSubmit(event);">
+                <label class="form-label-custom">Username</label>
+                <div class="input-wrap">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="username" placeholder="Masukkan username" required autocomplete="username" autofocus>
+                </div>
+                
+                <label class="form-label-custom">Password</label>
+                <div class="input-wrap">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="password" placeholder="Masukkan password" required autocomplete="current-password">
+                </div>
+                
+                <button type="submit" id="btn-submit-login" class="btn-login">LOGIN</button>
+            </form>
+            
+            <div class="login-divider">Anggota Koperasi?</div>
+            <a href="cek-saldo.html" class="btn-member mb-4"><i class="fas fa-search-dollar"></i>PORTAL ANGGOTA (SIMPANAN & PINJAMAN)</a>
+            
+            <div class="footer-text mt-3 pt-3 border-top text-center">
+                <div class="mb-1 text-muted" style="font-size: 0.82rem;">
+                    &copy; 2026 <span id="login-footer-name" class="fw-semibold">KOPERASI KARYAWAN SEJAHTERA</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Self-Contained Login Script -->
+    <script>
+    window.handleLoginSubmit = async function(e) {
+        if (e && e.preventDefault) e.preventDefault();
+
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const errBox = document.getElementById('login-error');
+        const btn = document.getElementById('btn-submit-login');
+
+        const username = usernameInput ? usernameInput.value.trim() : '';
+        const password = passwordInput ? passwordInput.value : '';
+
+        if (!username || !password) {
+            if (errBox) {
+                errBox.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i><span>Username dan password wajib diisi.</span>';
+                errBox.style.display = 'flex';
+            }
+            return false;
+        }
+
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Memproses...';
+        }
+        if (errBox) errBox.style.display = 'none';
+
+        try {
+            const res = await fetch('/api/auth.php?action=login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                credentials: 'include',
+                body: JSON.stringify({ username: username, password: password })
+            });
+
+            const data = await res.json();
+
+            if (data && data.status === 'success' && data.user) {
+                sessionStorage.setItem('kkmp_is_login', 'true');
+                sessionStorage.setItem('kkmp_user', data.user.username);
+                sessionStorage.setItem('kkmp_role', data.user.role);
+                sessionStorage.setItem('kkmp_user_id', data.user.id);
+
+                if (btn) btn.innerHTML = '<i class="fas fa-check me-2"></i>Berhasil! Mengalihkan...';
+
+                const redirectTarget = (data.user.role === 'kasir') ? 'kasir.html' : 'app.html';
+                setTimeout(function() {
+                    window.location.href = redirectTarget;
+                }, 200);
+                return false;
+            } else {
+                if (errBox) {
+                    errBox.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i><span>' + (data.message || 'Username atau password salah!') + '</span>';
+                    errBox.style.display = 'flex';
+                }
+                if (passwordInput) {
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                }
+            }
+        } catch (err) {
+            console.error('Login Network Error:', err);
+            if (errBox) {
+                errBox.innerHTML = '<i class="fas fa-exclamation-triangle me-2"></i><span>Gagal terhubung ke API server (' + err.message + ')</span>';
+                errBox.style.display = 'flex';
+            }
+        } finally {
+            if (btn && !sessionStorage.getItem('kkmp_is_login')) {
+                btn.disabled = false;
+                btn.innerHTML = 'LOGIN';
+            }
+        }
+        return false;
+    };
+
+    // Load Branding
+    (async function loadBranding() {
+        try {
+            const nameEl = document.getElementById('login-panel-name');
+            const footerEl = document.getElementById('login-footer-name');
+            const res = await fetch('/api/settings.php?action=branding');
+            const json = await res.json();
+            if (json && json.status === 'success' && json.data) {
+                const d = json.data;
+                if (nameEl && d.nama_koperasi) {
+                    nameEl.textContent = d.nama_koperasi;
+                }
+                if (footerEl && d.nama_koperasi) {
+                    footerEl.textContent = d.nama_koperasi.toUpperCase();
+                }
+                if (d.nama_koperasi) {
+                    document.title = d.nama_koperasi + ' - Login';
+                }
+                const logoImg = document.getElementById('login-logo');
+                if (logoImg && d.logo) {
+                    logoImg.src = d.logo;
+                    logoImg.style.display = 'block';
+                }
+            }
+        } catch(e) {}
+    })();
+    </script>
+</body>
+</html>

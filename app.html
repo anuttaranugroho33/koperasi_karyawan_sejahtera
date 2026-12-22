@@ -1,0 +1,864 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKMP Koperasi - Dashboard</title>
+    <!-- Open Graph / WhatsApp / Facebook / Telegram Meta Tags -->
+    <meta name="description" content="Executive Dashboard dan Monitoring Transaksi Koperasi Kelurahan Merah Putih.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KKMP Koperasi Kelurahan Merah Putih">
+    <meta property="og:title" content="KKMP Koperasi - Dashboard">
+    <meta property="og:description" content="Executive Dashboard dan Monitoring Transaksi Koperasi Kelurahan Merah Putih.">
+    <meta property="og:image" content="assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KKMP Koperasi - Dashboard">
+    <meta name="twitter:description" content="Executive Dashboard dan Monitoring Transaksi Koperasi Kelurahan Merah Putih.">
+    <meta name="twitter:image" content="assets/og-image.png">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
+    <link rel="shortcut icon" href="favicon.ico?v=4">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=8.0">
+
+    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style id="kkmp-bulletproof-layout">
+/* ===== KKMP BULLETPROOF SIDEBAR & PROPORTIONAL DASHBOARD ===== */
+:root {
+    --kkmp-red: #dc2626;
+    --kkmp-red-dark: #b91c1c;
+    --kkmp-red-light: #fee2e2;
+    --kkmp-dark: #0f172a;
+    --kkmp-text: #334155;
+    --kkmp-bg: #f8fafc;
+    --sidebar-w: 260px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    background-color: var(--kkmp-bg) !important;
+    color: var(--kkmp-text);
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh;
+}
+
+/* Sidebar Fixed Left */
+.sidebar, aside#sidebarMenu {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: var(--sidebar-w) !important;
+    height: 100vh !important;
+    background: #ffffff !important;
+    border-right: 1px solid #e2e8f0 !important;
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.04) !important;
+    z-index: 1040 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: transform 0.3s ease, margin-left 0.3s ease !important;
+}
+
+.sidebar .brand-wrapper {
+    padding: 20px 20px 16px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+}
+
+.sidebar-brand {
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    color: var(--kkmp-red) !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    line-height: 1.2 !important;
+}
+
+.sidebar-brand i {
+    font-size: 1.3rem !important;
+    color: var(--kkmp-red) !important;
+}
+
+/* Nav Menu Column */
+.sidebar ul.nav, .sidebar .nav {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    padding: 12px 10px !important;
+    margin: 0 !important;
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    list-style: none !important;
+}
+
+.sidebar ul.nav::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar ul.nav::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+
+.sidebar .nav-item {
+    margin: 2px 0 !important;
+    width: 100% !important;
+    list-style: none !important;
+}
+
+.sidebar .nav-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 9px 14px !important;
+    border-radius: 10px !important;
+    color: #475569 !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+    width: 100% !important;
+}
+
+.sidebar .nav-link i {
+    font-size: 1rem !important;
+    width: 20px !important;
+    text-align: center !important;
+    color: #64748b !important;
+    transition: color 0.2s ease !important;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #fef2f2 !important;
+    color: var(--kkmp-red) !important;
+}
+
+.sidebar .nav-link:hover i {
+    color: var(--kkmp-red) !important;
+}
+
+.sidebar .nav-link.active {
+    background: var(--kkmp-red) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3) !important;
+}
+
+.sidebar .nav-link.active i {
+    color: #ffffff !important;
+}
+
+/* Sidebar Footer & Logout */
+.sidebar-footer {
+    padding: 14px 16px 16px !important;
+    border-top: 1px solid #f1f5f9 !important;
+    margin-top: auto !important;
+    background: #ffffff !important;
+}
+
+.sidebar-footer .btn-danger {
+    background-color: var(--kkmp-red) !important;
+    border-color: var(--kkmp-red) !important;
+    border-radius: 50px !important;
+    padding: 9px 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    font-size: 0.85rem !important;
+    width: 100% !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
+}
+
+.sidebar-footer .btn-danger:hover {
+    background-color: var(--kkmp-red-dark) !important;
+    border-color: var(--kkmp-red-dark) !important;
+}
+
+/* Main Content Area */
+.main-content {
+    margin-left: var(--sidebar-w) !important;
+    padding: 20px 28px !important;
+    min-height: 100vh !important;
+    background-color: var(--kkmp-bg) !important;
+    position: relative !important;
+    z-index: 1 !important;
+    transition: margin-left 0.3s ease !important;
+}
+
+/* Hide Mobile Header on Desktop */
+.mobile-header {
+    display: none !important;
+}
+
+/* Mobile Responsive (< 992px) */
+@media (max-width: 991.98px) {
+    .mobile-header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: 60px !important;
+        background: #ffffff !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0 16px !important;
+        z-index: 1030 !important;
+    }
+
+    .sidebar, aside#sidebarMenu {
+        transform: translateX(-100%) !important;
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .sidebar.show-mobile, .sidebar.active, aside#sidebarMenu.show-mobile {
+        transform: translateX(0) !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding: 14px !important;
+        padding-top: 74px !important;
+    }
+
+    .sidebar-overlay {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        background: rgba(0, 0, 0, 0.4) !important;
+        backdrop-filter: blur(2px) !important;
+        z-index: 1035 !important;
+        display: none;
+    }
+
+    .sidebar-overlay.active {
+        display: block !important;
+    }
+}
+
+/* ===== PROPORTIONAL METRIC CARDS ===== */
+.metric-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px 18px;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.metric-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+    border-color: #cbd5e1;
+}
+
+.metric-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.metric-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.metric-icon-wrap {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.metric-num {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+    margin: 2px 0 6px;
+}
+
+.metric-sub {
+    font-size: 0.78rem;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+}
+
+/* Card Containers */
+.dashboard-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    height: 100%;
+}
+
+.dashboard-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.dashboard-card-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Action Pills */
+.btn-action-pill {
+    padding: 7px 16px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.82rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-action-pos {
+    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    color: #ffffff !important;
+    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+}
+
+.btn-action-pos:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(220, 38, 38, 0.35);
+}
+
+.user-badge-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 50px;
+}
+
+.user-avatar-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+    </style>
+</head>
+
+<body>
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-light border btn-sm" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <span class="fw-bold fs-5 text-danger"><i class="fas fa-store me-2"></i>KKMP</span>
+        </div>
+        <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="logoutUser()">
+            <i class="fas fa-sign-out-alt"></i>
+        </button>
+    </div>
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Dashboard -->
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="brand-wrapper">
+            <a class="sidebar-brand" href="app.html">
+                <i class="fas fa-store text-danger"></i>
+                <span class="text-dark">KKMP <span class="text-danger" id="brand-tenant-sub">CILILITAN</span></span>
+            </a>
+        </div>
+        <ul class="nav">
+            <li class="nav-item"><a class="nav-link active" href="app.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="kasir.html"><i class="fas fa-cash-register"></i> Kasir</a></li>
+            <li class="nav-item"><a class="nav-link" href="produk.html"><i class="fas fa-box"></i> Produk</a></li>
+            <li class="nav-item"><a class="nav-link" href="opname.html"><i class="fas fa-clipboard-check"></i> Stok Opname</a></li>
+            <li class="nav-item"><a class="nav-link" href="belanja.html"><i class="fas fa-shopping-cart"></i> Belanja Stok</a></li>
+            <li class="nav-item"><a class="nav-link" href="member.html"><i class="fas fa-users"></i> Anggota</a></li>
+            <li class="nav-item"><a class="nav-link" href="supplier.html"><i class="fas fa-truck-loading"></i> Supplier</a></li>
+            <li class="nav-item"><a class="nav-link" href="laporan.html"><i class="fas fa-file-invoice-dollar"></i> Laporan</a></li>
+            <li class="nav-item"><a class="nav-link" href="pengeluaran.html"><i class="fas fa-wallet"></i> Pengeluaran</a></li>
+            <li class="nav-item"><a class="nav-link" href="neraca.html"><i class="fas fa-balance-scale"></i> Neraca</a></li>
+            <li class="nav-item"><a class="nav-link" href="pengaturan.html"><i class="fas fa-cog"></i> Pengaturan</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn btn-danger w-100 rounded-pill fw-bold shadow-sm" onclick="logoutUser()">
+                <i class="fas fa-sign-out-alt me-2"></i>LOGOUT
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container-fluid px-0">
+            
+            <!-- Top Dashboard Header (Clean, Functional & Integrated) -->
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <div>
+                    <h4 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
+                        <i class="fas fa-chart-pie text-danger"></i> Ringkasan Eksekutif KKMP
+                    </h4>
+                    <small class="text-muted" id="currentDateDisplay">Memuat tanggal...</small>
+                </div>
+                
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <a href="kasir.html" class="btn btn-action-pill btn-action-pos">
+                        <i class="fas fa-cash-register"></i> Buka Kasir POS
+                    </a>
+                    <a href="produk.html" class="btn btn-action-pill btn-outline-dark bg-white border">
+                        <i class="fas fa-box text-primary"></i> Produk
+                    </a>
+                    <a href="laporan.html" class="btn btn-action-pill btn-outline-dark bg-white border">
+                        <i class="fas fa-file-lines text-success"></i> Laporan
+                    </a>
+                    
+                    <div class="user-badge-header ms-lg-2">
+                        <div class="user-avatar-circle" id="userAvatarText">A</div>
+                        <div class="lh-1">
+                            <div class="fw-bold small text-dark" id="top-username" style="font-size:12px;">Administrator</div>
+                            <small class="text-danger fw-semibold" style="font-size: 10px;" id="top-role">ADMIN</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 1: 4 Proportional Compact Metric Cards -->
+            <div class="row g-3 mb-3">
+                <div class="col-xl-3 col-sm-6">
+                    <div class="metric-box">
+                        <div class="metric-header">
+                            <span class="metric-title">Omzet Hari Ini</span>
+                            <div class="metric-icon-wrap bg-danger-subtle text-danger">
+                                <i class="fas fa-hand-holding-dollar"></i>
+                            </div>
+                        </div>
+                        <div class="metric-num text-danger" id="stat-omzet">Rp 0</div>
+                        <p class="metric-sub">
+                            <i class="fas fa-receipt text-danger"></i>
+                            <span><strong id="stat-transaksi" class="text-dark">0</strong> Transaksi Penjualan</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-sm-6">
+                    <div class="metric-box">
+                        <div class="metric-header">
+                            <span class="metric-title">Estimasi Margin Laba</span>
+                            <div class="metric-icon-wrap bg-success-subtle text-success">
+                                <i class="fas fa-money-bill-trend-up"></i>
+                            </div>
+                        </div>
+                        <div class="metric-num text-success" id="stat-laba">Rp 0</div>
+                        <p class="metric-sub">
+                            <i class="fas fa-chart-line text-success"></i>
+                            <span>Laba Kotor dari Penjualan</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-sm-6">
+                    <div class="metric-box">
+                        <div class="metric-header">
+                            <span class="metric-title">Beban Operasional</span>
+                            <div class="metric-icon-wrap bg-warning-subtle text-warning">
+                                <i class="fas fa-file-invoice"></i>
+                            </div>
+                        </div>
+                        <div class="metric-num text-warning" id="stat-beban">Rp 0</div>
+                        <p class="metric-sub">
+                            <i class="fas fa-wallet text-warning"></i>
+                            <span>Pengeluaran Hari Ini</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-sm-6">
+                    <div class="metric-box">
+                        <div class="metric-header">
+                            <span class="metric-title">Katalog Produk</span>
+                            <div class="metric-icon-wrap bg-primary-subtle text-primary">
+                                <i class="fas fa-boxes-stacked"></i>
+                            </div>
+                        </div>
+                        <div class="metric-num text-primary" id="stat-produk">0</div>
+                        <p class="metric-sub">
+                            <i class="fas fa-box text-primary"></i>
+                            <span>Item Aktif Siap Dijual</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 2: Balanced 2-Column Section (Sales Chart 65% + Alerts/Status 35%) -->
+            <div class="row g-3 mb-3">
+                <!-- Left: Sales Line Chart -->
+                <div class="col-lg-8">
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h6 class="dashboard-card-title">
+                                <i class="fas fa-chart-area text-danger"></i> Tren Penjualan 7 Hari Terakhir
+                            </h6>
+                            <span class="badge bg-light text-muted border px-2 py-1 small">Realtime Update</span>
+                        </div>
+                        <div style="height: 240px; position: relative;">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Inventory Alerts & Fast Overview -->
+                <div class="col-lg-4">
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h6 class="dashboard-card-title">
+                                <i class="fas fa-triangle-exclamation text-warning"></i> Peringatan Stok & Expired
+                            </h6>
+                            <a href="produk.html" class="text-decoration-none small text-muted">Lihat Semua <i class="fas fa-chevron-right ms-1"></i></a>
+                        </div>
+                        <div id="alert-container">
+                            <div class="p-3 rounded-3 bg-light text-center small text-muted">Memeriksa data stok...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 3: Recent Transactions Feed (5 Transaksi Terakhir) -->
+            <div class="row g-3">
+                <div class="col-12">
+                    <div class="dashboard-card">
+                        <div class="dashboard-card-header">
+                            <h6 class="dashboard-card-title">
+                                <i class="fas fa-clock-rotate-left text-primary"></i> 5 Transaksi Penjualan Terakhir
+                            </h6>
+                            <a href="laporan.html" class="btn btn-outline-danger btn-sm rounded-pill px-3 py-1 fw-bold" style="font-size:11.5px;">
+                                <i class="fas fa-list me-1"></i> Seluruh Riwayat
+                            </a>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0" style="font-size: 13px;">
+                                <thead class="table-light text-muted text-uppercase" style="font-size: 11px; letter-spacing: 0.5px;">
+                                    <tr>
+                                        <th class="ps-3">Waktu</th>
+                                        <th>No. Struk</th>
+                                        <th>Pelanggan</th>
+                                        <th>Kasir</th>
+                                        <th>Metode</th>
+                                        <th class="text-end">Total Belanja</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-transaksi-tbody">
+                                    <tr>
+                                        <td colspan="6" class="text-center py-4 text-muted">
+                                            <i class="fas fa-spinner fa-spin me-2"></i>Memuat riwayat transaksi...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js?v=9.0"></script>
+    <script src="js/app.js?v=9.0"></script>
+    
+    <script>
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebarMenu');
+            const overlay = document.querySelector('.sidebar-overlay');
+            if (sb) sb.classList.toggle('show-mobile');
+            if (overlay) overlay.classList.toggle('active');
+        }
+
+        // Tanggal Hari Ini
+        const now = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDateDisplay').textContent = now.toLocaleDateString('id-ID', options);
+
+        // Load User Info
+        const user = sessionStorage.getItem('kkmp_user') || 'Admin';
+        const role = sessionStorage.getItem('kkmp_role') || 'Admin';
+        document.getElementById('top-username').textContent = user;
+        document.getElementById('top-role').textContent = role.toUpperCase();
+        document.getElementById('userAvatarText').textContent = user.charAt(0).toUpperCase();
+
+        // Load Tenant Info
+        const tenant = (window.getTenantSubdomain ? window.getTenantSubdomain() : 'cililitan').toUpperCase();
+        const bTenant = document.getElementById('brand-tenant-sub');
+        if (bTenant) bTenant.textContent = tenant;
+
+        // Fetch Dashboard Summary Stats
+        async function loadSummary() {
+            try {
+                const res = await window.apiGet('dashboard.php?action=summary');
+                if (res.status === 'success' && res.data) {
+                    document.getElementById('stat-omzet').textContent = 'Rp ' + Number(res.data.total_omzet || 0).toLocaleString('id-ID');
+                    document.getElementById('stat-transaksi').textContent = res.data.total_transaksi || 0;
+                    document.getElementById('stat-laba').textContent = 'Rp ' + Number(res.data.total_laba || 0).toLocaleString('id-ID');
+                    document.getElementById('stat-beban').textContent = 'Rp ' + Number(res.data.total_beban || 0).toLocaleString('id-ID');
+                    document.getElementById('stat-produk').textContent = res.data.total_produk || 0;
+                }
+            } catch (e) {
+                console.warn('Gagal memuat ringkasan:', e);
+            }
+        }
+
+        // Fetch Alerts
+        async function loadAlerts() {
+            try {
+                const res = await window.apiGet('dashboard.php?action=alerts');
+                const container = document.getElementById('alert-container');
+                if (res.status === 'success' && res.data) {
+                    let html = '';
+                    const low = res.data.low_stock || [];
+                    const outOfStock = res.data.out_of_stock || [];
+                    const exp = res.data.expired || [];
+                    const nearExp = res.data.near_expired || [];
+
+                    const totalIssues = low.length + outOfStock.length + exp.length + nearExp.length;
+
+                    if (totalIssues === 0) {
+                        html = `
+                            <div class="p-3 rounded-3 bg-success-subtle text-success text-center small fw-semibold my-2">
+                                <i class="fas fa-check-circle fa-2x mb-2 d-block"></i>
+                                Semua stok barang aman dan tidak ada produk kadaluarsa.
+                            </div>
+                        `;
+                    } else {
+                        html = '<div class="d-flex flex-column gap-2">';
+                        
+                        if (outOfStock.length > 0) {
+                            html += `
+                                <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-danger-subtle text-danger small fw-semibold">
+                                    <span><i class="fas fa-circle-xmark me-2"></i>Stok Habis (0)</span>
+                                    <span class="badge bg-danger">${outOfStock.length} Produk</span>
+                                </div>
+                            `;
+                        }
+
+                        if (low.length > 0) {
+                            html += `
+                                <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-warning-subtle text-warning-emphasis small fw-semibold">
+                                    <span><i class="fas fa-box-open me-2 text-warning"></i>Stok Menipis (&lt; 10)</span>
+                                    <span class="badge bg-warning text-dark">${low.length} Produk</span>
+                                </div>
+                            `;
+                        }
+
+                        if (exp.length > 0) {
+                            html += `
+                                <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-danger-subtle text-danger small fw-semibold">
+                                    <span><i class="fas fa-skull-crossbones me-2"></i>Kadaluarsa</span>
+                                    <span class="badge bg-danger">${exp.length} Produk</span>
+                                </div>
+                            `;
+                        }
+
+                        if (nearExp.length > 0) {
+                            html += `
+                                <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-info-subtle text-info-emphasis small fw-semibold">
+                                    <span><i class="fas fa-hourglass-half me-2 text-info"></i>Mendekati Expired (&lt; 90 hari)</span>
+                                    <span class="badge bg-info text-dark">${nearExp.length} Produk</span>
+                                </div>
+                            `;
+                        }
+
+                        html += '</div>';
+                    }
+                    container.innerHTML = html;
+                }
+            } catch (e) {
+                console.warn('Gagal memuat alert:', e);
+            }
+        }
+
+        // Fetch Recent Transactions
+        async function loadRecentTransactions() {
+            try {
+                const res = await window.apiGet('dashboard.php?action=recent');
+                const tbody = document.getElementById('recent-transaksi-tbody');
+                if (res.status === 'success' && res.data) {
+                    const list = res.data;
+                    if (list.length === 0) {
+                        tbody.innerHTML = '<tr><td colspan="6" class="text-center py-3 text-muted">Belum ada transaksi penjualan hari ini.</td></tr>';
+                        return;
+                    }
+
+                    let rows = '';
+                    list.forEach(t => {
+                        const dateStr = t.tanggal ? new Date(t.tanggal).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : '-';
+                        const metodeBadge = t.metode === 'Tunai' 
+                            ? '<span class="badge bg-success-subtle text-success">Tunai</span>'
+                            : (t.metode === 'QRIS' ? '<span class="badge bg-primary-subtle text-primary">QRIS</span>' : '<span class="badge bg-info-subtle text-info">Transfer</span>');
+                        
+                        rows += `
+                            <tr>
+                                <td class="ps-3 text-muted font-monospace"><i class="fas fa-clock me-1 text-muted"></i>${dateStr}</td>
+                                <td class="fw-bold text-dark">#TRX-${String(t.id).padStart(5, '0')}</td>
+                                <td>${t.member_nama ? `<span class="badge bg-light text-dark border"><i class="fas fa-user-check text-success me-1"></i>${t.member_nama}</span>` : '<span class="text-muted">Umum / Non-Member</span>'}</td>
+                                <td><span class="small text-muted"><i class="fas fa-user me-1"></i>${t.kasir_username || 'Kasir'}</span></td>
+                                <td>${metodeBadge}</td>
+                                <td class="text-end fw-bold text-danger">Rp ${Number(t.total || 0).toLocaleString('id-ID')}</td>
+                            </tr>
+                        `;
+                    });
+                    tbody.innerHTML = rows;
+                }
+            } catch (e) {
+                console.warn('Gagal memuat recent transactions:', e);
+            }
+        }
+
+        // Init Chart
+        async function loadCharts() {
+            try {
+                const res = await window.apiGet('dashboard.php?action=charts');
+                const ctx = document.getElementById('salesChart').getContext('2d');
+                const labels = (res.data?.sales_7days || []).map(d => {
+                    const dt = new Date(d.date);
+                    return dt.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+                });
+                const values = (res.data?.sales_7days || []).map(d => Number(d.total || 0));
+
+                const gradient = ctx.createLinearGradient(0, 0, 0, 240);
+                gradient.addColorStop(0, 'rgba(220, 38, 38, 0.2)');
+                gradient.addColorStop(1, 'rgba(220, 38, 38, 0.0)');
+
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels.length ? labels : ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'],
+                        datasets: [{
+                            label: 'Penjualan (Rp)',
+                            data: values.length ? values : [0, 0, 0, 0, 0, 0, 0],
+                            borderColor: '#dc2626',
+                            backgroundColor: gradient,
+                            fill: true,
+                            tension: 0.35,
+                            borderWidth: 2.5,
+                            pointRadius: 4,
+                            pointHoverRadius: 6,
+                            pointBackgroundColor: '#dc2626',
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: '#0f172a',
+                                titleFont: { size: 12, weight: 'bold' },
+                                bodyFont: { size: 13 },
+                                padding: 10,
+                                cornerRadius: 8,
+                                callbacks: {
+                                    label: function(context) {
+                                        return ' Total: Rp ' + Number(context.parsed.y).toLocaleString('id-ID');
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                grid: { color: '#f1f5f9' },
+                                ticks: {
+                                    font: { size: 11 },
+                                    callback: function(val) {
+                                        if (val >= 1000000) return (val/1000000).toFixed(1) + ' Jt';
+                                        if (val >= 1000) return (val/1000).toFixed(0) + ' Rb';
+                                        return val;
+                                    }
+                                }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { font: { size: 11 } }
+                            }
+                        }
+                    }
+                });
+            } catch (e) {
+                console.warn('Gagal memuat chart:', e);
+            }
+        }
+
+        function logoutUser() {
+            sessionStorage.clear();
+            window.location.href = 'login.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSummary();
+            loadAlerts();
+            loadRecentTransactions();
+            loadCharts();
+        });
+    </script>
+</body>
+
+</html>

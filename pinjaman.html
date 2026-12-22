@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koperasi Karyawan Sejahtera - Simpan Pinjam</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=4.2">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#dc3545">
+    <style>
+        :root { --kkmp-red: #dc2626; --kkmp-bg: #f8fafc; --sidebar-w: 260px; }
+        body { font-family: 'Outfit', sans-serif !important; background-color: var(--kkmp-bg) !important; margin: 0; }
+        .sidebar, aside#sidebarMenu {
+            position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh;
+            background: #fff; border-right: 1px solid #e2e8f0; z-index: 1040;
+            display: flex; flex-direction: column;
+        }
+        .sidebar .brand-wrapper { padding: 20px 20px 16px; border-bottom: 1px solid #f1f5f9; }
+        .sidebar-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; text-decoration: none; color: #0f172a; }
+        .sidebar ul.nav { list-style: none; padding: 12px; margin: 0; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+        .sidebar .nav-link { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; color: #475569; font-weight: 600; text-decoration: none; font-size: 0.92rem; }
+        .sidebar .nav-link:hover { background: #f8fafc; color: #dc2626; }
+        .sidebar .nav-link.active { background: #fee2e2; color: #dc2626; }
+        .sidebar-footer { padding: 16px; border-top: 1px solid #f1f5f9; }
+        .main-content { margin-left: var(--sidebar-w); padding: 28px; min-height: 100vh; }
+        .mobile-header { display: none; }
+        @media (max-width: 991.98px) {
+            .mobile-header { position: fixed; top: 0; left: 0; right: 0; height: 60px; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; z-index: 1030; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+            aside#sidebarMenu { transform: translateX(-100%); transition: transform 0.3s ease; }
+            aside#sidebarMenu.show-mobile { transform: translateX(0); }
+            .main-content { margin-left: 0; padding: 16px; padding-top: 76px; }
+            .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 1035; display: none; }
+            .sidebar-overlay.show { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-header">
+        <div class="d-flex align-items-center">
+            <button class="btn btn-light me-3 border-0 shadow-sm" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+            <span class="fw-bold fs-5 text-danger"><i class="fas fa-hand-holding-usd me-2"></i>Pinjaman</span>
+        </div>
+        <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="brand-wrapper">
+            <a class="sidebar-brand" href="app.html">
+                <i class="fas fa-store text-danger"></i>
+                <span class="text-dark">KOPKAR <span class="text-danger">SEJAHTERA</span></span>
+            </a>
+        </div>
+        <ul class="nav">
+            <li class="nav-item"><a class="nav-link" href="app.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="kasir.html"><i class="fas fa-cash-register"></i> Kasir</a></li>
+            <li class="nav-item"><a class="nav-link" href="produk.html"><i class="fas fa-box"></i> Produk</a></li>
+            <li class="nav-item"><a class="nav-link" href="opname.html"><i class="fas fa-clipboard-check"></i> Stok Opname</a></li>
+            <li class="nav-item"><a class="nav-link" href="belanja.html"><i class="fas fa-shopping-cart"></i> Belanja Stok</a></li>
+            <li class="nav-item"><a class="nav-link" href="member.html"><i class="fas fa-users"></i> Anggota</a></li>
+            <li class="nav-item"><a class="nav-link active" href="pinjaman.html"><i class="fas fa-hand-holding-usd"></i> Pinjaman</a></li>
+            <li class="nav-item"><a class="nav-link" href="payroll.html"><i class="fas fa-file-invoice"></i> Potong Gaji</a></li>
+            <li class="nav-item"><a class="nav-link" href="supplier.html"><i class="fas fa-truck-loading"></i> Supplier</a></li>
+            <li class="nav-item"><a class="nav-link" href="laporan.html"><i class="fas fa-file-invoice-dollar"></i> Laporan</a></li>
+            <li class="nav-item"><a class="nav-link" href="pengeluaran.html"><i class="fas fa-wallet"></i> Pengeluaran</a></li>
+            <li class="nav-item"><a class="nav-link" href="neraca.html"><i class="fas fa-balance-scale"></i> Neraca</a></li>
+            <li class="nav-item"><a class="nav-link" href="pengaturan.html"><i class="fas fa-cog"></i> Pengaturan</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn btn-danger w-100 rounded-pill fw-bold shadow-sm" onclick="logoutUser()">
+                <i class="fas fa-sign-out-alt me-2"></i>LOGOUT
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container-fluid">
+            <div class="row align-items-center mb-4">
+                <div class="col-md-7">
+                    <h2 class="fw-bold mb-1">Manajemen Simpan Pinjam</h2>
+                    <p class="text-muted mb-0">Pengajuan pinjaman karyawan, persetujuan pengurus, dan jadwal angsuran.</p>
+                </div>
+                <div class="col-md-5 text-md-end mt-3 mt-md-0">
+                    <button class="btn btn-danger rounded-pill px-4 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#modalPinjaman">
+                        <i class="fas fa-plus-circle me-2"></i>AJUKAN PINJAMAN
+                    </button>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <div class="text-muted small fw-bold">PINJAMAN AKTIF</div>
+                        <div class="fs-4 fw-bold text-primary mt-1" id="sum-active-count">0</div>
+                        <div class="small text-muted" id="sum-active-nominal">Rp 0</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <div class="text-muted small fw-bold">SISA PIUTANG POKOK</div>
+                        <div class="fs-4 fw-bold text-danger mt-1" id="sum-sisa-pokok">Rp 0</div>
+                        <div class="small text-muted">Belum lunas</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <div class="text-muted small fw-bold">MENUNGGU PERSETUJUAN</div>
+                        <div class="fs-4 fw-bold text-warning mt-1" id="sum-pending-count">0</div>
+                        <div class="small text-muted">Pengajuan pending</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <div class="text-muted small fw-bold">PINJAMAN LUNAS</div>
+                        <div class="fs-4 fw-bold text-success mt-1" id="sum-paidoff-count">0</div>
+                        <div class="small text-muted">Riwayat selesai</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter & Table -->
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="card-header bg-white border-0 py-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
+                    <div class="btn-group btn-group-sm" role="group">
+                        <button class="btn btn-outline-dark active" onclick="filterLoans('', this)">Semua</button>
+                        <button class="btn btn-outline-warning" onclick="filterLoans('pending', this)">Pending</button>
+                        <button class="btn btn-outline-primary" onclick="filterLoans('active', this)">Aktif</button>
+                        <button class="btn btn-outline-success" onclick="filterLoans('paid_off', this)">Lunas</button>
+                        <button class="btn btn-outline-danger" onclick="filterLoans('rejected', this)">Ditolak</button>
+                    </div>
+                    <input type="text" id="loan-search" class="form-control form-control-sm w-auto" placeholder="Cari nama / kode...">
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">KODE</th>
+                                <th>ANGGOTA / NIP</th>
+                                <th>NOMINAL</th>
+                                <th>TENOR & BUNGA</th>
+                                <th>ANGSURAN/BLN</th>
+                                <th>SISA TAGIHAN</th>
+                                <th>STATUS</th>
+                                <th class="text-end pe-4">AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="loans-tbody">
+                            <tr><td colspan="8" class="text-center py-4 text-muted">Memuat data pinjaman...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Pengajuan Pinjaman -->
+    <div class="modal fade" id="modalPinjaman" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow rounded-4">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">Pengajuan Pinjaman Baru</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="form-pinjaman">
+                    <div class="modal-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Anggota Karyawan</label>
+                                <select class="form-select" id="loan-member" required></select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">Nominal Pinjaman (Rp)</label>
+                                <input type="number" class="form-control" id="loan-nominal" min="100000" step="50000" value="2000000" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Tenor (Bulan)</label>
+                                <input type="number" class="form-control" id="loan-tenor" min="1" max="60" value="6" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Bunga (% / Bulan)</label>
+                                <input type="number" class="form-control" id="loan-bunga" min="0" max="10" step="0.1" value="1.5" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Jenis Bunga</label>
+                                <select class="form-select" id="loan-jenis">
+                                    <option value="flat">Flat per Bulan</option>
+                                    <option value="menurun">Efektif / Menurun</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-bold">Keperluan / Keterangan</label>
+                                <input type="text" class="form-control" id="loan-keperluan" placeholder="Contoh: Kebutuhan keluarga / Pendidikan">
+                            </div>
+                        </div>
+                        <div class="alert alert-light border mt-3 mb-0" id="loan-sim-box">
+                            <div class="d-flex justify-content-between small fw-bold text-muted">
+                                <span>SIMULASI ANGSURAN</span>
+                                <span id="sim-angsuran" class="text-danger fs-6">Rp 0 / bln</span>
+                            </div>
+                            <div class="d-flex justify-content-between small mt-1">
+                                <span>Total Bunga: <b id="sim-bunga">Rp 0</b></span>
+                                <span>Total Pengembalian: <b id="sim-total">Rp 0</b></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-danger px-4 fw-bold">Kirim Pengajuan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail & Angsuran -->
+    <div class="modal fade" id="modalLoanDetail" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow rounded-4">
+                <div class="modal-header border-0">
+                    <div>
+                        <h5 class="modal-title fw-bold" id="detail-kode">Detail Pinjaman</h5>
+                        <div class="small text-muted" id="detail-member"></div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="detail-body"></div>
+                <div class="modal-footer border-0" id="detail-footer"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/pinjaman.js"></script>
+</body>
+</html>

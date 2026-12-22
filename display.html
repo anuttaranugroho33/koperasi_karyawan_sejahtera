@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKMP Koperasi - Layar Pelanggan</title>
+    <!-- Open Graph / WhatsApp / Facebook / Telegram Meta Tags -->
+    <meta name="description" content="Layar Monitor Transaksi dan Total Belanja Pelanggan KKMP.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KKMP Koperasi Kelurahan Merah Putih">
+    <meta property="og:title" content="KKMP Koperasi - Layar Pelanggan">
+    <meta property="og:description" content="Layar Monitor Transaksi dan Total Belanja Pelanggan KKMP.">
+    <meta property="og:image" content="assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KKMP Koperasi - Layar Pelanggan">
+    <meta name="twitter:description" content="Layar Monitor Transaksi dan Total Belanja Pelanggan KKMP.">
+    <meta name="twitter:image" content="assets/og-image.png">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
+    <link rel="shortcut icon" href="favicon.ico?v=4">
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --kkmp-red: #c8102e; 
+            --kkmp-dark: #0f172a;
+            --kkmp-gold: #ffd700;
+            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--kkmp-dark);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Header Branding */
+        .top-branding {
+            padding: 20px 40px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            z-index: 10;
+        }
+
+        .brand-logo-text {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-logo-text span { color: var(--kkmp-red); }
+
+        /* Main Container */
+        .display-wrapper {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 450px;
+            gap: 25px;
+            padding: 20px 40px;
+            overflow: hidden; /* Prevent body scroll */
+        }
+
+        /* Left Side: Shopping Cart */
+        .cart-panel {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(0,0,0,0.02);
+            height: 100%;
+        }
+
+        .panel-title {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--kkmp-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-items-container {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f5f9;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .item-info h4 { font-size: 1.2rem; font-weight: 700; margin: 0; color: #1e293b; }
+        .item-info span { font-size: 0.85rem; color: #94a3b8; font-weight: 500; }
+
+        .item-price { font-size: 1.2rem; font-weight: 800; color: var(--kkmp-red); }
+
+        /* Right Side Panels */
+        .side-panels {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: 100%;
+        }
+
+        /* Member Card - More Compact */
+        .member-card {
+            background: white;
+            border-radius: 25px;
+            padding: 20px 25px;
+            box-shadow: var(--card-shadow);
+            border-left: 6px solid var(--kkmp-red);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-shrink: 0;
+        }
+
+        .member-avatar {
+            width: 50px;
+            height: 50px;
+            background: #fff1f2;
+            color: var(--kkmp-red);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .member-info h5 { margin: 0; font-weight: 800; font-size: 1.15rem; color: #1e293b; text-transform: uppercase; }
+        .member-info p { margin: 0; color: #94a3b8; font-weight: 700; font-size: 0.7rem; letter-spacing: 1px; }
+
+        /* Current Item Focus - More Compact */
+        .focus-item-card {
+            background: var(--kkmp-dark);
+            color: white;
+            border-radius: 25px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(15, 23, 42, 0.15);
+            flex-shrink: 0;
+        }
+
+        .focus-item-card h6 { color: rgba(255,255,255,0.4); font-weight: 700; font-size: 0.7rem; letter-spacing: 1px; margin-bottom: 5px; }
+        .focus-item-card h2 { font-size: 1.6rem; font-weight: 800; margin: 0; line-height: 1.2; }
+        .focus-item-card .price { font-size: 2.2rem; font-weight: 900; color: var(--kkmp-gold); margin-top: 5px; }
+
+        /* Grand Total - Take remaining space but fit */
+        .total-card {
+            flex: 1;
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            border: 1px solid rgba(200, 16, 46, 0.05);
+            min-height: 0; /* Important for flex child */
+        }
+
+        .total-card h6 { color: var(--kkmp-red); font-weight: 900; letter-spacing: 4px; font-size: 1rem; margin-bottom: 10px; }
+        .total-card .amount { 
+            font-size: 3.8rem; 
+            font-weight: 950; 
+            color: var(--kkmp-red); 
+            line-height: 1; 
+            white-space: nowrap; 
+            letter-spacing: -2px;
+        }
+
+        /* Screens */
+        .screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 100; }
+        
+        .idle-screen {
+            background: var(--kkmp-dark);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at top right, #c8102e, transparent), var(--kkmp-dark);
+        }
+
+        .idle-screen h1 { font-size: 6rem; font-weight: 900; }
+        .idle-screen p { font-size: 2rem; opacity: 0.7; }
+
+        .finish-screen {
+            background: #10b981;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 200;
+        }
+
+        .d-none { display: none !important; }
+        
+        #clock-display { font-weight: 800; color: #64748b; font-size: 1.1rem; }
+    </style>
+</head>
+<body>
+
+    <!-- IDLE SCREEN -->
+    <div id="screen-idle" class="screen idle-screen">
+        <div id="idle-logo-container" class="mb-5">
+            <i class="fas fa-store text-white" style="font-size: 12rem; filter: drop-shadow(0 0 30px rgba(255,255,255,0.2));"></i>
+        </div>
+        <h1 class="display-1">SELAMAT DATANG</h1>
+        <p>Silakan letakkan belanjaan Anda di meja kasir.</p>
+        <div class="mt-5 pt-5 opacity-40">
+            <h3 class="fw-bold" id="idle-brand-name" data-brand-name data-brand-uppercase="true">KKMP</h3>
+        </div>
+    </div>
+
+    <!-- FINISH SCREEN -->
+    <div id="screen-finish" class="screen finish-screen d-none">
+        <div class="mb-4">
+            <i class="fas fa-check-circle" style="font-size: 15rem;"></i>
+        </div>
+        <h1 class="display-2 fw-900">TERIMA KASIH!</h1>
+        <div class="bg-white text-dark p-5 rounded-5 mt-4 shadow-lg" style="min-width: 400px;">
+            <div class="small fw-bold text-muted mb-1">KEMBALIAN ANDA</div>
+            <h1 class="display-2 fw-900" id="finish-kembali">Rp 0</h1>
+        </div>
+        <p class="mt-5 opacity-75 fs-4">Pastikan barang belanjaan Anda tidak tertinggal.</p>
+    </div>
+
+    <!-- MAIN DISPLAY -->
+    <header class="top-branding">
+        <div class="brand-logo-text d-flex align-items-center gap-2" id="display-header-brand">KKMP <span>KOPERASI</span></div>
+        <div id="clock-display">12:00:00</div>
+    </header>
+
+    <div id="screen-active" class="display-wrapper d-none">
+        <!-- LEFT: CART -->
+        <div class="cart-panel">
+            <div class="panel-title">
+                <span>Daftar Belanjaan</span>
+                <span id="active-item-count" class="badge bg-danger rounded-pill px-3">0 ITEMS</span>
+            </div>
+            <div id="customer-cart-list" class="cart-items-container">
+                <!-- Items here -->
+            </div>
+        </div>
+
+        <!-- RIGHT: INFO & TOTAL -->
+        <div class="side-panels">
+            <!-- Member Info -->
+            <div class="member-card">
+                <div class="member-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="member-info">
+                    <p>INFORMASI ANGGOTA</p>
+                    <h5 id="customer-member-name">Bukan Anggota</h5>
+                </div>
+            </div>
+
+            <!-- Focus Item -->
+            <div class="focus-item-card">
+                <h6>ITEM TERBARU</h6>
+                <h2 id="last-item-name">-</h2>
+                <div class="price" id="last-item-price">Rp 0</div>
+            </div>
+
+            <!-- Grand Total -->
+            <div class="total-card">
+                <h6>TOTAL PEMBAYARAN</h6>
+                <div class="amount" id="customer-total">Rp 0</div>
+                <div class="mt-4 pt-4 border-top opacity-50 d-flex align-items-center justify-content-center">
+                    <i class="fas fa-qrcode fs-3 me-3 text-danger"></i>
+                    <span class="fw-bold">Menerima Pembayaran QRIS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js?v=5.0"></script>
+    <script src="js/app.js?v=10.0"></script>
+    <script src="js/display.js?v=6.0"></script>
+    <script>
+        // Real-time Clock
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('clock-display').innerText = now.toLocaleTimeString('id-ID');
+        }, 1000);
+    </script>
+</body>
+</html>

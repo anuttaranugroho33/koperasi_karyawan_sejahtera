@@ -1,0 +1,25 @@
+# Kredensial & konfigurasi sensitif produksi
+api/config.php
+config.php
+.env
+.env.*
+
+# File backup, impor/ekspor data, arsip & dokumen
+*.json
+!manifest.json
+*.csv
+*.docx
+*.xlsx
+*.zip
+*.tar.gz
+*.sql
+!api/schema.sql
+
+# Folder patch produksi lokal & log
+UPLOAD_KKMP/
+*.log
+error_log
+
+# File sistem / OS
+.DS_Store
+Thumbs.db

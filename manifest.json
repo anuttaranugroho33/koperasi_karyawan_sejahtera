@@ -1,0 +1,23 @@
+{
+  "name": "Koperasi Karyawan Sejahtera",
+  "short_name": "KKS App",
+  "description": "Sistem Kasir Digital POS, Simpan Pinjam & Portal Anggota Koperasi Karyawan Sejahtera",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#dc3545",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

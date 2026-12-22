@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKMP Koperasi - Transaksi Kasir</title>
+    <!-- Open Graph / WhatsApp / Facebook / Telegram Meta Tags -->
+    <meta name="description" content="Layanan Kasir POS Cepat, Scan Barcode, dan Transaksi Anggota KKMP.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KKMP Koperasi Kelurahan Merah Putih">
+    <meta property="og:title" content="KKMP Koperasi - Transaksi Kasir">
+    <meta property="og:description" content="Layanan Kasir POS Cepat, Scan Barcode, dan Transaksi Anggota KKMP.">
+    <meta property="og:image" content="assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KKMP Koperasi - Transaksi Kasir">
+    <meta name="twitter:description" content="Layanan Kasir POS Cepat, Scan Barcode, dan Transaksi Anggota KKMP.">
+    <meta name="twitter:image" content="assets/og-image.png">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
+    <link rel="shortcut icon" href="favicon.ico?v=4">
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=7.0">
+
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#dc3545">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    
+
+    <style id="kkmp-bulletproof-layout">
+/* ===== KKMP BULLETPROOF SIDEBAR & LAYOUT (Gambar 1 Match) ===== */
+:root {
+    --kkmp-red: #dc2626;
+    --kkmp-red-dark: #b91c1c;
+    --kkmp-red-light: #fee2e2;
+    --kkmp-dark: #0f172a;
+    --kkmp-text: #334155;
+    --kkmp-bg: #f8fafc;
+    --sidebar-w: 260px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    background-color: var(--kkmp-bg) !important;
+    color: var(--kkmp-text);
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh;
+}
+
+/* Sidebar Fixed Left */
+.sidebar, aside#sidebarMenu {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: var(--sidebar-w) !important;
+    height: 100vh !important;
+    background: #ffffff !important;
+    border-right: 1px solid #e2e8f0 !important;
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.04) !important;
+    z-index: 1040 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: transform 0.3s ease, margin-left 0.3s ease !important;
+}
+
+.sidebar .brand-wrapper {
+    padding: 20px 20px 16px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+}
+
+.sidebar-brand {
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    color: var(--kkmp-red) !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    line-height: 1.2 !important;
+}
+
+.sidebar-brand i {
+    font-size: 1.3rem !important;
+    color: var(--kkmp-red) !important;
+}
+
+/* Nav Menu Column */
+.sidebar ul.nav, .sidebar .nav {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    padding: 12px 10px !important;
+    margin: 0 !important;
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    list-style: none !important;
+}
+
+.sidebar ul.nav::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar ul.nav::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+
+.sidebar .nav-item {
+    margin: 2px 0 !important;
+    width: 100% !important;
+    list-style: none !important;
+}
+
+.sidebar .nav-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    color: #475569 !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+    width: 100% !important;
+}
+
+.sidebar .nav-link i {
+    font-size: 1.05rem !important;
+    width: 22px !important;
+    text-align: center !important;
+    color: #64748b !important;
+    transition: color 0.2s ease !important;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #fef2f2 !important;
+    color: var(--kkmp-red) !important;
+}
+
+.sidebar .nav-link:hover i {
+    color: var(--kkmp-red) !important;
+}
+
+.sidebar .nav-link.active {
+    background: var(--kkmp-red) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3) !important;
+}
+
+.sidebar .nav-link.active i {
+    color: #ffffff !important;
+}
+
+/* Sidebar Footer & Logout */
+.sidebar-footer {
+    padding: 14px 16px 16px !important;
+    border-top: 1px solid #f1f5f9 !important;
+    margin-top: auto !important;
+    background: #ffffff !important;
+}
+
+.sidebar-footer .btn-danger {
+    background-color: var(--kkmp-red) !important;
+    border-color: var(--kkmp-red) !important;
+    border-radius: 50px !important;
+    padding: 10px 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    font-size: 0.88rem !important;
+    width: 100% !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
+}
+
+.sidebar-footer .btn-danger:hover {
+    background-color: var(--kkmp-red-dark) !important;
+    border-color: var(--kkmp-red-dark) !important;
+}
+
+/* Main Content Area */
+.main-content {
+    margin-left: var(--sidebar-w) !important;
+    padding: 24px 32px !important;
+    min-height: 100vh !important;
+    background-color: var(--kkmp-bg) !important;
+    position: relative !important;
+    z-index: 1 !important;
+    transition: margin-left 0.3s ease !important;
+}
+
+/* Hide Mobile Header on Desktop */
+.mobile-header {
+    display: none !important;
+}
+
+/* Mobile Responsive (< 992px) */
+@media (max-width: 991.98px) {
+    .mobile-header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: 60px !important;
+        background: #ffffff !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0 16px !important;
+        z-index: 1030 !important;
+    }
+
+    .sidebar, aside#sidebarMenu {
+        transform: translateX(-100%) !important;
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .sidebar.show-mobile, .sidebar.active, aside#sidebarMenu.show-mobile {
+        transform: translateX(0) !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding: 16px !important;
+        padding-top: 76px !important;
+    }
+
+    .sidebar-overlay {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        background: rgba(0, 0, 0, 0.4) !important;
+        backdrop-filter: blur(2px) !important;
+        z-index: 1035 !important;
+        display: none !important;
+    }
+
+    .sidebar-overlay.show {
+        display: block !important;
+    }
+}
+
+/* ============================================================
+   EXECUTIVE LUXURY POS STYLES
+   ============================================================ */
+.pos-card {
+    background: #ffffff !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(0, 0, 0, 0.02) !important;
+    transition: all 0.2s ease !important;
+}
+
+.pos-card-header {
+    padding: 14px 18px !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    border-radius: 20px 20px 0 0 !important;
+}
+
+.pos-total-display {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+    border-radius: 16px !important;
+    padding: 16px 20px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.45) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.pos-total-display::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+}
+
+.quick-cash-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+    margin-top: 8px !important;
+}
+
+.btn-quick-cash {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    padding: 8px 4px !important;
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    color: #334155 !important;
+    transition: all 0.18s ease !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    user-select: none !important;
+}
+
+.btn-quick-cash:hover {
+    background: #fee2e2 !important;
+    border-color: #fca5a5 !important;
+    color: var(--kkmp-red) !important;
+    transform: translateY(-1px) !important;
+}
+
+.btn-quick-cash.btn-uang-pas {
+    background: #ecfdf5 !important;
+    border-color: #a7f3d0 !important;
+    color: #059669 !important;
+}
+.btn-quick-cash.btn-uang-pas:hover {
+    background: #d1fae5 !important;
+    border-color: #6ee7b7 !important;
+    color: #047857 !important;
+}
+
+.btn-confirm-pay {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%) !important;
+    border: none !important;
+    border-radius: 14px !important;
+    padding: 14px 20px !important;
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 20px -4px rgba(22, 163, 74, 0.45) !important;
+    transition: all 0.2s ease !important;
+}
+.btn-confirm-pay:hover:not(:disabled) {
+    background: linear-gradient(135deg, #15803d 0%, #166534 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 12px 24px -4px rgba(22, 163, 74, 0.55) !important;
+}
+.btn-confirm-pay:disabled {
+    opacity: 0.6 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+</style>
+</head>
+<body class="bg-light">
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="d-flex align-items-center">
+            <button class="btn btn-light me-3 border-0 shadow-sm" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <span class="fw-bold fs-5 text-danger"><i class="fas fa-store me-2"></i>KKMP</span>
+        </div>
+        <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="logoutUser()">
+            <i class="fas fa-sign-out-alt"></i>
+        </button>
+    </div>
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Dashboard -->
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="brand-wrapper">
+            <a class="sidebar-brand" href="app.html">
+                <i class="fas fa-store text-danger"></i>
+                <span class="text-dark">KKMP <span class="text-danger">KOPERASI</span></span>
+            </a>
+        </div>
+        <ul class="nav">
+            <li class="nav-item"><a class="nav-link" href="app.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link active" href="kasir.html"><i class="fas fa-cash-register"></i> Kasir</a></li>
+            <li class="nav-item"><a class="nav-link" href="produk.html"><i class="fas fa-box"></i> Produk</a></li>
+            <li class="nav-item"><a class="nav-link" href="opname.html"><i class="fas fa-clipboard-check"></i> Stok Opname</a></li>
+            <li class="nav-item"><a class="nav-link" href="belanja.html"><i class="fas fa-shopping-cart"></i> Belanja Stok</a></li>
+            <li class="nav-item"><a class="nav-link" href="member.html"><i class="fas fa-users"></i> Anggota</a></li>
+            <li class="nav-item"><a class="nav-link" href="supplier.html"><i class="fas fa-truck-loading"></i> Supplier</a></li>
+            <li class="nav-item"><a class="nav-link" href="laporan.html"><i class="fas fa-file-invoice-dollar"></i> Laporan</a></li>
+            <li class="nav-item"><a class="nav-link" href="pengeluaran.html"><i class="fas fa-wallet"></i> Pengeluaran</a></li>
+            <li class="nav-item"><a class="nav-link" href="neraca.html"><i class="fas fa-balance-scale"></i> Neraca</a></li>
+            <li class="nav-item"><a class="nav-link" href="pengaturan.html"><i class="fas fa-cog"></i> Pengaturan</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn btn-danger w-100 rounded-pill fw-bold shadow-sm" onclick="logoutUser()">
+                <i class="fas fa-sign-out-alt me-2"></i>LOGOUT
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" style="transition: 0.3s; background-color: #f8f9fa;">
+        <div class="container-fluid px-lg-5 my-3">
+        <!-- Quick Action Bar (Toolbar Responsif) -->
+        <div class="row g-2 mb-4 mt-1">
+            <div class="col-12">
+                <div class="glass-effect p-2 p-md-3 rounded-4 shadow-sm border-0 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div class="d-flex align-items-center">
+                        <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center me-2 me-md-3 shadow-sm" style="width: 38px; height: 38px; md-width: 45px; md-height: 45px; background: linear-gradient(135deg, #e63946, #c1121f) !important;">
+                            <i class="fas fa-user-shield text-white fs-6 fs-md-5"></i>
+                        </div>
+                        <div>
+                            <span class="small fw-bold d-block text-danger op-75" style="font-size: 0.6rem; letter-spacing: 0.5px;">PETUGAS</span>
+                            <span class="fw-bold text-dark text-uppercase" id="display-cashier-name" style="font-size: 0.85rem; md-font-size: 1rem;">Kasir</span>
+                        </div>
+                    </div>
+                    <!-- Admin-only Transaction Date Picker (Input Susulan) -->
+                    <div id="admin-tx-date-wrapper" class="d-none align-items-center gap-2 bg-light border rounded-pill px-3 py-1">
+                        <i class="fas fa-calendar-alt text-danger" id="tx-date-icon"></i>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="small fw-bold text-muted d-none d-xl-inline" style="font-size: 0.68rem; letter-spacing: 0.3px;">TGL TRANSAKSI:</span>
+                            <input type="date" id="input-transaksi-tanggal" class="form-control form-control-sm border-0 bg-transparent fw-bold text-dark p-0" style="width: 132px; box-shadow: none; cursor: pointer;" title="Pilih Tanggal Transaksi (Khusus Admin)">
+                        </div>
+                        <button type="button" id="btn-reset-tx-date" class="btn btn-xs btn-warning rounded-pill px-2 py-0 fw-bold d-none" style="font-size: 0.68rem; line-height: 1.5;" onclick="window.resetTransactionDate()" title="Kembalikan ke tanggal hari ini">
+                            Hari Ini
+                        </button>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-success rounded-pill px-3 fw-bold shadow-sm btn-sm btn-md-base d-flex align-items-center border-0" id="btn-kas-awal-badge" onclick="handleShiftBadgeClick()" title="Buka Shift / Atur Kas Awal Laci">
+                            <i class="fas fa-door-open me-1 me-md-2" id="kas-awal-badge-icon"></i>
+                            <span id="kas-awal-badge-text">BUKA SHIFT</span>
+                        </button>
+                        <!-- d-none d-md-flex artinya tombol ini sembunyi di HP, muncul di Laptop -->
+                        <button class="btn btn-danger rounded-pill px-3 px-md-4 fw-bold shadow-sm d-none align-items-center border-0 btn-sm btn-md-base" id="btn-tutup-buku" onclick="openClosingModal()" style="background: linear-gradient(135deg, #e63946, #c1121f) !important;">
+                            <i class="fas fa-file-invoice-dollar me-1 me-md-2"></i>TUTUP BUKU
+                        </button>
+                        <button class="btn btn-outline-danger rounded-pill px-3 px-md-4 fw-bold d-none d-md-flex align-items-center bg-white btn-sm btn-md-base" onclick="openCustomerDisplay()">
+                            <i class="fas fa-desktop me-2"></i>PELANGGAN
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <!-- Bagian Kiri: Pilih Produk & Scan (col-lg-4) -->
+            <div class="col-lg-4">
+                <div class="pos-card h-100 p-0">
+                    <div class="pos-card-header d-flex align-items-center justify-content-between">
+                        <h6 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2">
+                            <i class="fas fa-barcode text-danger"></i>
+                            <span>Pilih / Scan Produk</span>
+                        </h6>
+                        <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 rounded-pill px-2 py-1 small fw-bold">Katalog</span>
+                    </div>
+                    <div class="card-body p-3">
+                        <div class="mb-3">
+                            <label class="small text-muted fw-bold mb-1" style="font-size: 0.72rem;">MEMBER (OPSIONAL)</label>
+                            <select class="form-select border-0 bg-light rounded-3 fw-semibold" id="select-member">
+                                <option value="">Bukan Anggota</option>
+                            </select>
+                            <div id="member-point-info" class="small text-success mt-1 d-none" style="font-size: 0.75rem;">
+                                <i class="fas fa-star me-1"></i>Anggota terpilih. Poin: <span id="potential-points" class="fw-bold">0</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="small text-muted fw-bold mb-1" style="font-size: 0.72rem;">FILTER KATEGORI</label>
+                            <select class="form-select border-0 bg-light rounded-3 fw-semibold" id="filter-kategori">
+                                <option value="">Semua Kategori</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-danger small fw-bold mb-1" style="font-size: 0.72rem;">
+                                <i class="fas fa-qrcode me-1"></i>SCAN BARCODE / NIK
+                            </label>
+                            <div class="input-group shadow-sm">
+                                <span class="input-group-text bg-danger text-white border-0 rounded-start-3"><i class="fas fa-qrcode"></i></span>
+                                <input type="text" class="form-control border-0 bg-light fw-bold rounded-end-3" id="input-barcode" placeholder="Scan barcode..." autofocus>
+                            </div>
+                            <div id="barcode-status" class="small mt-1 text-muted" style="min-height: 18px;"></div>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label text-muted small fw-bold mb-1" style="font-size: 0.72rem;">CARI PRODUK MANUAL</label>
+                            <div class="input-group shadow-sm">
+                                <span class="input-group-text bg-light border-0 rounded-start-3"><i class="fas fa-search text-muted"></i></span>
+                                <select class="form-select border-0 bg-light rounded-end-3 fw-semibold" id="select-produk">
+                                    <option value="">Pilih Produk...</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div id="product-details" class="d-none mt-3 p-3 bg-light rounded-3 border">
+                            <h6 id="detail-nama" class="fw-bold mb-1 text-dark"></h6>
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge bg-white text-dark border shadow-sm">Stok: <span id="detail-stok" class="fw-bold"></span></span>
+                                <h5 id="detail-harga" class="text-success fw-bold mb-0"></h5>
+                            </div>
+                            
+                            <div class="d-flex align-items-center gap-2 mt-2">
+                                <div class="input-group" style="max-width: 130px;">
+                                    <button class="btn btn-outline-danger border-0 bg-white" type="button" onclick="adjustQty(-1)"><i class="fas fa-minus"></i></button>
+                                    <input type="number" class="form-control text-center border-0 bg-white fw-bold" id="input-qty" value="1" min="1">
+                                    <button class="btn btn-outline-success border-0 bg-white" type="button" onclick="adjustQty(1)"><i class="fas fa-plus"></i></button>
+                                </div>
+                                <button class="btn btn-danger flex-grow-1 fw-bold rounded-3 shadow-sm py-2" id="btn-add-cart">
+                                    <i class="fas fa-cart-plus me-1"></i>+ Keranjang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian Tengah: Keranjang Belanja (col-lg-4) -->
+            <div class="col-lg-4">
+                <div class="pos-card h-100 p-0 d-flex flex-column">
+                    <div class="pos-card-header d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2">
+                            <i class="fas fa-shopping-cart text-danger"></i>
+                            <span>Keranjang Belanja</span>
+                        </h6>
+                        <button class="btn btn-sm btn-link text-danger text-decoration-none fw-bold p-0" onclick="clearCart()" style="font-size: 0.78rem;">
+                            <i class="fas fa-trash-alt me-1"></i>Kosongkan
+                        </button>
+                    </div>
+                    <div class="card-body p-0 flex-grow-1 d-flex flex-column">
+                        <div class="table-responsive flex-grow-1" style="max-height: 440px; min-height: 280px;">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="bg-light sticky-top" style="font-size: 0.75rem;">
+                                    <tr class="text-muted text-uppercase">
+                                        <th class="ps-3 py-2" width="45%">Item</th>
+                                        <th class="text-center py-2" width="22%">Qty</th>
+                                        <th class="text-end py-2" width="23%">Subtotal</th>
+                                        <th class="text-center pe-3 py-2" width="10%"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cart-list">
+                                    <!-- List item keranjang -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div id="cart-empty" class="text-center p-4 my-auto">
+                            <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex p-3 text-danger mb-2">
+                                <i class="fas fa-shopping-cart fa-2x"></i>
+                            </div>
+                            <p class="text-muted small fw-semibold mb-0">Keranjang masih kosong.<br>Scan barcode atau pilih produk di sebelah kiri.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian Kanan: Kasir & Pembayaran Terpadu (col-lg-4) -->
+            <div class="col-lg-4">
+                <div class="pos-card h-100 p-0 d-flex flex-column">
+                    <div class="pos-card-header d-flex justify-content-between align-items-center">
+                        <h6 class="mb-0 fw-bold text-dark d-flex align-items-center gap-2">
+                            <i class="fas fa-cash-register text-success"></i>
+                            <span>Pembayaran</span>
+                        </h6>
+                        <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-2 py-1 small fw-bold">Kasir</span>
+                    </div>
+                    <div class="card-body p-3 d-flex flex-column gap-3">
+                        <!-- Total Harga Glamour Display -->
+                        <div class="pos-total-display">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="text-uppercase small fw-bold text-white-50" style="letter-spacing: 0.5px; font-size: 0.72rem;">TOTAL TAGIHAN</span>
+                                <span class="badge bg-danger rounded-pill px-2 py-0 fw-bold" style="font-size: 0.68rem;">IDR</span>
+                            </div>
+                            <div class="h2 fw-bold text-white mb-0" id="display-total" style="letter-spacing: -0.5px;">Rp 0</div>
+                        </div>
+
+                        <!-- Backdate Warning Banner (Khusus Admin Input Susulan) -->
+                        <div id="backdate-alert-banner" class="alert alert-warning border-warning py-2 px-3 rounded-3 mb-0 d-none" style="font-size: 0.78rem;">
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <div class="fw-bold text-dark">
+                                    <i class="fas fa-history text-warning me-1"></i>
+                                    <span id="backdate-alert-text">Input Susulan</span>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-outline-dark py-0 px-2 rounded-pill fw-bold" style="font-size: 0.7rem;" onclick="window.resetTransactionDate()">
+                                    Hari Ini
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Metode Bayar -->
+                        <div>
+                            <label class="small text-muted fw-bold mb-1" style="font-size: 0.72rem;">METODE PEMBAYARAN</label>
+                            <select class="form-select border-0 bg-light rounded-3 fw-bold" id="pembayaran-metode">
+                                <option value="Tunai">💵 Tunai (Cash)</option>
+                                <option value="QRIS">📱 QRIS / E-Wallet</option>
+                                <option value="Transfer">🏦 Transfer Bank</option>
+                                <option value="Potong Gaji">💳 Potong Gaji (Kredit Karyawan)</option>
+                            </select>
+                        </div>
+
+                        <!-- Input Nominal Bayar -->
+                        <div id="section-input-bayar">
+                            <label class="small text-muted fw-bold mb-1" style="font-size: 0.72rem;">NOMINAL BAYAR</label>
+                            <div class="input-group shadow-sm">
+                                <span class="input-group-text bg-white border-0 text-success fw-bold rounded-start-3">Rp</span>
+                                <input type="text" inputmode="numeric" class="form-control border-0 bg-light fw-bold fs-5 rounded-end-3" id="input-bayar" placeholder="0">
+                            </div>
+
+                            <!-- QUICK CASH BUTTONS (Uang Pas & Pecahan Standar) -->
+                            <div class="quick-cash-grid mt-2" id="quick-cash-container">
+                                <button type="button" class="btn-quick-cash btn-uang-pas" onclick="window.setQuickCash('pas')">
+                                    <i class="fas fa-check-circle me-1"></i>Uang Pas
+                                </button>
+                                <button type="button" class="btn-quick-cash" onclick="window.setQuickCash(10000)">10.000</button>
+                                <button type="button" class="btn-quick-cash" onclick="window.setQuickCash(20000)">20.000</button>
+                                <button type="button" class="btn-quick-cash" onclick="window.setQuickCash(50000)">50.000</button>
+                                <button type="button" class="btn-quick-cash" onclick="window.setQuickCash(100000)">100.000</button>
+                                <button type="button" class="btn-quick-cash" onclick="window.setQuickCash(200000)">200.000</button>
+                            </div>
+                        </div>
+
+                        <!-- Kembalian Display -->
+                        <div id="section-kembalian" class="bg-light p-2 px-3 rounded-3 border d-flex justify-content-between align-items-center">
+                            <span class="small text-muted fw-bold" style="font-size: 0.72rem;">KEMBALIAN:</span>
+                            <div class="h5 fw-bold mb-0 text-danger" id="display-kembalian">Rp 0</div>
+                        </div>
+
+                        <!-- Dynamic QRIS / Bank Transfer Display -->
+                        <div id="payment-info-card" class="card border-0 bg-white shadow-sm d-none">
+                            <div class="card-body p-2 bg-light rounded-3">
+                                <div id="qris-display" class="text-center d-none">
+                                    <h6 class="fw-bold mb-1 small text-muted text-uppercase" style="font-size: 0.7rem;">Scan QRIS untuk Bayar</h6>
+                                    <img id="qris-img" src="" class="img-fluid rounded-3 border mb-1 shadow-sm d-none" style="max-height: 140px;">
+                                    <div id="qris-placeholder" class="p-2 bg-white rounded-3 border border-dashed mb-1 d-none">
+                                        <i class="fas fa-qrcode fa-2x text-muted mb-1 opacity-50"></i>
+                                        <p class="small text-muted mb-0" style="font-size: 0.7rem;">QRIS belum diunggah.<br>Atur di <b>Pengaturan</b>.</p>
+                                    </div>
+                                    <div class="alert alert-warning py-1 px-2 border-0 small mb-0" style="font-size: 0.68rem;">
+                                        <i class="fas fa-info-circle me-1"></i>Tunjukkan ini ke pelanggan
+                                    </div>
+                                </div>
+                                <div id="bank-display" class="d-none small">
+                                    <h6 class="fw-bold mb-1 small text-muted text-uppercase" style="font-size: 0.7rem;">Transfer Bank / E-Wallet</h6>
+                                    <div class="p-1">
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span class="text-muted">Bank:</span>
+                                            <span class="fw-bold" id="display-bank-name">-</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <span class="text-muted">Nomor:</span>
+                                            <span class="fw-bold text-danger" id="display-bank-acc">-</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span class="text-muted">A/N:</span>
+                                            <span class="fw-bold" id="display-bank-holder">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Konfirmasi Bayar (Selalu Terlihat) -->
+                        <div class="mt-auto pt-2">
+                            <button class="btn btn-confirm-pay w-100" id="btn-save-transaction" disabled>
+                                <i class="fas fa-check-circle me-2"></i>KONFIRMASI BAYAR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sticky Bottom Bar (Hanya Muncul di Mobile/Tablet) -->
+        <!-- d-lg-none artinya elemen ini HILANG di layar Laptop (Large) -->
+        <div class="mobile-bottom-bar d-lg-none">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <div>
+                    <div class="total-label">TOTAL PEMBAYARAN</div>
+                    <div class="total-value" id="display-total-mobile">Rp 0</div>
+                </div>
+                <button class="btn btn-danger rounded-pill px-4 fw-bold shadow-sm" 
+                        onclick="document.getElementById('section-input-bayar').scrollIntoView({behavior: 'smooth', block: 'center'})"
+                        style="height: 50px; background: var(--kkmp-red) !important;">
+                    BAYAR <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Success -->
+    <div class="modal fade" id="modalSuccess" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center p-5 border-0 rounded-4">
+                <div class="mb-4">
+                    <i class="fas fa-check-circle text-success" style="font-size: 5rem;"></i>
+                </div>
+                <h2 class="fw-bold mb-3">Transaksi Berhasil!</h2>
+                <p class="text-muted mb-3">Pembayaran telah diterima dan stok produk diperbarui.</p>
+                <div id="modal-tx-date-info" class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-3 d-none" style="font-size: 0.8rem;"></div>
+                <div class="bg-light p-3 rounded mb-4">
+                    <span class="small text-muted d-block font-monospace">KEMBALIAN</span>
+                    <h3 class="fw-bold mb-0 text-dark" id="modal-kembalian">Rp 0</h3>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="button" class="btn btn-outline-primary py-3 fw-bold" id="btn-print-receipt">
+                        <i class="fas fa-print me-2"></i>Cetak Struk
+                    </button>
+                    <button type="button" class="btn btn-success py-3 fw-bold" id="btn-wa-receipt">
+                        <i class="fab fa-whatsapp me-2"></i>Kirim via WhatsApp
+                    </button>
+                    <button type="button" class="btn btn-warning py-2 fw-bold d-none" id="btn-next-backdate" data-bs-dismiss="modal">
+                        <i class="fas fa-calendar-plus me-2"></i>Input Susulan Tgl Ini Lagi
+                    </button>
+                    <button type="button" class="btn btn-primary py-3" data-bs-dismiss="modal" onclick="location.reload()">Selesai & Transaksi Baru</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Tutup Buku (Daily Closing) - Tema Merah Putih Proporsional -->
+    <div class="modal fade" id="modalClosing" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" style="max-width: 920px;">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                <div class="modal-body p-0">
+                    <div class="row g-0">
+                        <!-- Sisi Kiri: Merah Koperasi dengan Kartu Putih Seimbang -->
+                        <div class="col-lg-5 text-white p-4 d-flex flex-column justify-content-between" style="background: linear-gradient(155deg, #b91c1c 0%, #dc2626 55%, #ef4444 100%);">
+                            <div>
+                                <div class="d-flex align-items-center justify-content-between mb-1">
+                                    <h5 class="fw-bold mb-0"><i class="fas fa-file-invoice-dollar me-2"></i>Summary Penutupan</h5>
+                                    <span class="badge bg-white text-danger fw-bold px-2 py-1 rounded-pill" style="font-size: 0.65rem;">MERAH PUTIH</span>
+                                </div>
+                                <p class="small mb-3" style="color: rgba(255,255,255,0.85); font-size: 0.78rem;">Ringkasan transaksi sejak tutup buku terakhir.</p>
+                            </div>
+
+                            <div class="d-flex flex-column gap-2 my-auto">
+                                <div class="px-3 py-2 rounded-3 d-flex justify-content-between align-items-center" style="background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);">
+                                    <span class="small fw-bold" style="font-size: 0.74rem; letter-spacing: 0.4px;">TOTAL TRANSAKSI</span>
+                                    <span class="fs-5 fw-bold" id="closing-count">0</span>
+                                </div>
+                                
+                                <div class="px-3 py-2 rounded-3 bg-white shadow-sm d-flex justify-content-between align-items-center" style="border-left: 4px solid #f59e0b;">
+                                    <span class="small fw-bold" style="color: #b45309; font-size: 0.72rem;">KAS AWAL LACI</span>
+                                    <span class="fs-6 fw-bold" id="closing-awal" style="color: #1e293b;">Rp 0</span>
+                                </div>
+
+                                <div class="px-3 py-2 rounded-3 bg-white shadow-sm d-flex justify-content-between align-items-center" style="border-left: 4px solid #16a34a;">
+                                    <span class="small fw-bold" style="color: #15803d; font-size: 0.72rem;">PENJUALAN TUNAI</span>
+                                    <span class="fs-5 fw-bold" id="closing-cash" style="color: #16a34a;">Rp 0</span>
+                                </div>
+
+                                <div class="px-3 py-2 rounded-3 shadow-sm d-flex justify-content-between align-items-center" style="background: #fff5f5; border: 1px solid #fecaca; border-left: 4px solid #b91c1c;">
+                                    <div>
+                                        <span class="small fw-bold d-block" style="color: #b91c1c; font-size: 0.72rem;">SEHARUSNYA DI LACI</span>
+                                        <span class="text-muted" style="font-size: 0.68rem;">(Kas Awal + Tunai)</span>
+                                    </div>
+                                    <span class="fs-4 fw-extrabold" id="closing-expected-cash" style="color: #0f172a;">Rp 0</span>
+                                </div>
+                                
+                                <div class="px-3 py-2 rounded-3 bg-white shadow-sm d-flex justify-content-between align-items-center" style="border-left: 4px solid #2563eb;">
+                                    <span class="small fw-bold" style="color: #1d4ed8; font-size: 0.72rem;">NON-TUNAI (QRIS/TRF)</span>
+                                    <span class="fs-5 fw-bold" id="closing-non-cash" style="color: #2563eb;">Rp 0</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 pt-2 small" style="color: rgba(255,255,255,0.82); font-size: 0.72rem; border-top: 1px solid rgba(255,255,255,0.18);">
+                                <i class="fas fa-shield-alt me-1"></i> Data diamankan secara real-time.
+                            </div>
+                        </div>
+                        
+                        <!-- Sisi Kanan: Putih Bersih Input Rekonsiliasi -->
+                        <div class="col-lg-7 bg-white p-4 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                                    <h5 class="fw-bold text-dark mb-0"><i class="fas fa-calculator text-danger me-2"></i>Rekonsiliasi Kas Toko</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                
+                                <div class="card border-0 bg-light rounded-4 p-3 mb-3">
+                                    <label class="small text-muted fw-bold d-block mb-2 text-center" style="font-size: 0.72rem; letter-spacing: 0.4px;">HITUNG &amp; MASUKKAN UANG TUNAI DI LACI</label>
+                                    <div class="input-group mx-auto shadow-sm rounded-3 overflow-hidden" style="max-width: 340px; border: 1px solid #e2e8f0;">
+                                        <span class="input-group-text bg-white border-0 text-danger fw-bold fs-5 ps-3">Rp</span>
+                                        <input type="text" class="form-control border-0 bg-white fw-bold fs-3 text-end pe-3 py-2" id="closing-actual-cash" placeholder="0" onkeyup="calculateClosingDiff()">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="small text-muted fw-bold d-block mb-1" style="font-size: 0.72rem;">CATATAN / KETERANGAN SHIFT (OPSIONAL)</label>
+                                    <input type="text" class="form-control form-control-sm border bg-light rounded-3 py-2 px-3 shadow-none" id="closing-note" placeholder="Contoh: Shift 1 - Aman / Stok Berlebih...">
+                                </div>
+
+                                <div class="text-center py-2 px-3 rounded-4 mb-3" id="closing-diff-box" style="background-color: #f8fafc; border: 1.5px dashed #cbd5e1;">
+                                    <span class="small text-muted fw-bold d-block" style="font-size: 0.7rem; letter-spacing: 0.4px;">SELISIH PERHITUNGAN</span>
+                                    <h2 class="fw-extrabold mb-1" id="closing-diff" style="font-size: 1.85rem;">Rp 0</h2>
+                                    <div id="closing-status-msg" class="fw-bold d-inline-block px-3 py-1 rounded-pill" style="font-size: 0.75rem;">Menunggu input...</div>
+                                </div>
+                                
+                                <div class="alert alert-warning border-0 rounded-3 py-2 px-3 mb-3 d-flex align-items-center" style="font-size: 0.78rem;">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    <span>Penutupan buku mengunci sesi kasir saat ini dan mencetak struk serah terima resmi.</span>
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid gap-1">
+                                <button type="button" class="btn btn-danger py-2 fw-bold shadow-sm rounded-pill" id="btn-save-closing" onclick="saveClosingReport()" style="background: linear-gradient(135deg, #e63946, #c1121f);">
+                                    <i class="fas fa-check-circle me-2"></i>SIMPAN &amp; CETAK REKONSILIASI
+                                </button>
+                                <button type="button" class="btn btn-link btn-sm text-muted text-decoration-none py-1" data-bs-dismiss="modal">Batalkan Proses</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Buka Toko / Input Kas Awal Laci -->
+    <div class="modal fade" id="modalOpenStore" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                <div class="modal-header border-0 text-white py-3 px-4" style="background: linear-gradient(135deg, #e63946, #c1121f);">
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0"><i class="fas fa-store me-2"></i>Buka Toko &amp; Kas Awal Laci</h5>
+                        <small class="opacity-75">Masukkan uang tunai kembalian yang ada di laci kasir (boleh Rp 0)</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white d-none" id="btn-close-open-store" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-3 p-md-4">
+                    <div class="bg-light rounded-4 p-3 mb-3">
+                        <label class="small text-muted fw-bold d-block mb-2 text-center">JUMLAH UANG TUNAI AWAL DI LACI</label>
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-white border-0 text-danger fw-bold fs-4">Rp</span>
+                            <input type="text" class="form-control border-0 bg-white fw-bold fs-2 text-center" id="open-shift-cash" placeholder="0" onkeyup="formatShiftCashInput()" onkeydown="if(event.key==='Enter'){event.preventDefault();submitOpenShift(false);}">
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 justify-content-center mb-3">
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-bold" onclick="setQuickShiftCash(0)">Rp 0</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-bold" onclick="setQuickShiftCash(100000)">Rp 100.000</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-bold" onclick="setQuickShiftCash(200000)">Rp 200.000</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-bold" onclick="setQuickShiftCash(300000)">Rp 300.000</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill px-3 fw-bold" onclick="setQuickShiftCash(500000)">Rp 500.000</button>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="small text-muted fw-bold d-block mb-1">CATATAN SHIFT (OPSIONAL)</label>
+                        <input type="text" class="form-control border-0 bg-light rounded-3 py-2 px-3" id="open-shift-note" placeholder="Contoh: Shift Pagi - Uang kembalian laci">
+                    </div>
+
+                    <div class="d-grid gap-2 mt-3">
+                        <button type="button" class="btn btn-danger py-2 fw-bold rounded-pill shadow-sm" id="btn-submit-open-shift" onclick="submitOpenShift(false)" style="background: linear-gradient(135deg, #e63946, #c1121f);">
+                            <i class="fas fa-door-open me-2"></i>MULAI BUKA TOKO &amp; JUALAN
+                        </button>
+                        <button type="button" class="btn btn-light text-muted fw-semibold rounded-pill py-2" id="btn-skip-open-shift" onclick="submitOpenShift(true)">
+                            Laci Kosong (Isi Rp 0)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebarMenu').classList.toggle('show-mobile');
+            document.querySelector('.sidebar-overlay').classList.toggle('show');
+        }
+    </script>
+                <script src="js/config.js?v=6.3"></script>
+    <script src="js/app.js?v=10.0"></script>
+    <script src="js/print-helper.js?v=16.0"></script>
+    <script src="js/kasir.js?v=6.4"></script>
+    <noscript><style>body { opacity: 1 !important; }</style></noscript>
+</body>
+</html>

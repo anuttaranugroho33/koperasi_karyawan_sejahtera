@@ -1,0 +1,514 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKMP Koperasi - Pengeluaran Kas</title>
+    <!-- Open Graph / WhatsApp / Facebook / Telegram Meta Tags -->
+    <meta name="description" content="Catatan Beban Operasional dan Pengeluaran Kas Koperasi KKMP.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KKMP Koperasi Kelurahan Merah Putih">
+    <meta property="og:title" content="KKMP Koperasi - Pengeluaran Kas">
+    <meta property="og:description" content="Catatan Beban Operasional dan Pengeluaran Kas Koperasi KKMP.">
+    <meta property="og:image" content="assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KKMP Koperasi - Pengeluaran Kas">
+    <meta name="twitter:description" content="Catatan Beban Operasional dan Pengeluaran Kas Koperasi KKMP.">
+    <meta name="twitter:image" content="assets/og-image.png">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
+    <link rel="shortcut icon" href="favicon.ico?v=4">
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=4.2">
+    
+
+    <style id="kkmp-bulletproof-layout">
+/* ===== KKMP BULLETPROOF SIDEBAR & LAYOUT (Gambar 1 Match) ===== */
+:root {
+    --kkmp-red: #dc2626;
+    --kkmp-red-dark: #b91c1c;
+    --kkmp-red-light: #fee2e2;
+    --kkmp-dark: #0f172a;
+    --kkmp-text: #334155;
+    --kkmp-bg: #f8fafc;
+    --sidebar-w: 260px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    background-color: var(--kkmp-bg) !important;
+    color: var(--kkmp-text);
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh;
+}
+
+/* Sidebar Fixed Left */
+.sidebar, aside#sidebarMenu {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: var(--sidebar-w) !important;
+    height: 100vh !important;
+    background: #ffffff !important;
+    border-right: 1px solid #e2e8f0 !important;
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.04) !important;
+    z-index: 1040 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: transform 0.3s ease, margin-left 0.3s ease !important;
+}
+
+.sidebar .brand-wrapper {
+    padding: 20px 20px 16px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+}
+
+.sidebar-brand {
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    color: var(--kkmp-red) !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    line-height: 1.2 !important;
+}
+
+.sidebar-brand i {
+    font-size: 1.3rem !important;
+    color: var(--kkmp-red) !important;
+}
+
+/* Nav Menu Column */
+.sidebar ul.nav, .sidebar .nav {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    padding: 12px 10px !important;
+    margin: 0 !important;
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    list-style: none !important;
+}
+
+.sidebar ul.nav::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar ul.nav::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+
+.sidebar .nav-item {
+    margin: 2px 0 !important;
+    width: 100% !important;
+    list-style: none !important;
+}
+
+.sidebar .nav-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    color: #475569 !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+    width: 100% !important;
+}
+
+.sidebar .nav-link i {
+    font-size: 1.05rem !important;
+    width: 22px !important;
+    text-align: center !important;
+    color: #64748b !important;
+    transition: color 0.2s ease !important;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #fef2f2 !important;
+    color: var(--kkmp-red) !important;
+}
+
+.sidebar .nav-link:hover i {
+    color: var(--kkmp-red) !important;
+}
+
+.sidebar .nav-link.active {
+    background: var(--kkmp-red) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3) !important;
+}
+
+.sidebar .nav-link.active i {
+    color: #ffffff !important;
+}
+
+/* Sidebar Footer & Logout */
+.sidebar-footer {
+    padding: 14px 16px 16px !important;
+    border-top: 1px solid #f1f5f9 !important;
+    margin-top: auto !important;
+    background: #ffffff !important;
+}
+
+.sidebar-footer .btn-danger {
+    background-color: var(--kkmp-red) !important;
+    border-color: var(--kkmp-red) !important;
+    border-radius: 50px !important;
+    padding: 10px 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    font-size: 0.88rem !important;
+    width: 100% !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
+}
+
+.sidebar-footer .btn-danger:hover {
+    background-color: var(--kkmp-red-dark) !important;
+    border-color: var(--kkmp-red-dark) !important;
+}
+
+/* Main Content Area */
+.main-content {
+    margin-left: var(--sidebar-w) !important;
+    padding: 24px 32px !important;
+    min-height: 100vh !important;
+    background-color: var(--kkmp-bg) !important;
+    position: relative !important;
+    z-index: 1 !important;
+    transition: margin-left 0.3s ease !important;
+}
+
+/* Hide Mobile Header on Desktop */
+.mobile-header {
+    display: none !important;
+}
+
+/* Mobile Responsive (< 992px) */
+@media (max-width: 991.98px) {
+    .mobile-header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: 60px !important;
+        background: #ffffff !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0 16px !important;
+        z-index: 1030 !important;
+    }
+
+    .sidebar, aside#sidebarMenu {
+        transform: translateX(-100%) !important;
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .sidebar.show-mobile, .sidebar.active, aside#sidebarMenu.show-mobile {
+        transform: translateX(0) !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding: 16px !important;
+        padding-top: 76px !important;
+    }
+
+    .sidebar-overlay {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        background: rgba(0, 0, 0, 0.4) !important;
+        backdrop-filter: blur(2px) !important;
+        z-index: 1035 !important;
+        display: none !important;
+    }
+
+    .sidebar-overlay.show {
+        display: block !important;
+    }
+}
+</style>
+</head>
+<body class="bg-light">
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="d-flex align-items-center">
+            <button class="btn btn-light me-3 border-0 shadow-sm" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <span class="fw-bold fs-5 text-danger"><i class="fas fa-store me-2"></i>KKMP</span>
+        </div>
+        <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="logoutUser()">
+            <i class="fas fa-sign-out-alt"></i>
+        </button>
+    </div>
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Dashboard -->
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="brand-wrapper">
+            <a class="sidebar-brand" href="app.html">
+                <i class="fas fa-store text-danger"></i>
+                <span class="text-dark">KKMP <span class="text-danger">CILILITAN</span></span>
+            </a>
+        </div>
+        <ul class="nav">
+            <li class="nav-item"><a class="nav-link" href="app.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="kasir.html"><i class="fas fa-cash-register"></i> Kasir</a></li>
+            <li class="nav-item"><a class="nav-link" href="produk.html"><i class="fas fa-box"></i> Produk</a></li>
+            <li class="nav-item"><a class="nav-link" href="opname.html"><i class="fas fa-clipboard-check"></i> Stok Opname</a></li>
+            <li class="nav-item"><a class="nav-link" href="belanja.html"><i class="fas fa-shopping-cart"></i> Belanja Stok</a></li>
+            <li class="nav-item"><a class="nav-link" href="member.html"><i class="fas fa-users"></i> Anggota</a></li>
+            <li class="nav-item"><a class="nav-link" href="supplier.html"><i class="fas fa-truck-loading"></i> Supplier</a></li>
+            <li class="nav-item"><a class="nav-link" href="laporan.html"><i class="fas fa-file-invoice-dollar"></i> Laporan</a></li>
+            <li class="nav-item"><a class="nav-link active" href="pengeluaran.html"><i class="fas fa-wallet"></i> Pengeluaran</a></li>
+            <li class="nav-item"><a class="nav-link" href="neraca.html"><i class="fas fa-balance-scale"></i> Neraca</a></li>
+            <li class="nav-item"><a class="nav-link" href="pengaturan.html"><i class="fas fa-cog"></i> Pengaturan</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn btn-danger w-100 rounded-pill fw-bold shadow-sm" onclick="logoutUser()">
+                <i class="fas fa-sign-out-alt me-2"></i>LOGOUT
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container-fluid px-lg-5 my-5">
+            <div class="row mb-4 align-items-center">
+                <div class="col-md-6">
+                    <h2 class="fw-bold"><i class="fas fa-wallet me-2 text-danger"></i>Manajemen Pengeluaran</h2>
+                    <p class="text-muted">Pantau beban operasional dan biaya rutin koperasi.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <button class="btn btn-primary shadow-sm rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#modalBeban" onclick="resetBebanForm()">
+                        <i class="fas fa-plus-circle me-2"></i>Tambah Pengeluaran
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="card shadow-sm p-4 h-100" style="border-top: 5px solid #dc3545 !important; border: 1.5px solid rgba(220, 53, 69, 0.85) !important; border-radius: 24px;">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-danger bg-opacity-10 text-danger p-3 rounded-3 me-3">
+                                    <i class="fas fa-calendar-day fs-4"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted fw-bold text-uppercase d-block" style="font-size: 0.7rem;">Hari Ini</small>
+                                    <h4 class="fw-bold mb-0" id="total-beban-hari-ini">Rp 0</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm p-4 h-100" style="border-top: 5px solid #dc3545 !important; border: 1.5px solid rgba(220, 53, 69, 0.85) !important; border-radius: 24px;">
+                       <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-danger bg-opacity-10 text-danger p-3 rounded-3 me-3">
+                                    <i class="fas fa-calendar-alt fs-4"></i>
+                                </div>
+                                <div>
+                                    <small class="text-muted fw-bold text-uppercase d-block" style="font-size: 0.7rem;">Bulan Ini</small>
+                                    <h4 class="fw-bold mb-0 text-danger" id="total-beban-bulan-ini">Rp 0</h4>
+                                </div>
+                            </div>
+                            <div id="beban-trend-badge" class="badge rounded-pill px-2 py-1 x-small fw-bold">...</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow-sm p-4 h-100" style="border-top: 5px solid #1e293b !important; border: 1.5px solid rgba(30, 41, 59, 0.85) !important; border-radius: 24px;">
+                        <div class="d-flex align-items-center">
+                            <div class="bg-dark bg-opacity-10 text-dark p-3 rounded-3 me-3">
+                                <i class="fas fa-chart-pie fs-4"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted fw-bold text-uppercase d-block" style="font-size: 0.7rem;">Kategori Terbesar</small>
+                                <h4 class="fw-bold mb-0" id="kategori-terbesar">-</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Data Table -->
+                <div class="col-xl-8">
+                    <div class="card shadow-sm border-0 rounded-4 overflow-hidden h-100" style="border-top: 5px solid #dc3545 !important; border: 1.5px solid rgba(220, 53, 69, 0.85) !important; border-radius: 24px;">
+                       <div class="card-header bg-white border-0 py-4 px-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+                            <h5 class="fw-bold mb-0">Riwayat Pengeluaran</h5>
+                            <div class="d-flex gap-2 flex-grow-1 flex-md-grow-0">
+                                <div class="input-group input-group-sm rounded-pill overflow-hidden bg-light border-0">
+                                    <span class="input-group-text bg-transparent border-0"><i class="fas fa-search text-muted"></i></span>
+                                    <input type="text" id="search-beban" class="form-control bg-transparent border-0" placeholder="Cari pengeluaran..." onkeyup="loadBebanList()">
+                                </div>
+                                <select class="form-select form-select-sm border-0 bg-light rounded-pill px-3" id="filter-bulan" onchange="loadBebanList()" style="width: auto;">
+                                    <option value="">Semua Bulan</option>
+                                    <option value="01">Januari</option>
+                                    <option value="02">Februari</option>
+                                    <option value="03">Maret</option>
+                                    <option value="04">April</option>
+                                    <option value="05">Mei</option>
+                                    <option value="06">Juni</option>
+                                    <option value="07">Juli</option>
+                                    <option value="08">Agustus</option>
+                                    <option value="09">September</option>
+                                    <option value="10">Oktober</option>
+                                    <option value="11">November</option>
+                                    <option value="12">Desember</option>
+                                </select>
+                                <select class="form-select form-select-sm border-0 bg-light rounded-pill px-3" id="filter-tahun" onchange="loadBebanList()" style="width: auto;">
+                                    <option value="" selected>Semua Tahun</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026">2026</option>
+                                    <option value="2027">2027</option>
+                                    <option value="2028">2028</option>
+                                </select>
+                                <button class="btn btn-outline-dark btn-sm rounded-pill px-3" onclick="exportBeban()">
+                                    <i class="fas fa-file-excel me-2"></i>Excel
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="exportBebanPDF()">
+                                    <i class="fas fa-file-pdf me-2"></i>PDF
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="bg-light">
+                                        <tr class="text-uppercase text-muted small fw-bold" style="letter-spacing: 1px;">
+                                            <th class="ps-4">Tanggal</th>
+                                            <th>Kategori</th>
+                                            <th>Deskripsi</th>
+                                            <th class="text-end">Nominal</th>
+                                            <th class="text-center">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="beban-table-body">
+                                        <!-- Data loaded here -->
+                                    </tbody>
+                                </table>
+                                <div id="no-data-msg" class="text-center py-5 d-none">
+                                    <i class="fas fa-clipboard-list fs-1 text-muted mb-3 d-block"></i>
+                                    <p class="text-muted">Belum ada data pengeluaran dicatat.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Sidebar -->
+                <div class="col-xl-4">
+                    <div class="card shadow-sm border-0 rounded-4 p-4 h-100" style="border-top: 5px solid #dc3545 !important; border: 1.5px solid rgba(220, 53, 69, 0.85) !important; border-radius: 24px;">
+                       <h6 class="fw-bold mb-4 text-dark text-uppercase letter-spacing-1" style="font-size: 0.8rem;">Proporsi Biaya per Kategori</h6>
+                        <div style="height: 250px; position: relative;">
+                            <canvas id="expenseChart"></canvas>
+                        </div>
+                        <div class="mt-4 pt-3 border-top" id="category-legend">
+                            <!-- Custom legend or summary here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <footer class="text-center mt-5 mb-4">
+                <p class="text-muted small">&copy; 2026 KKMP Merah Putih</p>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Modal Form Beban -->
+    <div class="modal fade" id="modalBeban" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="modalTitle">Tambah Pengeluaran</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="form-beban">
+                    <div class="modal-body py-4">
+                        <input type="hidden" id="beban-id">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tanggal</label>
+                            <input type="date" class="form-control" id="beban-tanggal" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Kategori</label>
+                            <select class="form-select" id="beban-kategori" required>
+                                <option value="Operasional">Operasional</option>
+                                <option value="Gaji & Upah">Gaji & Upah</option>
+                                <option value="Listrik, Air & WiFi">Listrik, Air & WiFi</option>
+                                <option value="Sewa & Maintenance">Sewa & Maintenance</option>
+                                <option value="Pajak & Retribusi">Pajak & Retribusi</option>
+                                <option value="Lain-lain">Lain-lain</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nama / Keterangan</label>
+                            <input type="text" class="form-control" id="beban-nama" required placeholder="Contoh: Bayar Listrik Maret 2026">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Nominal (Rp)</label>
+                            <input type="number" class="form-control fs-4 fw-bold text-danger" id="beban-rp" required placeholder="0">
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm">Simpan Data</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebarMenu').classList.toggle('show-mobile');
+            document.querySelector('.sidebar-overlay').classList.toggle('show');
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="js/config.js?v=9.0"></script>
+    <script src="js/app.js?v=9.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="js/pengeluaran.js?v=10.0"></script>
+    <noscript><style>body { opacity: 1 !important; }</style></noscript>
+</body>
+</html>

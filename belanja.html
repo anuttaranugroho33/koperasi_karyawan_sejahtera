@@ -1,0 +1,443 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKMP Koperasi - Belanja Stok</title>
+    <!-- Open Graph / WhatsApp / Facebook / Telegram Meta Tags -->
+    <meta name="description" content="Pencatatan Pembelian Barang Masuk dan Hutang Dagang Supplier KKMP.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KKMP Koperasi Kelurahan Merah Putih">
+    <meta property="og:title" content="KKMP Koperasi - Belanja Stok">
+    <meta property="og:description" content="Pencatatan Pembelian Barang Masuk dan Hutang Dagang Supplier KKMP.">
+    <meta property="og:image" content="assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="KKMP Koperasi - Belanja Stok">
+    <meta name="twitter:description" content="Pencatatan Pembelian Barang Masuk dan Hutang Dagang Supplier KKMP.">
+    <meta name="twitter:image" content="assets/og-image.png">
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=4">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
+    <link rel="shortcut icon" href="favicon.ico?v=4">
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=4.2">
+
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#dc3545">
+    
+    
+
+    <style id="kkmp-bulletproof-layout">
+/* ===== KKMP BULLETPROOF SIDEBAR & LAYOUT (Gambar 1 Match) ===== */
+:root {
+    --kkmp-red: #dc2626;
+    --kkmp-red-dark: #b91c1c;
+    --kkmp-red-light: #fee2e2;
+    --kkmp-dark: #0f172a;
+    --kkmp-text: #334155;
+    --kkmp-bg: #f8fafc;
+    --sidebar-w: 260px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    background-color: var(--kkmp-bg) !important;
+    color: var(--kkmp-text);
+    margin: 0 !important;
+    padding: 0 !important;
+    min-height: 100vh;
+}
+
+/* Sidebar Fixed Left */
+.sidebar, aside#sidebarMenu {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: var(--sidebar-w) !important;
+    height: 100vh !important;
+    background: #ffffff !important;
+    border-right: 1px solid #e2e8f0 !important;
+    box-shadow: 2px 0 16px rgba(0, 0, 0, 0.04) !important;
+    z-index: 1040 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: transform 0.3s ease, margin-left 0.3s ease !important;
+}
+
+.sidebar .brand-wrapper {
+    padding: 20px 20px 16px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+}
+
+.sidebar-brand {
+    font-size: 1.05rem !important;
+    font-weight: 800 !important;
+    color: var(--kkmp-red) !important;
+    text-decoration: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    line-height: 1.2 !important;
+}
+
+.sidebar-brand i {
+    font-size: 1.3rem !important;
+    color: var(--kkmp-red) !important;
+}
+
+/* Nav Menu Column */
+.sidebar ul.nav, .sidebar .nav {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    padding: 12px 10px !important;
+    margin: 0 !important;
+    flex: 1 1 auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    list-style: none !important;
+}
+
+.sidebar ul.nav::-webkit-scrollbar {
+    width: 4px;
+}
+.sidebar ul.nav::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 4px;
+}
+
+.sidebar .nav-item {
+    margin: 2px 0 !important;
+    width: 100% !important;
+    list-style: none !important;
+}
+
+.sidebar .nav-link {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 10px 14px !important;
+    border-radius: 10px !important;
+    color: #475569 !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+    width: 100% !important;
+}
+
+.sidebar .nav-link i {
+    font-size: 1.05rem !important;
+    width: 22px !important;
+    text-align: center !important;
+    color: #64748b !important;
+    transition: color 0.2s ease !important;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #fef2f2 !important;
+    color: var(--kkmp-red) !important;
+}
+
+.sidebar .nav-link:hover i {
+    color: var(--kkmp-red) !important;
+}
+
+.sidebar .nav-link.active {
+    background: var(--kkmp-red) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3) !important;
+}
+
+.sidebar .nav-link.active i {
+    color: #ffffff !important;
+}
+
+/* Sidebar Footer & Logout */
+.sidebar-footer {
+    padding: 14px 16px 16px !important;
+    border-top: 1px solid #f1f5f9 !important;
+    margin-top: auto !important;
+    background: #ffffff !important;
+}
+
+.sidebar-footer .btn-danger {
+    background-color: var(--kkmp-red) !important;
+    border-color: var(--kkmp-red) !important;
+    border-radius: 50px !important;
+    padding: 10px 16px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.5px !important;
+    font-size: 0.88rem !important;
+    width: 100% !important;
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
+}
+
+.sidebar-footer .btn-danger:hover {
+    background-color: var(--kkmp-red-dark) !important;
+    border-color: var(--kkmp-red-dark) !important;
+}
+
+/* Main Content Area */
+.main-content {
+    margin-left: var(--sidebar-w) !important;
+    padding: 24px 32px !important;
+    min-height: 100vh !important;
+    background-color: var(--kkmp-bg) !important;
+    position: relative !important;
+    z-index: 1 !important;
+    transition: margin-left 0.3s ease !important;
+}
+
+/* Hide Mobile Header on Desktop */
+.mobile-header {
+    display: none !important;
+}
+
+/* Mobile Responsive (< 992px) */
+@media (max-width: 991.98px) {
+    .mobile-header {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        height: 60px !important;
+        background: #ffffff !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0 16px !important;
+        z-index: 1030 !important;
+    }
+
+    .sidebar, aside#sidebarMenu {
+        transform: translateX(-100%) !important;
+        box-shadow: 4px 0 25px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .sidebar.show-mobile, .sidebar.active, aside#sidebarMenu.show-mobile {
+        transform: translateX(0) !important;
+    }
+
+    .main-content {
+        margin-left: 0 !important;
+        padding: 16px !important;
+        padding-top: 76px !important;
+    }
+
+    .sidebar-overlay {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        background: rgba(0, 0, 0, 0.4) !important;
+        backdrop-filter: blur(2px) !important;
+        z-index: 1035 !important;
+        display: none !important;
+    }
+
+    .sidebar-overlay.show {
+        display: block !important;
+    }
+}
+</style>
+</head>
+<body>
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="d-flex align-items-center">
+            <button class="btn btn-light me-3 border-0 shadow-sm" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            <span class="fw-bold fs-5 text-danger"><i class="fas fa-store me-2"></i>KKMP</span>
+        </div>
+        <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="logoutUser()">
+            <i class="fas fa-sign-out-alt"></i>
+        </button>
+    </div>
+    
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar Dashboard -->
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="brand-wrapper">
+            <a class="sidebar-brand" href="app.html">
+                <i class="fas fa-store text-danger"></i>
+                <span class="text-dark">KKMP <span class="text-danger">KOPERASI</span></span>
+            </a>
+        </div>
+        <ul class="nav">
+            <li class="nav-item"><a class="nav-link" href="app.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="kasir.html"><i class="fas fa-cash-register"></i> Kasir</a></li>
+            <li class="nav-item"><a class="nav-link" href="produk.html"><i class="fas fa-box"></i> Produk</a></li>
+            <li class="nav-item"><a class="nav-link" href="opname.html"><i class="fas fa-clipboard-check"></i> Stok Opname</a></li>
+            <li class="nav-item"><a class="nav-link active" href="belanja.html"><i class="fas fa-shopping-cart"></i> Belanja Stok</a></li>
+            <li class="nav-item"><a class="nav-link" href="member.html"><i class="fas fa-users"></i> Anggota</a></li>
+            <li class="nav-item"><a class="nav-link" href="supplier.html"><i class="fas fa-truck-loading"></i> Supplier</a></li>
+            <li class="nav-item"><a class="nav-link" href="laporan.html"><i class="fas fa-file-invoice-dollar"></i> Laporan</a></li>
+            <li class="nav-item"><a class="nav-link" href="pengeluaran.html"><i class="fas fa-wallet"></i> Pengeluaran</a></li>
+            <li class="nav-item"><a class="nav-link" href="neraca.html"><i class="fas fa-balance-scale"></i> Neraca</a></li>
+            <li class="nav-item"><a class="nav-link" href="pengaturan.html"><i class="fas fa-cog"></i> Pengaturan</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn btn-danger w-100 rounded-pill fw-bold shadow-sm" onclick="logoutUser()">
+                <i class="fas fa-sign-out-alt me-2"></i>LOGOUT
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container my-5">
+            <div class="row align-items-center mb-5">
+                <div class="col-md-7">
+                    <h1 class="fw-bold mb-1">Nota Belanja Stok Masuk</h1>
+                    <p class="text-muted mb-0">Input barang dari supplier untuk menambah persediaan gudang.</p>
+                </div>
+                <div class="col-md-5 text-md-end mt-3 mt-md-0">
+                    <div class="d-inline-flex align-items-center p-3 bg-white rounded-4 shadow-sm">
+                        <i class="fas fa-barcode fs-2 text-danger me-3"></i>
+                        <input type="text" id="input-barcode-belanja" class="form-control border-0 bg-light fw-bold" placeholder="Scan Barcode Supplier..." style="width: 200px;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Left: Entry Section -->
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="small fw-bold text-muted mb-2 text-uppercase">Pilih Supplier</label>
+                                    <select id="select-supplier" class="form-select border-0 bg-light fw-bold">
+                                        <option value="">-- Cari Supplier --</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="small fw-bold text-muted mb-2 text-uppercase">Status Pembayaran</label>
+                                    <div class="btn-group w-100" role="group">
+                                        <input type="radio" class="btn-check" name="status-belanja" id="status-lunas" value="Lunas" checked>
+                                        <label class="btn btn-outline-success border-2 fw-bold" for="status-lunas">LUNAS CASH</label>
+                                        
+                                        <input type="radio" class="btn-check" name="status-belanja" id="status-hutang" value="Hutang">
+                                        <label class="btn btn-outline-danger border-2 fw-bold" for="status-hutang">HUTANG / KREDIT</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm overflow-hidden">
+                        <div class="card-header bg-dark text-white p-3 fw-bold">
+                            <i class="fas fa-list me-2"></i>DAFTAR BARANG MASUK
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead class="bg-light">
+                                        <tr>
+                                            <th class="ps-4">PRODUK</th>
+                                            <th class="text-center">QTY</th>
+                                            <th class="text-end">HARGA BELI Satuan</th>
+                                            <th class="text-end pe-4">SUBTOTAL</th>
+                                            <th class="text-center"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="purchase-list">
+                                        <!-- Items will be added here -->
+                                        <tr><td colspan="5" class="text-center py-5 text-muted">Belum ada barang. Pilih produk di bawah atau scan barcode.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light p-4">
+                            <div class="row align-items-center">
+                                <div class="col-md-7">
+                                    <label class="small fw-bold text-muted mb-2">Tambah Produk ke Nota</label>
+                                    <select id="select-produk-belanja" class="form-select border-0 shadow-sm">
+                                        <option value="">-- Cari Produk... --</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-5 text-end">
+                                    <div class="small fw-bold text-muted">TOTAL PEMBELIAN</div>
+                                    <h2 class="fw-bold text-dark mb-0" id="purchase-grand-total">Rp 0</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Summary & Action -->
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-4">Simpan Nota</h5>
+                            <div class="mb-3">
+                                <label class="small fw-bold text-muted mb-2">TANGGAL NOTA</label>
+                                <input type="date" id="belanja-tanggal" class="form-control border-0 bg-light fw-bold" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="small fw-bold text-muted mb-2">NOMOR NOTA FINSI / INVOICE</label>
+                                <input type="text" id="belanja-nota" class="form-control border-0 bg-light py-2" placeholder="Contoh: INV/SJ/2026/01">
+                            </div>
+                            <div class="mb-4">
+                                <label class="small fw-bold text-muted mb-2">CATATAN TAMBAHAN</label>
+                                <textarea id="belanja-keterangan" class="form-control border-0 bg-light" rows="3" placeholder="Keterangan transaksi..."></textarea>
+                            </div>
+                            <button id="btn-save-belanja" class="btn btn-danger w-100 btn-pill shadow py-3 fw-bold" disabled>
+                                <i class="fas fa-save me-2"></i>SIMPAN & UPDATE STOK
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info border-0 rounded-4 p-4 shadow-sm">
+                        <h6 class="fw-bold"><i class="fas fa-info-circle me-2"></i>INFORMASI</h6>
+                        <p class="small mb-0 opacity-75">Sistem akan otomatis memperbarui harga beli produk di database jika harga pada nota ini berbeda dengan harga modal sebelumnya.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Success -->
+    <div class="modal fade" id="modalSuccess" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-sm">
+            <div class="modal-content border-0 shadow-lg text-center p-4">
+                <div class="text-success mb-3">
+                    <i class="fas fa-check-circle fa-4x"></i>
+                </div>
+                <h4 class="fw-bold mb-1">Berhasil!</h4>
+                <p class="text-muted small mb-4">Nota belanja disimpan & stok telah diperbarui.</p>
+                <button type="button" class="btn btn-dark w-100 rounded-pill" onclick="location.reload()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/config.js?v=5.0"></script>
+    <script src="js/app.js?v=10.0"></script>
+    <script src="js/belanja.js?v=6.0"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koperasi Karyawan Sejahtera - Potong Gaji (Payroll)</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css?v=4.2">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#dc3545">
+    <style>
+        :root { --kkmp-red: #dc2626; --kkmp-bg: #f8fafc; --sidebar-w: 260px; }
+        body { font-family: 'Outfit', sans-serif !important; background-color: var(--kkmp-bg) !important; margin: 0; }
+        .sidebar, aside#sidebarMenu {
+            position: fixed; top: 0; left: 0; width: var(--sidebar-w); height: 100vh;
+            background: #fff; border-right: 1px solid #e2e8f0; z-index: 1040;
+            display: flex; flex-direction: column;
+        }
+        .sidebar .brand-wrapper { padding: 20px 20px 16px; border-bottom: 1px solid #f1f5f9; }
+        .sidebar-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; text-decoration: none; color: #0f172a; }
+        .sidebar ul.nav { list-style: none; padding: 12px; margin: 0; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+        .sidebar .nav-link { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; color: #475569; font-weight: 600; text-decoration: none; font-size: 0.92rem; }
+        .sidebar .nav-link:hover { background: #f8fafc; color: #dc2626; }
+        .sidebar .nav-link.active { background: #fee2e2; color: #dc2626; }
+        .sidebar-footer { padding: 16px; border-top: 1px solid #f1f5f9; }
+        .main-content { margin-left: var(--sidebar-w); padding: 28px; min-height: 100vh; }
+        .mobile-header { display: none; }
+        @media (max-width: 991.98px) {
+            .mobile-header { position: fixed; top: 0; left: 0; right: 0; height: 60px; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; z-index: 1030; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+            aside#sidebarMenu { transform: translateX(-100%); transition: transform 0.3s ease; }
+            aside#sidebarMenu.show-mobile { transform: translateX(0); }
+            .main-content { margin-left: 0; padding: 16px; padding-top: 76px; }
+            .sidebar-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 1035; display: none; }
+            .sidebar-overlay.show { display: block; }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-header">
+        <div class="d-flex align-items-center">
+            <button class="btn btn-light me-3 border-0 shadow-sm" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+            <span class="fw-bold fs-5 text-danger"><i class="fas fa-file-invoice me-2"></i>Potong Gaji</span>
+        </div>
+        <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <aside class="sidebar" id="sidebarMenu">
+        <div class="brand-wrapper">
+            <a class="sidebar-brand" href="app.html">
+                <i class="fas fa-store text-danger"></i>
+                <span class="text-dark">KOPKAR <span class="text-danger">SEJAHTERA</span></span>
+            </a>
+        </div>
+        <ul class="nav">
+            <li class="nav-item"><a class="nav-link" href="app.html"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="kasir.html"><i class="fas fa-cash-register"></i> Kasir</a></li>
+            <li class="nav-item"><a class="nav-link" href="produk.html"><i class="fas fa-box"></i> Produk</a></li>
+            <li class="nav-item"><a class="nav-link" href="opname.html"><i class="fas fa-clipboard-check"></i> Stok Opname</a></li>
+            <li class="nav-item"><a class="nav-link" href="belanja.html"><i class="fas fa-shopping-cart"></i> Belanja Stok</a></li>
+            <li class="nav-item"><a class="nav-link" href="member.html"><i class="fas fa-users"></i> Anggota</a></li>
+            <li class="nav-item"><a class="nav-link" href="pinjaman.html"><i class="fas fa-hand-holding-usd"></i> Pinjaman</a></li>
+            <li class="nav-item"><a class="nav-link active" href="payroll.html"><i class="fas fa-file-invoice"></i> Potong Gaji</a></li>
+            <li class="nav-item"><a class="nav-link" href="supplier.html"><i class="fas fa-truck-loading"></i> Supplier</a></li>
+            <li class="nav-item"><a class="nav-link" href="laporan.html"><i class="fas fa-file-invoice-dollar"></i> Laporan</a></li>
+            <li class="nav-item"><a class="nav-link" href="pengeluaran.html"><i class="fas fa-wallet"></i> Pengeluaran</a></li>
+            <li class="nav-item"><a class="nav-link" href="neraca.html"><i class="fas fa-balance-scale"></i> Neraca</a></li>
+            <li class="nav-item"><a class="nav-link" href="pengaturan.html"><i class="fas fa-cog"></i> Pengaturan</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn btn-danger w-100 rounded-pill fw-bold shadow-sm" onclick="logoutUser()">
+                <i class="fas fa-sign-out-alt me-2"></i>LOGOUT
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container-fluid">
+            <div class="row align-items-center mb-4">
+                <div class="col-md-6">
+                    <h2 class="fw-bold mb-1">Rekap Potong Gaji (Payroll)</h2>
+                    <p class="text-muted mb-0">Rekapitulasi Simpanan Wajib, Angsuran Pinjaman, dan Belanja Kredit Toko per bulan.</p>
+                </div>
+                <div class="col-md-6 d-flex flex-wrap gap-2 justify-content-md-end mt-3 mt-md-0">
+                    <select id="pay-bulan" class="form-select w-auto fw-bold"></select>
+                    <select id="pay-tahun" class="form-select w-auto fw-bold"></select>
+                    <button class="btn btn-outline-success fw-bold" onclick="exportPayrollCsv()">
+                        <i class="fas fa-file-csv me-1"></i>Ekspor CSV HRD
+                    </button>
+                    <button class="btn btn-danger fw-bold" id="btn-confirm-payroll" onclick="confirmPayroll()">
+                        <i class="fas fa-check-double me-1"></i>Konfirmasi Potong Gaji
+                    </button>
+                </div>
+            </div>
+
+            <div id="payroll-status-banner" class="alert alert-info d-none mb-4"></div>
+
+            <!-- Summary Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <div class="text-muted small fw-bold">SIMPANAN WAJIB</div>
+                        <div class="fs-4 fw-bold text-primary mt-1" id="tot-wajib">Rp 0</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <div class="text-muted small fw-bold">ANGSURAN PINJAMAN</div>
+                        <div class="fs-4 fw-bold text-warning mt-1" id="tot-angsuran">Rp 0</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <div class="text-muted small fw-bold">BELANJA KREDIT TOKO</div>
+                        <div class="fs-4 fw-bold text-info mt-1" id="tot-kredit">Rp 0</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <div class="text-muted small fw-bold">TOTAL POTONGAN GAJI</div>
+                        <div class="fs-4 fw-bold text-danger mt-1" id="tot-all">Rp 0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">NIP / NIK</th>
+                                <th>NAMA KARYAWAN</th>
+                                <th>DEPARTEMEN</th>
+                                <th class="text-end">SIMPANAN WAJIB</th>
+                                <th class="text-end">ANGSURAN PINJAMAN</th>
+                                <th class="text-end">KREDIT TOKO</th>
+                                <th class="text-end">TOTAL POTONGAN</th>
+                                <th class="text-center pe-4">STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payroll-tbody">
+                            <tr><td colspan="8" class="text-center py-4 text-muted">Memuat data potong gaji...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/payroll.js"></script>
+</body>
+</html>

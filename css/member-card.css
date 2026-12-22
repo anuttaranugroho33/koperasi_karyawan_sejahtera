@@ -1,0 +1,227 @@
+/* Member Card Premium Styling - KKMP */
+/* External font removed to prevent Tainted Canvas security errors on export */
+
+:root {
+    --kkmp-red: #dc3545;
+    --kkmp-white: #ffffff;
+    --card-width: 320px;
+    --card-height: 500px;
+}
+
+.card-container {
+    perspective: 1000px;
+    font-family: Arial, Helvetica, sans-serif; /* System font to avoid Tainted Canvas */
+}
+
+.member-card-wrapper {
+    width: var(--card-width);
+    height: var(--card-height);
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.member-card-wrapper:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-side {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    background: var(--kkmp-white);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+}
+
+/* Front Side Details */
+.card-front {
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.diagonal-strip-top {
+    height: 80px;
+    background: var(--kkmp-red);
+    clip-path: polygon(0 0, 100% 0, 100% 40%, 0 100%);
+    position: absolute;
+    top: 0;
+    width: 100%;
+    z-index: 0;
+}
+
+.diagonal-strip-bottom {
+    height: 100px;
+    background: var(--kkmp-red);
+    clip-path: polygon(0 60%, 100% 0, 100% 100%, 0 100%);
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    z-index: 0;
+}
+
+.card-content {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+}
+
+/* Logo Blending - No Box */
+.card-logo-standard {
+    max-height: 65px;
+    mix-blend-mode: multiply; /* Removes white background from non-transparent logo */
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: translateY(-5px);
+}
+
+.card-logo-white {
+    max-height: 85px;
+    filter: brightness(0) invert(1);
+    mix-blend-mode: lighten; /* Ensures white logo blends nicely on red */
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: translateY(-5px);
+}
+
+.member-photo-placeholder .photo-box {
+    width: 110px;
+    height: 130px;
+    margin: 0 auto;
+    background: #f8f8f8;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-box {
+    width: 90px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    mix-blend-mode: multiply;
+    background: transparent !important;
+    border: none !important;
+}
+
+#qrcode-container img {
+    max-width: 100%;
+}
+
+/* Back Side Details */
+.card-back-bg {
+    height: 100%;
+    background: var(--kkmp-red);
+    position: relative;
+    overflow: hidden;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+.diagonal-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: rgba(255,255,255,0.05);
+    transform: rotate(-45deg) translateY(-50%);
+}
+
+.x-small { font-size: 0.7rem; }
+.fw-600 { font-weight: 600; }
+
+#card-member-nik {
+    letter-spacing: 1px;
+    font-family: 'Outfit', sans-serif !important;
+    background: #f1f5f9;
+    padding: 3px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    color: #475569 !important;
+    border: 1px solid rgba(0,0,0,0.05);
+    font-size: 0.85rem;
+}
+
+/* Print Styles - Standardized Center Layout (v6 Professional Print) */
+@page {
+    size: auto;
+    margin: 0 !important;
+}
+
+@media print {
+    /* Step 1: Nuclear Isolation - Hide everything but the card */
+    body.is-printing-card > *:not(#print-area) { 
+        display: none !important;
+    }
+    
+    /* Step 2: Perfect Center Layout */
+    body.is-printing-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        height: 100vh !important;
+        width: 100vw !important;
+        background-color: white !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    body.is-printing-card #print-area {
+        display: block !important;
+        visibility: visible !important;
+        margin: 0 !important;
+    }
+
+    body.is-printing-card .member-card-wrapper {
+        border: none !important;
+        box-shadow: none !important;
+        width: 53.98mm !important; /* Fixed physical width */
+        height: 85.6mm !important; /* Fixed physical height */
+        position: relative !important;
+        background: white !important;
+        overflow: hidden !important;
+        page-break-inside: avoid !important;
+    }
+
+    body.is-printing-card .card-inner {
+        transform: none !important; 
+        transition: none !important;
+        position: relative !important;
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    body.is-printing-card .card-back { 
+        display: none !important; 
+    }
+
+    /* Standardize all text and graphics for monochrome/color printers */
+    body.is-printing-card #card-member-name,
+    body.is-printing-card #card-member-nik {
+        color: black !important;
+        font-family: Arial, sans-serif !important;
+        visibility: visible !important;
+    }
+    
+    body.is-printing-card * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
