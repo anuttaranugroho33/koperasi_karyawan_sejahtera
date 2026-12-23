@@ -23,7 +23,7 @@ const initDashboard = async () => {
 
     const welcomeMsg = document.getElementById('welcome-message');
     if (welcomeMsg) {
-        welcomeMsg.innerText = 'KKMP CILILITAN KRAMAT JATI';
+        welcomeMsg.innerText = 'KOPERASI KONSUMEN KARYAWAN APP ABADI';
         welcomeMsg.classList.remove('skeleton-text');
     }
 
@@ -197,12 +197,12 @@ const initDashboard = async () => {
                         datasets: [{
                             label: 'Penjualan (Rp)',
                             data: salesData,
-                            borderColor: '#dc3545',
-                            backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                            borderColor: '#1e3a8a',
+                            backgroundColor: 'rgba(30, 58, 138, 0.1)',
                             borderWidth: 3,
                             fill: true,
                             tension: 0.3,
-                            pointBackgroundColor: '#dc3545',
+                            pointBackgroundColor: '#1e3a8a',
                             pointRadius: 4
                         }]
                     },
@@ -234,7 +234,7 @@ const initDashboard = async () => {
             if (stockCanvas && charts.top5_stock && charts.top5_stock.length > 0) {
                 const stockLabels = charts.top5_stock.map(p => p.nama);
                 const stockValues = charts.top5_stock.map(p => parseInt(p.stok) || 0);
-                const colors = ['#dc3545', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'];
+                const colors = ['#1e3a8a', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'];
 
                 if (chartStock) chartStock.destroy();
                 chartStock = new Chart(stockCanvas, {

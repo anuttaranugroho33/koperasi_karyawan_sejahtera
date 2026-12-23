@@ -4,18 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KKMP Koperasi - Dashboard</title>
+    <title>Koperasi Konsumen Karyawan APP Abadi - Dashboard</title>
     <!-- Open Graph / WhatsApp / Facebook / Telegram Meta Tags -->
     <meta name="description" content="Executive Dashboard dan Monitoring Transaksi Koperasi Kelurahan Merah Putih.">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="KKMP Koperasi Kelurahan Merah Putih">
-    <meta property="og:title" content="KKMP Koperasi - Dashboard">
+    <meta property="og:site_name" content="Koperasi Konsumen Karyawan APP Abadi Kelurahan Merah Putih">
+    <meta property="og:title" content="Koperasi Konsumen Karyawan APP Abadi - Dashboard">
     <meta property="og:description" content="Executive Dashboard dan Monitoring Transaksi Koperasi Kelurahan Merah Putih.">
     <meta property="og:image" content="assets/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="KKMP Koperasi - Dashboard">
+    <meta name="twitter:title" content="Koperasi Konsumen Karyawan APP Abadi - Dashboard">
     <meta name="twitter:description" content="Executive Dashboard dan Monitoring Transaksi Koperasi Kelurahan Merah Putih.">
     <meta name="twitter:image" content="assets/og-image.png">
     <!-- Favicon -->
@@ -36,8 +36,8 @@
     <style id="kkmp-bulletproof-layout">
 /* ===== KKMP BULLETPROOF SIDEBAR & PROPORTIONAL DASHBOARD ===== */
 :root {
-    --kkmp-red: #dc2626;
-    --kkmp-red-dark: #b91c1c;
+    --kkmp-red: #1e3a8a;
+    --kkmp-red-dark: #172554;
     --kkmp-red-light: #fee2e2;
     --kkmp-dark: #0f172a;
     --kkmp-text: #334155;
@@ -161,7 +161,7 @@ body {
 .sidebar .nav-link.active {
     background: var(--kkmp-red) !important;
     color: #ffffff !important;
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3) !important;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3) !important;
 }
 
 .sidebar .nav-link.active i {
@@ -185,7 +185,7 @@ body {
     letter-spacing: 0.5px !important;
     font-size: 0.85rem !important;
     width: 100% !important;
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25) !important;
 }
 
 .sidebar-footer .btn-danger:hover {
@@ -364,14 +364,14 @@ body {
 }
 
 .btn-action-pos {
-    background: linear-gradient(135deg, #dc2626, #b91c1c);
+    background: linear-gradient(135deg, #1e3a8a, #172554);
     color: #ffffff !important;
-    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.25);
+    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
 }
 
 .btn-action-pos:hover {
     transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(220, 38, 38, 0.35);
+    box-shadow: 0 6px 14px rgba(30, 58, 138, 0.35);
 }
 
 .user-badge-header {
@@ -388,7 +388,7 @@ body {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #dc2626, #ef4444);
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
     color: white;
     display: flex;
     align-items: center;
@@ -452,7 +452,7 @@ body {
             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <div>
                     <h4 class="fw-bold text-dark mb-0 d-flex align-items-center gap-2">
-                        <i class="fas fa-chart-pie text-danger"></i> Ringkasan Eksekutif KKMP
+                        <i class="fas fa-chart-pie text-danger"></i> Ringkasan Eksekutif Koperasi
                     </h4>
                     <small class="text-muted" id="currentDateDisplay">Memuat tanggal...</small>
                 </div>
@@ -783,8 +783,8 @@ body {
                 const values = (res.data?.sales_7days || []).map(d => Number(d.total || 0));
 
                 const gradient = ctx.createLinearGradient(0, 0, 0, 240);
-                gradient.addColorStop(0, 'rgba(220, 38, 38, 0.2)');
-                gradient.addColorStop(1, 'rgba(220, 38, 38, 0.0)');
+                gradient.addColorStop(0, 'rgba(30, 58, 138, 0.2)');
+                gradient.addColorStop(1, 'rgba(30, 58, 138, 0.0)');
 
                 new Chart(ctx, {
                     type: 'line',
@@ -793,14 +793,14 @@ body {
                         datasets: [{
                             label: 'Penjualan (Rp)',
                             data: values.length ? values : [0, 0, 0, 0, 0, 0, 0],
-                            borderColor: '#dc2626',
+                            borderColor: '#1e3a8a',
                             backgroundColor: gradient,
                             fill: true,
                             tension: 0.35,
                             borderWidth: 2.5,
                             pointRadius: 4,
                             pointHoverRadius: 6,
-                            pointBackgroundColor: '#dc2626',
+                            pointBackgroundColor: '#1e3a8a',
                             pointBorderColor: '#ffffff',
                             pointBorderWidth: 2
                         }]

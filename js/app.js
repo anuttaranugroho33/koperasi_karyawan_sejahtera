@@ -7,6 +7,64 @@
 
 const API = window.API_BASE_URL || '/api';
 
+// Global Kopabadi Royal Blue & Amber Gold theme override (wins over inline <style> in all pages)
+(function injectKopabadiTheme() {
+    if (document.getElementById('kopabadi-theme-override')) return;
+    const style = document.createElement('style');
+    style.id = 'kopabadi-theme-override';
+    style.textContent = `
+        :root {
+            --kkmp-red: #1e3a8a !important;
+            --kkmp-red-dark: #172554 !important;
+            --kkmp-red-light: #dbeafe !important;
+        }
+        .sidebar .nav-link:hover,
+        aside#sidebarMenu .nav-link:hover {
+            color: #1e3a8a !important;
+            background: #eff6ff !important;
+        }
+        .sidebar .nav-link.active,
+        aside#sidebarMenu .nav-link.active {
+            color: #1e3a8a !important;
+            background: #dbeafe !important;
+            border-left: 3px solid #f59e0b !important;
+        }
+        .sidebar .nav-link.active i,
+        aside#sidebarMenu .nav-link.active i {
+            color: #1e3a8a !important;
+        }
+        .sidebar-brand,
+        .sidebar-brand i,
+        .sidebar-brand .text-danger,
+        .mobile-header .text-danger {
+            color: #1e3a8a !important;
+        }
+        .sidebar-footer .btn-danger,
+        .btn-action-primary,
+        .main-content .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="reject"]):not([onclick*="void"]) {
+            background: #1e3a8a !important;
+            border-color: #1e3a8a !important;
+            color: #ffffff !important;
+        }
+        .sidebar-footer .btn-danger:hover,
+        .btn-action-primary:hover,
+        .main-content .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="reject"]):not([onclick*="void"]):hover {
+            background: #172554 !important;
+            border-color: #172554 !important;
+        }
+        .btn-pos-amber {
+            background: #f59e0b !important;
+            border-color: #f59e0b !important;
+            color: #ffffff !important;
+        }
+        .btn-pos-amber:hover {
+            background: #d97706 !important;
+            border-color: #d97706 !important;
+        }
+    `;
+    (document.head || document.documentElement).appendChild(style);
+})();
+
 // Auto unhide page
 const revealPage = () => {
     if (document.body) {
