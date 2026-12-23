@@ -155,13 +155,14 @@ body.page-ready { opacity: 1 !important; }
 }
 
 .sidebar .nav-link.active {
-    background: #d63031 !important; /* Merah Solid POS Profesional */
-    color: #ffffff !important;
-    box-shadow: 0 4px 12px rgba(214, 48, 49, 0.4) !important;
+    background: #dbeafe !important;
+    color: #1e3a8a !important;
+    border-left: 3px solid #f59e0b !important;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.12) !important;
 }
 
 .sidebar .nav-link.active i {
-    color: #ffffff !important;
+    color: #1e3a8a !important;
 }
 
 /* Hover state for non-active links to improve clarity */

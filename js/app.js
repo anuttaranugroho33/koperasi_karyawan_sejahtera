@@ -30,7 +30,10 @@ const API = window.API_BASE_URL || '/api';
             border-left: 3px solid #f59e0b !important;
         }
         .sidebar .nav-link.active i,
-        aside#sidebarMenu .nav-link.active i {
+        aside#sidebarMenu .nav-link.active i,
+        aside#sidebarMenu ul.nav .nav-link.active i,
+        .sidebar .nav-link.active:hover i,
+        .sidebar .nav-link.active:focus i {
             color: #1e3a8a !important;
         }
         .sidebar-brand,
