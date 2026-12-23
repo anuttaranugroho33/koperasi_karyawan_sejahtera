@@ -502,6 +502,20 @@ window.writeLog = async (action, details) => {
 // ==========================================
 // Auth Check (Server-side Session)
 // ==========================================
+window.applyDynamicFavicon = (logoUrl) => {
+    if (!logoUrl) return;
+    document.querySelectorAll('link[rel*="icon"]').forEach(link => {
+        const rel = (link.getAttribute('rel') || '').toLowerCase();
+        if (rel.includes('icon')) link.setAttribute('href', logoUrl);
+    });
+};
+
+window.detectJsPdfImgFormat = (src) => {
+    if (typeof src === 'string' && /^data:image\/jpe?g/i.test(src)) return 'JPEG';
+    if (typeof src === 'string' && /\.jpe?g(\?|$)/i.test(src)) return 'JPEG';
+    return 'PNG';
+};
+
 window.checkAuth = async () => {
     const currentPath = window.location.pathname.split('/').pop() || 'index.html';
     
@@ -549,13 +563,32 @@ window.checkAuth = async () => {
             const res = await window.apiGet('settings.php?action=branding');
             if (res.status === 'success' && res.data) {
                 window.KKMP_BRANDING = res.data;
+                const activeLogo = res.data.logo ? res.data.logo : 'assets/logo.png?v=21';
+                window.applyDynamicFavicon(activeLogo);
                 const sidebarBrand = document.querySelector('.sidebar-brand');
                 if (sidebarBrand) {
                     const coopLabel = (res.data.nama_koperasi || 'Koperasi Konsumen Karyawan APP Abadi').toUpperCase();
-                    if (res.data.logo) {
-                        sidebarBrand.innerHTML = `<img src="${res.data.logo}" width="36" height="36" class="bg-white rounded-circle p-1 shadow-sm"> <span>${coopLabel}</span>`;
-                    } else {
-                        sidebarBrand.innerHTML = `<img src="assets/logo.png" width="36" height="36" class="bg-white rounded-circle p-1 shadow-sm" onerror="this.style.display='none'"> <span>${coopLabel}</span>`;
+                    sidebarBrand.innerHTML = `<img src="${activeLogo}" width="36" height="36" style="object-fit:contain;flex-shrink:0;" class="bg-white rounded-circle p-1 shadow-sm" onerror="this.src='assets/logo.png?v=21'"> <span>${coopLabel}</span>`;
+                }
+                const mobileHeader = document.querySelector('.mobile-header');
+                if (mobileHeader) {
+                    const brandSpan = mobileHeader.querySelector('span.fw-bold');
+                    if (brandSpan) {
+                        const existingIcon = brandSpan.querySelector('i');
+                        if (existingIcon) {
+                            const img = document.createElement('img');
+                            img.src = activeLogo;
+                            img.width = 28;
+                            img.height = 28;
+                            img.alt = 'Logo';
+                            img.style.cssText = 'object-fit:contain;flex-shrink:0;';
+                            img.className = 'bg-white rounded-circle p-1 shadow-sm me-2';
+                            img.onerror = function() { this.style.display = 'none'; };
+                            existingIcon.replaceWith(img);
+                        } else {
+                            const existingImg = brandSpan.querySelector('img');
+                            if (existingImg) existingImg.src = activeLogo;
+                        }
                     }
                 }
                 if (res.data.nama_koperasi) {
@@ -786,7 +819,7 @@ window.shareToWhatsApp = async (id) => {
         }
 
         // Ambil nama koperasi
-        let kopName = "KKMP KASIR";
+        let kopName = "KOPERASI KONSUMEN KARYAWAN APP ABADI";
         try {
             const sRes = await window.apiGet('settings.php?action=branding');
             if (sRes.status === 'success' && sRes.data) {

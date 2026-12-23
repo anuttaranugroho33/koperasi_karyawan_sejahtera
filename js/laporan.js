@@ -1964,7 +1964,7 @@ window.exportArusKasExcel = () => {
 
     // LAMPIRAN 1: 5 KOLOM (NO, URAIAN, KAS MASUK, KAS KELUAR, ARUS KAS BERSIH) SESUAI LAMPIRAN 2
     const aoa1 = [
-        ["KOPERASI KELURAHAN MERAH PUTIH (KKMP) CILILITAN", "", "", "", ""],
+        ["KOPERASI KONSUMEN KARYAWAN APP ABADI", "", "", "", ""],
         ["LAPORAN ARUS KAS (STATEMENT OF CASH FLOWS)", "", "", "", ""],
         ["Periode: " + d.periodLabel, "", "", "", ""],
         ["", "", "", "", ""],
@@ -2025,7 +2025,7 @@ window.exportArusKasExcel = () => {
     // LAMPIRAN 2: RINCIAN BULANAN
     if (Array.isArray(d.monthlyRows) && d.monthlyRows.length > 0) {
         const aoa2 = [
-            ["KOPERASI KELURAHAN MERAH PUTIH (KKMP) CILILITAN", "", "", "", "", "", ""],
+            ["KOPERASI KONSUMEN KARYAWAN APP ABADI", "", "", "", "", "", ""],
             ["RINCIAN ARUS KAS BULANAN - TAHUN " + d.year, "", "", "", "", "", ""],
             ["", "", "", "", "", "", ""],
             ["NO", "BULAN", "KAS MASUK PENJUALAN", "KAS MASUK SIMPANAN", "BELANJA STOK LUNAS", "BEBAN OPERASIONAL", "ARUS KAS BERSIH"]

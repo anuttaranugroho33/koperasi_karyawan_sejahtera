@@ -21,7 +21,7 @@ window.printStruk = async (transaksiId, directTxData = null) => {
     }
 
     // Fetch settings for koperasi branding
-    let settings = { nama_koperasi: (window.getDefaultCoopName ? window.getDefaultCoopName() : 'KKMP'), alamat: '', telepon: '', logo: '' };
+    let settings = { nama_koperasi: (window.getDefaultCoopName ? window.getDefaultCoopName() : 'Koperasi Konsumen Karyawan APP Abadi'), alamat: '', telepon: '', logo: '' };
     try {
         const sRes = await window.apiGet('settings.php');
         if (sRes && sRes.status === 'success' && sRes.data) {
@@ -39,10 +39,10 @@ window.printStruk = async (transaksiId, directTxData = null) => {
         document.body.appendChild(printArea);
     }
 
-    const kopName = settings.nama_koperasi || settings.name || 'KOPERASI KKMP';
+    const kopName = settings.nama_koperasi || settings.name || 'Koperasi Konsumen Karyawan APP Abadi';
     const kopAddress = settings.alamat || settings.address || '';
     const kopPhone = settings.telepon || settings.phone || '';
-    const kopLogo = settings.logo || '';
+    const kopLogo = settings.logo || 'assets/logo.png?v=21';
 
     // Format Items HTML
     const items = t.items || [];

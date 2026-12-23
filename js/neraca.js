@@ -141,7 +141,7 @@ window.exportNeracaPDF = async () => {
     const yearSel = document.getElementById('neraca-year');
     const selectedYear = yearSel ? parseInt(yearSel.value, 10) : new Date().getFullYear();
     const tenantName = (typeof window.getTenantSubdomain === 'function' ? window.getTenantSubdomain() : 'cililitan').toUpperCase();
-    let settings = { nama_koperasi: `KKMP ${tenantName}`, alamat: '', logo: '' };
+    let settings = { nama_koperasi: 'Koperasi Konsumen Karyawan APP Abadi', alamat: '', logo: '' };
 
     try {
         const res = await window.apiGet('settings.php');
@@ -150,13 +150,17 @@ window.exportNeracaPDF = async () => {
         }
     } catch(e) {}
 
-    const coopName = (settings.nama_koperasi || settings.name || `KKMP ${tenantName}`).toUpperCase();
+    const coopName = (settings.nama_koperasi || settings.name || 'Koperasi Konsumen Karyawan APP Abadi').toUpperCase();
     const pageWidth = doc.internal.pageSize.getWidth();
     let startY = 45;
 
-    if (settings.logo) {
+    const pdfLogo = settings.logo || 'assets/logo.png?v=21';
+    if (pdfLogo) {
         try {
-            doc.addImage(settings.logo, 'PNG', 14, 10, 22, 22);
+            const imgFmt = (typeof window.detectJsPdfImgFormat === 'function')
+                ? window.detectJsPdfImgFormat(pdfLogo)
+                : (/^data:image\/jpe?g/i.test(pdfLogo) ? 'JPEG' : 'PNG');
+            doc.addImage(pdfLogo, imgFmt, 14, 10, 22, 22);
         } catch (e) {
             console.error('Logo failed to load to PDF', e);
         }

@@ -129,30 +129,31 @@ async function initBranding() {
 
         document.title = `${upperName} - Layar Pelanggan`;
 
+        const activeLogo = brandLogo || 'assets/logo.png?v=21';
+        if (brandLogo && typeof window.applyDynamicFavicon === 'function') {
+            window.applyDynamicFavicon(brandLogo);
+        }
+
         const headerBrand = document.getElementById('display-header-brand');
         if (headerBrand) {
-            const logoHtml = brandLogo
-                ? `<img src="${escapeHtml(brandLogo)}" alt="${escapeHtml(upperName)}" style="height:36px;max-width:52px;object-fit:contain;" class="rounded-1 border p-1 bg-white">`
-                : '';
+            const logoHtml = `<img src="${escapeHtml(activeLogo)}" alt="${escapeHtml(upperName)}" style="height:36px;max-width:52px;object-fit:contain;" class="rounded-1 border p-1 bg-white">`;
             const nameHtml = upperName.startsWith('KKMP ')
                 ? `KKMP <span>${escapeHtml(upperName.slice(5))}</span>`
                 : `<span>${escapeHtml(upperName)}</span>`;
             headerBrand.innerHTML = `${logoHtml}${nameHtml}`;
         }
 
-        if (brandLogo) {
-            const idleLogoContainer = document.getElementById('idle-logo-container');
-            if (idleLogoContainer) {
-                idleLogoContainer.innerHTML = `<div class="bg-white rounded-4 p-4 shadow-lg d-inline-flex align-items-center justify-content-center" style="max-width:260px;max-height:220px;"><img src="${escapeHtml(brandLogo)}" alt="${escapeHtml(upperName)}" style="max-height:170px;max-width:210px;object-fit:contain;"></div>`;
-            }
+        const idleLogoContainer = document.getElementById('idle-logo-container');
+        if (idleLogoContainer) {
+            idleLogoContainer.innerHTML = `<div class="bg-white rounded-4 p-4 shadow-lg d-inline-flex align-items-center justify-content-center" style="max-width:260px;max-height:220px;"><img src="${escapeHtml(activeLogo)}" alt="${escapeHtml(upperName)}" style="max-height:170px;max-width:210px;object-fit:contain;"></div>`;
+        }
 
-            const footerLogoContainer = document.getElementById('footer-logo-container');
-            if (footerLogoContainer) {
-                footerLogoContainer.innerHTML = `
-                    <img src="${escapeHtml(brandLogo)}" alt="${escapeHtml(upperName)}" style="height: 40px; margin-right: 15px; background: white; border-radius: 5px; padding: 2px;">
-                    <span class="fs-4" id="footer-brand-name">${escapeHtml(upperName)}</span>
-                `;
-            }
+        const footerLogoContainer = document.getElementById('footer-logo-container');
+        if (footerLogoContainer) {
+            footerLogoContainer.innerHTML = `
+                <img src="${escapeHtml(activeLogo)}" alt="${escapeHtml(upperName)}" style="height: 40px; margin-right: 15px; background: white; border-radius: 5px; padding: 2px; object-fit: contain;">
+                <span class="fs-4" id="footer-brand-name">${escapeHtml(upperName)}</span>
+            `;
         }
     };
 

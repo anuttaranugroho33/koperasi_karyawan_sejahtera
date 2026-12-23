@@ -788,7 +788,7 @@ const toBase64 = (url) => {
 
 window.renderMemberCard = async (id) => {
     let m = null;
-    let settings = { nama_koperasi: 'KOP KEL MERAH PUTIH' };
+    let settings = { nama_koperasi: 'Koperasi Konsumen Karyawan APP Abadi' };
     try {
         const resMem = await window.apiGet(`member.php?id=${id}`);
         if (resMem && resMem.status === 'success') m = resMem.data;
@@ -806,22 +806,27 @@ window.renderMemberCard = async (id) => {
     const memberNikEl = document.getElementById('card-member-nik');
     const qrContainer = document.getElementById('qrcode-container');
 
-    const nameUpper = (settings.nama_koperasi || 'KOP KEL MERAH PUTIH').toUpperCase();
+    const nameUpper = (settings.nama_koperasi || 'KOPERASI KONSUMEN KARYAWAN APP ABADI').toUpperCase();
     if (coopNameEl) coopNameEl.innerText = nameUpper;
     if (coopBackEl) coopBackEl.innerText = nameUpper;
     if (memberNameEl) memberNameEl.innerText = m.nama.toUpperCase();
     if (memberNikEl) memberNikEl.innerText = m.nik || '0000000000000000';
 
-    if (window.COOP_LOGO_BASE64) {
-        if (logoFront) logoFront.src = window.COOP_LOGO_BASE64;
-        if (logoBack) logoBack.src = window.COOP_LOGO_BASE64;
+    const activeLogo = settings.logo || (window.KKMP_BRANDING && window.KKMP_BRANDING.logo) || '';
+    if (activeLogo) {
+        window.ACTIVE_CARD_LOGO = activeLogo;
+        if (logoFront) logoFront.src = activeLogo;
+        if (logoBack) logoBack.src = activeLogo;
     } else {
         try {
-            const base64Logo = await toBase64('assets/logo.png');
+            const base64Logo = await toBase64('assets/logo.png?v=21');
+            window.ACTIVE_CARD_LOGO = base64Logo;
             if (logoFront) logoFront.src = base64Logo;
             if (logoBack) logoBack.src = base64Logo;
         } catch (e) {
-            console.warn('Failed to convert logo to base64, using direct path');
+            window.ACTIVE_CARD_LOGO = window.COOP_LOGO_BASE64 || 'assets/logo.png?v=21';
+            if (logoFront) logoFront.src = window.ACTIVE_CARD_LOGO;
+            if (logoBack) logoBack.src = window.ACTIVE_CARD_LOGO;
         }
     }
 
@@ -863,9 +868,12 @@ async function generateCardPDF(name, nik, coopName) {
     doc.triangle(0, h-15, w, h-25, w, h, 'F');
     doc.triangle(0, h-15, w, h, 0, h, 'F');
 
-    const logoBase64 = window.COOP_LOGO_BASE64 || 'assets/logo.png';
+    const logoBase64 = window.ACTIVE_CARD_LOGO || (window.KKMP_BRANDING && window.KKMP_BRANDING.logo) || window.COOP_LOGO_BASE64 || 'assets/logo.png?v=21';
     try {
-        doc.addImage(logoBase64, 'PNG', w/2 - 9, 6, 18, 14, undefined, 'FAST');
+        const imgFmt = (typeof window.detectJsPdfImgFormat === 'function')
+            ? window.detectJsPdfImgFormat(logoBase64)
+            : (/^data:image\/jpe?g/i.test(logoBase64) ? 'JPEG' : 'PNG');
+        doc.addImage(logoBase64, imgFmt, w/2 - 9, 6, 18, 14, undefined, 'FAST');
     } catch (e) {
         console.warn("Logo failed in PDF:", e);
     }
@@ -878,7 +886,7 @@ async function generateCardPDF(name, nik, coopName) {
     doc.setTextColor(100, 100, 100);
     doc.setFontSize(5);
     doc.setFont("Helvetica", "normal");
-    doc.text("KOPERASI KELURAHAN MERAH PUTIH", w/2, 27, { align: 'center' });
+    doc.text("KOPERASI KONSUMEN KARYAWAN APP ABADI", w/2, 27, { align: 'center' });
 
     doc.setDrawColor(230, 230, 230);
     doc.setFillColor(250, 250, 250);

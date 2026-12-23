@@ -2,19 +2,19 @@
   "name": "Koperasi Konsumen Karyawan APP Abadi",
   "short_name": "Koperasi APP Abadi",
   "description": "Sistem Kasir Digital POS, Simpan Pinjam & Portal Anggota Koperasi Konsumen Karyawan APP Abadi",
-  "start_url": "index.html",
+  "start_url": "login.html",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#1e3a8a",
   "icons": [
     {
-      "src": "assets/logo.png",
+      "src": "api/og.php?type=icon&s=192&v=21",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/logo.png",
+      "src": "api/og.php?type=icon&s=512&v=21",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

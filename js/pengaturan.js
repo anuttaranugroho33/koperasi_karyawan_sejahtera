@@ -32,9 +32,9 @@ const initSettings = async () => {
             if (document.getElementById('set-point-nominal')) document.getElementById('set-point-nominal').value = settings.point_rate_nominal || 10000;
             if (document.getElementById('set-modal-awal')) document.getElementById('set-modal-awal').value = settings.modal_awal || 0;
             
-            if (settings.logo && document.getElementById('preview-logo')) {
+            if (document.getElementById('preview-logo')) {
                 const preview = document.getElementById('preview-logo');
-                preview.src = settings.logo;
+                preview.src = settings.logo || 'assets/logo.png?v=21';
                 preview.classList.remove('d-none');
                 document.getElementById('preview-icon')?.classList.add('d-none');
             }
@@ -188,8 +188,9 @@ const initPengaturanPage = () => {
                     else { if (height > MAX_SIZE) { width *= MAX_SIZE / height; height = MAX_SIZE; } }
                     canvas.width = width; canvas.height = height;
                     const ctx = canvas.getContext('2d');
+                    ctx.clearRect(0, 0, width, height);
                     ctx.drawImage(img, 0, 0, width, height);
-                    logoBase64 = canvas.toDataURL(file.type || 'image/png');
+                    logoBase64 = canvas.toDataURL('image/png');
                     const preview = document.getElementById('preview-logo');
                     if (preview) {
                         preview.src = logoBase64;
