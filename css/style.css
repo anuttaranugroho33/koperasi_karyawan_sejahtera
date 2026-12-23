@@ -1,14 +1,14 @@
-/* KKMP Premium Theme - Merah Putih Global */
+/* Koperasi APP Abadi Theme - Royal Blue & Amber Gold (Kopabadi Reference) */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap');
 
 :root {
-    --kkmp-red: #e63946;
-    --kkmp-red-dark: #c1121f;
-    --kkmp-red-light: #ff6b6b;
+    --kkmp-red: #1e3a8a;
+    --kkmp-red-dark: #172554;
+    --kkmp-red-light: #3b82f6;
     --kkmp-white: #ffffff;
-    --kkmp-gray: #f8f9fa;
-    --kkmp-dark: #1d3557;
-    --kkmp-accent: #457b9d;
+    --kkmp-gray: #f9fafb;
+    --kkmp-dark: #111827;
+    --kkmp-accent: #f59e0b;
     --kkmp-success: #10b981;
     --accent-cloud: #0ea5e9;
     --accent-brand: #f59e0b;
@@ -16,7 +16,7 @@
     --shadow-premium: 0 10px 30px rgba(0, 0, 0, 0.08);
     --glass-bg: rgba(255, 255, 255, 0.85);
     --glass-border: rgba(255, 255, 255, 0.4);
-    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    --glass-shadow: 0 8px 32px 0 rgba(30, 58, 138, 0.08);
 }
 
 html { 
@@ -56,7 +56,7 @@ body.page-ready { opacity: 1 !important; }
     background: linear-gradient(90deg, var(--kkmp-red), var(--kkmp-red-light));
     z-index: 99999;
     transition: width 0.4s ease-out;
-    box-shadow: 0 0 10px rgba(220, 53, 69, 0.3);
+    box-shadow: 0 0 10px rgba(30, 58, 138, 0.3);
 }
 
 /* Sidebar POS Premium Modern */
@@ -145,7 +145,7 @@ body.page-ready { opacity: 1 !important; }
 }
 
 .sidebar .nav-link:hover {
-    background-color: rgba(230, 57, 70, 0.05);
+    background-color: rgba(30, 58, 138, 0.05);
     color: var(--kkmp-red);
     transform: translateX(5px);
 }
@@ -166,7 +166,7 @@ body.page-ready { opacity: 1 !important; }
 
 /* Hover state for non-active links to improve clarity */
 .sidebar .nav-link:not(.active):hover {
-    background-color: rgba(230, 57, 70, 0.08) !important;
+    background-color: rgba(30, 58, 138, 0.08) !important;
     color: var(--kkmp-red) !important;
 }
 
@@ -257,7 +257,7 @@ body.page-ready { opacity: 1 !important; }
 
 .card:hover {
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
-    border-color: rgba(230, 57, 70, 0.18);
+    border-color: rgba(30, 58, 138, 0.18);
 }
 
 /* Premium Border Accents */
@@ -274,7 +274,7 @@ body.page-ready { opacity: 1 !important; }
 }
 
 #modalSetupWizard .bg-danger {
-    background: linear-gradient(135deg, #e63946 0%, #c1121f 100%) !important;
+    background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%) !important;
 }
 
 .setup-step-animate {
@@ -293,7 +293,7 @@ body.page-ready { opacity: 1 !important; }
 
 .upload-box:hover {
     border-color: var(--kkmp-red);
-    background-color: rgba(230, 57, 70, 0.05);
+    background-color: rgba(30, 58, 138, 0.05);
     transform: translateY(-2px);
 }
 
@@ -309,7 +309,7 @@ body.page-ready { opacity: 1 !important; }
 
 /* Buttons & Inputs */
 .btn-kkmp { background-color: var(--kkmp-red); color: white; border: none; font-weight: 600; border-radius: 50px; transition: 0.3s; }
-.btn-kkmp:hover { background-color: var(--kkmp-red-dark); transform: translateY(-2px); color: white; box-shadow: 0 5px 15px rgba(230, 57, 70, 0.2); }
+.btn-kkmp:hover { background-color: var(--kkmp-red-dark); transform: translateY(-2px); color: white; box-shadow: 0 5px 15px rgba(30, 58, 138, 0.2); }
 
 /* Smooth Page Entry (tanpa flicker opacity) */
 /* Body entry via inline style for flicker-free load */
@@ -404,7 +404,7 @@ body { opacity: 1; }
 .btn-action-table.btn-edit:hover { color: var(--kkmp-accent); border-color: var(--kkmp-accent); background-color: rgba(69, 123, 157, 0.05); }
 .btn-action-table.btn-simpanan:hover { color: var(--accent-brand); border-color: var(--accent-brand); background-color: rgba(245, 158, 11, 0.05); }
 .btn-action-table.btn-card:hover { color: var(--kkmp-dark); border-color: var(--kkmp-dark); background-color: rgba(29, 53, 87, 0.05); }
-.btn-action-table.btn-delete:hover { color: var(--kkmp-red); border-color: var(--kkmp-red); background-color: rgba(230, 57, 70, 0.05); }
+.btn-action-table.btn-delete:hover { color: var(--kkmp-red); border-color: var(--kkmp-red); background-color: rgba(30, 58, 138, 0.05); }
 
 .action-container {
     display: flex;
@@ -430,7 +430,7 @@ body { opacity: 1; }
 
 .modal .form-control:focus, .modal .form-select:focus {
     background-color: #fff !important;
-    box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.1);
+    box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.1);
     border-color: var(--kkmp-red-light) !important;
 }
 
@@ -504,5 +504,37 @@ body { opacity: 1; }
     /* Better button sizing for thumbs */
     .btn-lg, .btn-primary.w-100 { padding: 15px 10px !important; font-size: 1rem !important; border-radius: 14px !important; }
 }
+
+/* ===== KOPABADI ROYAL BLUE & AMBER GOLD GLOBAL OVERRIDES ===== */
+.sidebar .nav-link:hover,
+aside#sidebarMenu .nav-link:hover {
+    color: #1e3a8a !important;
+    background-color: #eff6ff !important;
+}
+.sidebar .nav-link.active,
+aside#sidebarMenu .nav-link.active {
+    color: #1e3a8a !important;
+    background-color: #dbeafe !important;
+    border-left: 3px solid #f59e0b !important;
+}
+.sidebar-brand i,
+.mobile-header .text-danger {
+    color: #1e3a8a !important;
+}
+.sidebar-footer .btn-danger,
+.main-content .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="reject"]):not([onclick*="void"]) {
+    background-color: #1e3a8a !important;
+    border-color: #1e3a8a !important;
+}
+.sidebar-footer .btn-danger:hover,
+.main-content .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="reject"]):not([onclick*="void"]):hover {
+    background-color: #172554 !important;
+    border-color: #172554 !important;
+}
+.bg-danger.hero-card,
+.stat-card-red {
+    background: linear-gradient(135deg, #111827 0%, #1e3a8a 100%) !important;
+}
+
 
 

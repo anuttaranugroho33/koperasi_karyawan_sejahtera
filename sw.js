@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kks-koperasi-v1';
+const CACHE_NAME = 'kks-koperasi-v2';
 const urlsToCache = [
   './',
   './index.html',
