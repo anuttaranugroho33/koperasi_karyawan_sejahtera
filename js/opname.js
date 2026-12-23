@@ -85,7 +85,7 @@ const initOpname = () => {
             diffEl.className = "fw-bold fs-3 text-danger";
             statusEl.innerText = "LOSS (STOK KURANG)";
             statusEl.className = "small fw-bold mt-1 text-danger";
-            container.style.backgroundColor = "#fff5f5";
+            container.style.backgroundColor = "#fef2f2";
         }
     };
 

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -8,7 +8,7 @@
     <!-- Open Graph / WhatsApp / Facebook / Telegram Meta Tags -->
     <meta name="description" content="Executive Dashboard dan Monitoring Transaksi Koperasi Konsumen Karyawan APP Abadi.">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Koperasi Konsumen Karyawan APP Abadi Kelurahan Merah Putih">
+    <meta property="og:site_name" content="Koperasi Konsumen Karyawan APP Abadi">
     <meta property="og:title" content="Koperasi Konsumen Karyawan APP Abadi - Dashboard">
     <meta property="og:description" content="Executive Dashboard dan Monitoring Transaksi Koperasi Konsumen Karyawan APP Abadi.">
     <meta property="og:image" content="assets/og-image.png">
@@ -28,7 +28,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=8.0">
+    <link rel="stylesheet" href="css/style.css?v=20.0">
 
     <!-- Chart JS -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -365,14 +365,15 @@ body {
 }
 
 .btn-action-pos {
-    background: linear-gradient(135deg, #1e3a8a, #172554);
+    background: linear-gradient(135deg, #f59e0b, #d97706);
     color: #ffffff !important;
-    box-shadow: 0 4px 10px rgba(30, 58, 138, 0.25);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.30);
 }
 
 .btn-action-pos:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
     transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(30, 58, 138, 0.35);
+    box-shadow: 0 6px 16px rgba(217, 119, 6, 0.40);
 }
 
 .user-badge-header {
@@ -407,7 +408,7 @@ body {
             <button class="btn btn-light border btn-sm" onclick="toggleSidebar()">
                 <i class="fas fa-bars"></i>
             </button>
-            <span class="fw-bold fs-5 text-danger"><i class="fas fa-store me-2"></i>KKMP</span>
+            <span class="fw-bold fs-5 text-danger"><i class="fas fa-store me-2"></i>APP ABADI</span>
         </div>
         <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="logoutUser()">
             <i class="fas fa-sign-out-alt"></i>
@@ -422,7 +423,7 @@ body {
         <div class="brand-wrapper">
             <a class="sidebar-brand" href="app.html">
                 <i class="fas fa-store text-danger"></i>
-                <span class="text-dark">KKMP <span class="text-danger" id="brand-tenant-sub">CILILITAN</span></span>
+                <span class="text-dark">KOPKAR <span style="color:#f59e0b" id="brand-tenant-sub">APP ABADI</span></span>
             </a>
         </div>
         <ul class="nav">
@@ -473,7 +474,7 @@ body {
                         <div class="user-avatar-circle" id="userAvatarText">A</div>
                         <div class="lh-1">
                             <div class="fw-bold small text-dark" id="top-username" style="font-size:12px;">Administrator</div>
-                            <small class="text-danger fw-semibold" style="font-size: 10px;" id="top-role">ADMIN</small>
+                            <small class="fw-semibold" style="font-size: 10px; color: #d97706;" id="top-role">ADMIN</small>
                         </div>
                     </div>
                 </div>
@@ -485,7 +486,7 @@ body {
                     <div class="metric-box">
                         <div class="metric-header">
                             <span class="metric-title">Omzet Hari Ini</span>
-                            <div class="metric-icon-wrap bg-danger-subtle text-danger">
+                            <div class="metric-icon-wrap icon-box-amber">
                                 <i class="fas fa-hand-holding-dollar"></i>
                             </div>
                         </div>
@@ -570,7 +571,7 @@ body {
                             <h6 class="dashboard-card-title">
                                 <i class="fas fa-triangle-exclamation text-warning"></i> Peringatan Stok & Expired
                             </h6>
-                            <a href="produk.html" class="text-decoration-none small text-muted">Lihat Semua <i class="fas fa-chevron-right ms-1"></i></a>
+                            <a href="produk.html" class="text-decoration-none small text-muted text-nowrap flex-shrink-0">Lihat Semua <i class="fas fa-chevron-right ms-1"></i></a>
                         </div>
                         <div id="alert-container">
                             <div class="p-3 rounded-3 bg-light text-center small text-muted">Memeriksa data stok...</div>
@@ -623,7 +624,7 @@ body {
     <!-- Bootstrap Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/config.js?v=9.0"></script>
-    <script src="js/app.js?v=9.0"></script>
+    <script src="js/app.js?v=20.0"></script>
     
     <script>
         function toggleSidebar() {

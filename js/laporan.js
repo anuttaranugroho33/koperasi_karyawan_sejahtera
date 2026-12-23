@@ -1,4 +1,4 @@
-﻿// Reports & SHU Logic for KKMP (v2.0 Client-Server)
+// Reports & SHU Logic for KKMP (v2.0 Client-Server)
 
 window.shuResultData = null;
 window.lastFilteredTransaksi = null;
@@ -1208,7 +1208,7 @@ window.printNotaBelanja = () => {
                 th { background: #f4f4f4; text-align: left; }
                 .text-end { text-align: right; }
                 .text-center { text-align: center; }
-                .total-row { font-weight: bold; background: #fff5f5; font-size: 14px; }
+                .total-row { font-weight: bold; background: #eff6ff; font-size: 14px; }
                 .footer { margin-top: 40px; display: flex; justify-content: space-between; font-size: 13px; }
                 .sign-box { text-align: center; width: 200px; }
             </style>

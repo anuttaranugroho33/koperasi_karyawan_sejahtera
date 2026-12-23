@@ -7,7 +7,7 @@
     <!-- Open Graph / WhatsApp / Facebook / Telegram Meta Tags -->
     <meta name="description" content="Kelola Data Master Anggota Koperasi, Kartu Digital, dan Poin KKMP.">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Koperasi Konsumen Karyawan APP Abadi Kelurahan Merah Putih">
+    <meta property="og:site_name" content="Koperasi Konsumen Karyawan APP Abadi">
     <meta property="og:title" content="Koperasi Konsumen Karyawan APP Abadi - Data Anggota">
     <meta property="og:description" content="Kelola Data Master Anggota Koperasi, Kartu Digital, dan Poin KKMP.">
     <meta property="og:image" content="assets/og-image.png">
@@ -26,8 +26,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=4.2">
-    <link rel="stylesheet" href="css/member-card.css?v=1.0">
+    <link rel="stylesheet" href="css/style.css?v=20.0">
+    <link rel="stylesheet" href="css/member-card.css?v=20.0">
 
     <!-- PWA Meta Tags -->
     <link rel="manifest" href="manifest.json">
@@ -272,7 +272,7 @@ body {
             <button class="btn btn-light me-3 border-0 shadow-sm" onclick="toggleSidebar()">
                 <i class="fas fa-bars"></i>
             </button>
-            <span class="fw-bold fs-5 text-danger"><i class="fas fa-store me-2"></i>KKMP</span>
+            <span class="fw-bold fs-5 text-danger"><i class="fas fa-store me-2"></i>APP ABADI</span>
         </div>
         <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="logoutUser()">
             <i class="fas fa-sign-out-alt"></i>
@@ -287,7 +287,7 @@ body {
         <div class="brand-wrapper">
             <a class="sidebar-brand" href="app.html">
                 <i class="fas fa-store text-danger"></i>
-                <span class="text-dark">KKMP <span class="text-danger">CILILITAN</span></span>
+                <span class="text-dark">KOPKAR <span style="color:#f59e0b">APP ABADI</span></span>
             </a>
         </div>
         <ul class="nav">
@@ -375,8 +375,8 @@ body {
             <div class="col-md-4">
                 <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
                     <div class="card-body p-4 d-flex align-items-center">
-                        <div class="rounded-circle bg-danger bg-opacity-10 p-3 me-3">
-                            <i class="fas fa-venus fs-4 text-danger"></i>
+                        <div class="rounded-circle icon-box-amber p-3 me-3 d-flex align-items-center justify-content-center" style="width: 52px; height: 52px; flex-shrink: 0;">
+                            <i class="fas fa-venus fs-4"></i>
                         </div>
                         <div>
                             <h6 class="text-muted small fw-bold mb-1 text-uppercase">Perempuan</h6>
@@ -420,7 +420,7 @@ body {
 
     <footer class="text-center mt-5 mb-4">
         <div class="container text-muted small">
-            <p>&copy; 2026 KKMP Merah Putih</p>
+            <p>&copy; 2026 Koperasi Konsumen Karyawan APP Abadi</p>
         </div>
     </footer>
     </main>
@@ -657,7 +657,7 @@ body {
                                 <div class="diagonal-strip-top"></div>
                                 <div class="card-content d-flex flex-column align-items-center text-center p-4">
                                     <img src="assets/logo.png" alt="Logo" class="card-logo-standard mb-3" style="height: 60px;">
-                                    <h6 class="card-coop-name fw-bold text-danger mb-1" id="card-coop-name">KOP KEL MERAH PUTIH</h6>
+                                    <h6 class="card-coop-name fw-bold text-danger mb-1" id="card-coop-name">KOPKAR APP ABADI</h6>
                                     <p class="x-small text-muted mb-4 text-uppercase fw-600" style="font-size: 0.6rem; letter-spacing: 1px;">Koperasi Konsumen Karyawan APP Abadi</p>
                                     
                                     <div class="member-photo-placeholder mb-2">
@@ -682,7 +682,7 @@ body {
                                 <div class="card-back-bg d-flex flex-column align-items-center justify-content-center text-center text-white p-4">
                                     <div class="diagonal-back"></div>
                                     <img src="assets/logo.png" alt="Logo" class="card-logo-white mb-3" style="height: 80px; filter: brightness(0) invert(1);">
-                                    <h4 class="fw-bold mb-1">KKMP CARD</h4>
+                                    <h4 class="fw-bold mb-1">KARTU ANGGOTA</h4>
                                     <p class="small opacity-75" id="card-coop-name-back">NAMA KOPERASI</p>
                                     <div class="mt-auto pt-4 border-top border-white border-opacity-25 w-100">
                                         <p class="x-small mb-0">Kartu ini adalah kartu identitas resmi anggota Koperasi Konsumen Karyawan APP Abadi.</p>
@@ -827,7 +827,7 @@ body {
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
                 <script src="js/config.js?v=5.0"></script>
-    <script src="js/app.js?v=5.0"></script>
+    <script src="js/app.js?v=20.0"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="js/import-helper.js?v=5.1"></script>
@@ -1652,7 +1652,7 @@ const toBase64 = (url) => {
 
 window.renderMemberCard = async (id) => {
     let m = null;
-    let settings = { nama_koperasi: 'KOP KEL MERAH PUTIH' };
+    let settings = { nama_koperasi: 'KOPKAR APP ABADI' };
     try {
         const resMem = await window.apiGet(`member.php?id=${id}`);
         if (resMem && resMem.status === 'success') m = resMem.data;
@@ -1670,7 +1670,7 @@ window.renderMemberCard = async (id) => {
     const memberNikEl = document.getElementById('card-member-nik');
     const qrContainer = document.getElementById('qrcode-container');
 
-    const nameUpper = (settings.nama_koperasi || 'KOP KEL MERAH PUTIH').toUpperCase();
+    const nameUpper = (settings.nama_koperasi || 'KOPKAR APP ABADI').toUpperCase();
     if (coopNameEl) coopNameEl.innerText = nameUpper;
     if (coopBackEl) coopBackEl.innerText = nameUpper;
     if (memberNameEl) memberNameEl.innerText = m.nama.toUpperCase();
@@ -1742,7 +1742,7 @@ async function generateCardPDF(name, nik, coopName) {
     doc.setTextColor(100, 100, 100);
     doc.setFontSize(5);
     doc.setFont("Helvetica", "normal");
-    doc.text("KOPERASI KELURAHAN MERAH PUTIH", w/2, 27, { align: 'center' });
+    doc.text("KOPERASI KONSUMEN KARYAWAN APP ABADI", w/2, 27, { align: 'center' });
 
     doc.setDrawColor(230, 230, 230);
     doc.setFillColor(250, 250, 250);

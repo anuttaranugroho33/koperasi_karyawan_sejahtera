@@ -1,8 +1,8 @@
-/* Member Card Premium Styling - KKMP */
+/* Member Card Premium Styling - Koperasi Konsumen Karyawan APP Abadi */
 /* External font removed to prevent Tainted Canvas security errors on export */
 
 :root {
-    --kkmp-red: #dc3545;
+    --kkmp-red: #1e3a8a;
     --kkmp-white: #ffffff;
     --card-width: 320px;
     --card-height: 500px;

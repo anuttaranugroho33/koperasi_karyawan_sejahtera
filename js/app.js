@@ -7,27 +7,110 @@
 
 const API = window.API_BASE_URL || '/api';
 
-// Global Kopabadi Royal Blue & Amber Gold theme override (wins over inline <style> in all pages)
+// Global Kopabadi Royal Blue, Dark Charcoal & Amber Gold theme override (wins over inline <style> in all pages)
 (function injectKopabadiTheme() {
     if (document.getElementById('kopabadi-theme-override')) return;
     const style = document.createElement('style');
     style.id = 'kopabadi-theme-override';
     style.textContent = `
-        :root {
+        :root, [data-bs-theme="light"] {
+            --kop-navy: #111827;
+            --kop-blue: #1e3a8a;
+            --kop-blue-dark: #172554;
+            --kop-blue-light: #3b82f6;
+            --kop-blue-soft: #eff6ff;
+            --kop-blue-subtle: #dbeafe;
+            --kop-amber: #f59e0b;
+            --kop-amber-dark: #d97706;
+            --kop-amber-soft: #fffbeb;
+            --kop-amber-subtle: #fef3c7;
+            --kop-amber-text: #b45309;
+            --kop-bg: #f9fafb;
+            --kop-border: #e5e7eb;
+            --kop-semantic-red: #dc2626;
             --kkmp-red: #1e3a8a !important;
             --kkmp-red-dark: #172554 !important;
             --kkmp-red-light: #dbeafe !important;
+            --bs-primary: #1e3a8a !important;
+            --bs-primary-rgb: 30, 58, 138 !important;
+            --bs-danger: #1e3a8a !important;
+            --bs-danger-rgb: 30, 58, 138 !important;
+            --bs-danger-text-emphasis: #172554 !important;
+            --bs-danger-bg-subtle: #eff6ff !important;
+            --bs-danger-border-subtle: #bfdbfe !important;
+        }
+
+        /* ===== BASE TYPOGRAPHY & SURFACE ===== */
+        body {
+            font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+            font-size: 0.925rem !important;
+            line-height: 1.5 !important;
+            background-color: #f9fafb !important;
+            color: #1f2937 !important;
+        }
+
+        /* ===== CONSISTENT SIDEBAR BRANDING & NAV ===== */
+        .sidebar .brand-wrapper,
+        aside#sidebarMenu .brand-wrapper {
+            padding: 16px 18px !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+            margin-bottom: 0 !important;
+        }
+        .sidebar-brand {
+            font-size: 0.82rem !important;
+            font-weight: 800 !important;
+            line-height: 1.25 !important;
+            letter-spacing: 0.01em !important;
+            color: #1e3a8a !important;
+            gap: 10px !important;
+        }
+        .sidebar-brand img {
+            width: 36px !important;
+            height: 36px !important;
+            max-width: 36px !important;
+            min-width: 36px !important;
+            flex-shrink: 0 !important;
+            border-radius: 50% !important;
+            padding: 2px !important;
+            object-fit: contain !important;
+            background: #ffffff !important;
+            border: 1.5px solid #fde68a !important;
+        }
+        .sidebar-brand i {
+            color: #1e3a8a !important;
+            font-size: 1.2rem !important;
+        }
+        .sidebar .nav-link,
+        aside#sidebarMenu .nav-link {
+            font-size: 0.875rem !important;
+            font-weight: 600 !important;
+            padding: 9px 14px !important;
+            border-radius: 10px !important;
+            color: #475569 !important;
+            border-left: 3px solid transparent !important;
+        }
+        .sidebar .nav-link i,
+        aside#sidebarMenu .nav-link i {
+            font-size: 0.95rem !important;
+            width: 20px !important;
+            text-align: center !important;
+            color: #64748b !important;
         }
         .sidebar .nav-link:hover,
         aside#sidebarMenu .nav-link:hover {
             color: #1e3a8a !important;
             background: #eff6ff !important;
         }
+        .sidebar .nav-link:hover i,
+        aside#sidebarMenu .nav-link:hover i {
+            color: #1e3a8a !important;
+        }
         .sidebar .nav-link.active,
         aside#sidebarMenu .nav-link.active {
             color: #1e3a8a !important;
             background: #dbeafe !important;
             border-left: 3px solid #f59e0b !important;
+            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.10) !important;
         }
         .sidebar .nav-link.active i,
         aside#sidebarMenu .nav-link.active i,
@@ -36,62 +119,242 @@ const API = window.API_BASE_URL || '/api';
         .sidebar .nav-link.active:focus i {
             color: #1e3a8a !important;
         }
-        .sidebar-brand,
-        .sidebar-brand i,
         .sidebar-brand .text-danger,
-        .mobile-header .text-danger,
-        .main-content h1 .text-danger,
-        .main-content h2 .text-danger,
-        .main-content h3 .text-danger,
-        .main-content h4 .text-danger,
-        .main-content h5 .text-danger,
-        .main-content .text-danger:not(.badge):not(.alert):not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="void"]):not([onclick*="reject"]) {
+        .mobile-header .text-danger {
             color: #1e3a8a !important;
         }
-        .bg-danger:not(.badge):not(.alert) {
-            background-color: #1e3a8a !important;
+
+        /* ===== MAIN CONTENT SPACING & TYPOGRAPHY HIERARCHY ===== */
+        .main-content {
+            padding: 24px 28px !important;
+            background-color: #f9fafb !important;
+        }
+        .main-content > .container,
+        .main-content > .container-fluid {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+        @media (max-width: 991.98px) {
+            .main-content {
+                padding: 76px 16px 24px !important;
+            }
+        }
+        .main-content h1,
+        .main-content .display-6,
+        .main-content .page-title,
+        .main-content > div > .row:first-child h2,
+        .main-content > div > .d-flex:first-child h2,
+        .main-content > div > .d-flex:first-child h4 {
+            font-size: 1.5rem !important;
+            font-weight: 800 !important;
+            line-height: 1.25 !important;
+            letter-spacing: -0.02em !important;
+            color: #1e3a8a !important;
+        }
+        .main-content h4:not(.metric-num):not(#total-beban-hari-ini):not(#total-beban-bulan-ini):not(#kategori-terbesar):not(#stat-total-anggota):not(#stat-laki-laki):not(#stat-perempuan):not(.modal-title) {
+            font-size: 1.125rem !important;
+            font-weight: 700 !important;
+        }
+        .card-header h5,
+        .card-header h6,
+        .pos-card-header h6,
+        .dashboard-card-title {
+            font-size: 0.98rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0 !important;
+        }
+        .metric-num,
+        #total-beban-hari-ini,
+        #total-beban-bulan-ini,
+        #kategori-terbesar,
+        #stat-total-anggota,
+        #stat-laki-laki,
+        #stat-perempuan,
+        #sum-active-count,
+        #sum-sisa-pokok,
+        #sum-pending-count,
+        #sum-paidoff-count,
+        #tot-wajib,
+        #tot-angsuran,
+        #tot-kredit,
+        #tot-all {
+            font-size: 1.45rem !important;
+            font-weight: 800 !important;
+            line-height: 1.2 !important;
+        }
+        .main-content table thead th {
+            font-size: 0.74rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.04em !important;
+            text-transform: uppercase;
+            color: #475569 !important;
+        }
+        .main-content table tbody td {
+            font-size: 0.875rem !important;
+        }
+        .main-content .form-label,
+        .main-content label.small {
+            font-size: 0.76rem !important;
+            font-weight: 700 !important;
+        }
+        .main-content .form-control:not(.fs-3):not(.fs-4),
+        .main-content .form-select {
+            font-size: 0.88rem !important;
+        }
+        .main-content .form-select-sm {
+            padding-right: 2rem !important;
+        }
+        .main-content .btn:not(.btn-sm):not(.btn-xs) {
+            font-size: 0.86rem !important;
+        }
+        .main-content .btn-sm {
+            font-size: 0.8rem !important;
+        }
+        .badge {
+            font-size: 0.72rem !important;
+        }
+        .section-tag {
+            background-color: #f59e0b !important;
+        }
+
+        /* ===== OPACITY-SAFE KOPABADI ICON BOXES & BACKGROUNDS ===== */
+        .icon-box-amber {
+            background-color: #fef3c7 !important;
+            color: #b45309 !important;
+        }
+        .icon-box-amber i {
+            color: #b45309 !important;
+        }
+        .icon-box-blue {
+            background-color: #eff6ff !important;
+            color: #1e3a8a !important;
+        }
+        .icon-box-blue i {
+            color: #1e3a8a !important;
+        }
+        .badge-kop-amber {
+            background-color: #f59e0b !important;
+            color: #ffffff !important;
+        }
+        .badge-kop-amber-soft {
+            background-color: #fef3c7 !important;
+            color: #b45309 !important;
+            border: 1px solid #fde68a !important;
+        }
+        .kop-card {
+            background: #ffffff !important;
+            border: 1px solid #e5e7eb !important;
+            border-radius: 16px !important;
+            box-shadow: 0 4px 16px rgba(17, 24, 39, 0.05) !important;
+        }
+
+        .bg-danger.bg-opacity-10 {
+            background-color: rgba(30, 58, 138, 0.10) !important;
+        }
+        .bg-danger.bg-opacity-25 {
+            background-color: rgba(30, 58, 138, 0.18) !important;
+        }
+        .bg-danger.bg-opacity-50 {
+            background-color: rgba(30, 58, 138, 0.50) !important;
+        }
+        .bg-danger.bg-opacity-75 {
+            background-color: rgba(30, 58, 138, 0.75) !important;
         }
         .bg-danger-subtle {
-            background-color: #dbeafe !important;
+            background-color: #eff6ff !important;
+        }
+        .bg-danger.bg-opacity-10 i,
+        .bg-danger.bg-opacity-25 i,
+        .bg-danger-subtle i {
+            color: #1e3a8a !important;
+        }
+        .bg-danger:not(.bg-opacity-10):not(.bg-opacity-25):not(.bg-opacity-50):not(.bg-opacity-75):not(.badge):not(.alert) {
+            background-color: #1e3a8a !important;
+        }
+        .main-content .text-danger:not(.badge):not(.alert):not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="void"]):not([onclick*="reject"]):not([onclick*="factoryReset"]):not([onclick*="clearCart"]) {
+            color: #1e3a8a !important;
         }
         .border-danger {
             border-color: #1e3a8a !important;
         }
+
+        /* ===== KOPABADI BUTTONS ===== */
+        .btn-kop-amber,
+        .btn-pos-amber,
+        .btn-action-pos {
+            background: #f59e0b !important;
+            border-color: #f59e0b !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.30) !important;
+        }
+        .btn-kop-amber:hover,
+        .btn-pos-amber:hover,
+        .btn-action-pos:hover {
+            background: #d97706 !important;
+            border-color: #d97706 !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 16px rgba(217, 119, 6, 0.38) !important;
+        }
         .sidebar-footer .btn-danger,
         .btn-action-primary,
-        .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]) {
+        .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]):not([onclick*="factoryReset"]):not([onclick*="clearCart"]) {
             background: #1e3a8a !important;
             border-color: #1e3a8a !important;
             color: #ffffff !important;
         }
         .sidebar-footer .btn-danger:hover,
         .btn-action-primary:hover,
-        .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]):hover {
+        .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]):not([onclick*="factoryReset"]):not([onclick*="clearCart"]):hover {
             background: #172554 !important;
             border-color: #172554 !important;
         }
-        .btn-outline-danger:not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]) {
+        .btn-outline-danger:not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]):not([onclick*="factoryReset"]):not([onclick*="clearCart"]) {
             color: #1e3a8a !important;
             border-color: #1e3a8a !important;
         }
-        .btn-outline-danger:not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]):hover,
-        .btn-outline-danger:not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]).active {
+        .btn-outline-danger:not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]):not([onclick*="factoryReset"]):not([onclick*="clearCart"]):hover,
+        .btn-outline-danger:not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]):not([onclick*="factoryReset"]):not([onclick*="clearCart"]).active {
             background: #1e3a8a !important;
             border-color: #1e3a8a !important;
             color: #ffffff !important;
         }
+        /* Keep semantic destructive buttons red */
+        .btn-danger[onclick*="delete"],
+        .btn-danger[onclick*="hapus"],
+        .btn-danger[onclick*="void"],
+        .btn-danger[onclick*="reject"],
+        .btn-danger[onclick*="factoryReset"],
+        .btn-danger[onclick*="clearCart"] {
+            background: #dc2626 !important;
+            border-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+        .btn-danger[onclick*="delete"]:hover,
+        .btn-danger[onclick*="hapus"]:hover,
+        .btn-danger[onclick*="void"]:hover,
+        .btn-danger[onclick*="reject"]:hover,
+        .btn-danger[onclick*="factoryReset"]:hover,
+        .btn-danger[onclick*="clearCart"]:hover {
+            background: #b91c1c !important;
+            border-color: #b91c1c !important;
+        }
+        .btn-outline-danger[onclick*="delete"],
+        .btn-outline-danger[onclick*="hapus"],
+        .btn-outline-danger[onclick*="void"],
+        .btn-outline-danger[onclick*="reject"],
+        .btn-outline-danger[onclick*="factoryReset"],
+        .btn-outline-danger[onclick*="clearCart"] {
+            color: #dc2626 !important;
+            border-color: #dc2626 !important;
+        }
+        .btn-link.text-danger[onclick*="clearCart"] {
+            color: #dc2626 !important;
+            border-color: transparent !important;
+        }
         .nav-pills .nav-link.active {
             background-color: #1e3a8a !important;
             color: #ffffff !important;
-        }
-        .btn-pos-amber {
-            background: #f59e0b !important;
-            border-color: #f59e0b !important;
-            color: #ffffff !important;
-        }
-        .btn-pos-amber:hover {
-            background: #d97706 !important;
-            border-color: #d97706 !important;
         }
     `;
     (document.head || document.documentElement).appendChild(style);
@@ -288,10 +551,11 @@ window.checkAuth = async () => {
                 window.KKMP_BRANDING = res.data;
                 const sidebarBrand = document.querySelector('.sidebar-brand');
                 if (sidebarBrand) {
+                    const coopLabel = (res.data.nama_koperasi || 'Koperasi Konsumen Karyawan APP Abadi').toUpperCase();
                     if (res.data.logo) {
-                        sidebarBrand.innerHTML = `<img src="${res.data.logo}" height="35" class="me-2 bg-white rounded-1 p-1 shadow-sm border" style="max-width: 50px; object-fit: contain;"> <span>${(res.data.nama_koperasi || 'KKMP').toUpperCase()}</span>`;
+                        sidebarBrand.innerHTML = `<img src="${res.data.logo}" width="36" height="36" class="bg-white rounded-circle p-1 shadow-sm"> <span>${coopLabel}</span>`;
                     } else {
-                        sidebarBrand.innerHTML = `<i class="fas fa-store text-danger"></i> <span class="text-dark">${(res.data.nama_koperasi || 'KKMP').toUpperCase()}</span>`;
+                        sidebarBrand.innerHTML = `<img src="assets/logo.png" width="36" height="36" class="bg-white rounded-circle p-1 shadow-sm" onerror="this.style.display='none'"> <span>${coopLabel}</span>`;
                     }
                 }
                 if (res.data.nama_koperasi) {
@@ -314,7 +578,7 @@ window.checkAuth = async () => {
             footer.id = 'branding-footer';
             footer.className = 'text-center mt-3 pb-3';
             footer.style.cssText = 'font-size: 10px; opacity: 0.7; letter-spacing: 1px; color: #666; font-family: "Outfit", sans-serif;';
-            footer.innerHTML = `Powered by <a href="https://digitalforapp.com/" target="_blank" class="fw-bold text-danger text-decoration-none">DigitalForApp</a>`;
+            footer.innerHTML = `Powered by <a href="https://digitalforapp.com/" target="_blank" class="fw-bold text-decoration-none" style="color: #1e3a8a;">DigitalForApp</a>`;
             const sidebarFooter = document.querySelector('.sidebar-footer');
             if (sidebarFooter) sidebarFooter.after(footer);
             else sidebar.appendChild(footer);
@@ -573,7 +837,7 @@ document.addEventListener('DOMContentLoaded', () => {
             netStatus.style.top = '0';
             setTimeout(() => { netStatus.style.top = '-50px'; }, 3000);
         } else {
-            netStatus.style.backgroundColor = '#dc3545';
+            netStatus.style.backgroundColor = '#dc2626';
             netStatus.innerHTML = '<i class="fas fa-plane-slash me-2"></i>Koneksi Terputus';
             netStatus.style.top = '0';
         }

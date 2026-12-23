@@ -1,10 +1,28 @@
-/* Koperasi APP Abadi Theme - Royal Blue & Amber Gold (Kopabadi Reference) */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;600;700;800&display=swap');
+/* Koperasi Konsumen Karyawan APP Abadi Theme - Royal Blue, Dark Charcoal & Amber Gold (kopabadi.com) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap');
 
-:root {
+:root, [data-bs-theme="light"] {
+    --kop-navy: #111827;
+    --kop-blue: #1e3a8a;
+    --kop-blue-dark: #172554;
+    --kop-blue-light: #3b82f6;
+    --kop-blue-soft: #eff6ff;
+    --kop-blue-subtle: #dbeafe;
+    --kop-amber: #f59e0b;
+    --kop-amber-dark: #d97706;
+    --kop-amber-soft: #fffbeb;
+    --kop-amber-subtle: #fef3c7;
+    --kop-amber-text: #b45309;
+    --kop-bg: #f9fafb;
+    --kop-surface: #ffffff;
+    --kop-border: #e5e7eb;
+    --kop-text: #1f2937;
+    --kop-muted: #6b7280;
+    --kop-semantic-red: #dc2626;
+
     --kkmp-red: #1e3a8a;
     --kkmp-red-dark: #172554;
-    --kkmp-red-light: #3b82f6;
+    --kkmp-red-light: #dbeafe;
     --kkmp-white: #ffffff;
     --kkmp-gray: #f9fafb;
     --kkmp-dark: #111827;
@@ -13,9 +31,19 @@
     --accent-cloud: #0ea5e9;
     --accent-brand: #f59e0b;
     --accent-auth: #10b981;
-    --shadow-premium: 0 10px 30px rgba(0, 0, 0, 0.08);
-    --glass-bg: rgba(255, 255, 255, 0.85);
-    --glass-border: rgba(255, 255, 255, 0.4);
+
+    /* Bootstrap 5 semantic token overrides */
+    --bs-primary: #1e3a8a;
+    --bs-primary-rgb: 30, 58, 138;
+    --bs-danger: #1e3a8a;
+    --bs-danger-rgb: 30, 58, 138;
+    --bs-danger-text-emphasis: #172554;
+    --bs-danger-bg-subtle: #eff6ff;
+    --bs-danger-border-subtle: #bfdbfe;
+
+    --shadow-premium: 0 10px 30px rgba(17, 24, 39, 0.06);
+    --glass-bg: rgba(255, 255, 255, 0.92);
+    --glass-border: rgba(229, 231, 235, 0.8);
     --glass-shadow: 0 8px 32px 0 rgba(30, 58, 138, 0.08);
 }
 
@@ -265,7 +293,7 @@ body.page-ready { opacity: 1 !important; }
 .card-sales, .card-cloud { border-top: 5px solid var(--accent-cloud); border-left: 1px solid rgba(14,165,233,0.1); }
 .card-trans, .card-auth { border-top: 5px solid var(--kkmp-success); border-left: 1px solid rgba(16,185,129,0.1); }
 .card-stock, .card-brand { border-top: 5px solid var(--accent-brand); border-left: 1px solid rgba(245,158,11,0.1); }
-.card-warning { border-top: 5px solid var(--kkmp-red); border-left: 1px solid rgba(230,57,70,0.1); }
+.card-warning { border-top: 4px solid #f59e0b; border-left: 1px solid #e5e7eb; }
 
 /* Quick Setup Wizard Premium */
 #modalSetupWizard .modal-content {
@@ -435,10 +463,10 @@ body { opacity: 1; }
     border-color: var(--kkmp-red-light) !important;
 }
 
-/* Force Contrast for Danger Buttons in Premium Cards */
-.btn-danger {
-    background-color: #d63031 !important;
-    border-color: #d63031 !important;
+/* Force Contrast for Primary/Action Buttons in Premium Cards */
+.btn-danger:not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="void"]):not([onclick*="reject"]):not([onclick*="factoryReset"]):not([onclick*="clearCart"]) {
+    background-color: #1e3a8a !important;
+    border-color: #1e3a8a !important;
     color: #ffffff !important;
 }
 
@@ -506,7 +534,57 @@ body { opacity: 1; }
     .btn-lg, .btn-primary.w-100 { padding: 15px 10px !important; font-size: 1rem !important; border-radius: 14px !important; }
 }
 
-/* ===== KOPABADI ROYAL BLUE & AMBER GOLD GLOBAL OVERRIDES ===== */
+/* ===== KOPABADI ROYAL BLUE, DARK CHARCOAL & AMBER GOLD UTILITIES ===== */
+.btn-kop-amber {
+    background: #f59e0b !important;
+    border-color: #f59e0b !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.30) !important;
+    transition: all 0.2s ease !important;
+}
+.btn-kop-amber:hover {
+    background: #d97706 !important;
+    border-color: #d97706 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(217, 119, 6, 0.38) !important;
+}
+.icon-box-amber {
+    background-color: #fef3c7 !important;
+    color: #b45309 !important;
+}
+.icon-box-amber i {
+    color: #b45309 !important;
+}
+.icon-box-blue {
+    background-color: #eff6ff !important;
+    color: #1e3a8a !important;
+}
+.icon-box-blue i {
+    color: #1e3a8a !important;
+}
+.badge-kop-amber {
+    background-color: #f59e0b !important;
+    color: #ffffff !important;
+}
+.badge-kop-amber-soft {
+    background-color: #fef3c7 !important;
+    color: #b45309 !important;
+    border: 1px solid #fde68a !important;
+}
+.kop-card {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 16px rgba(17, 24, 39, 0.05) !important;
+}
+.bg-danger.bg-opacity-10 {
+    background-color: rgba(30, 58, 138, 0.10) !important;
+}
+.bg-danger-subtle {
+    background-color: #eff6ff !important;
+}
 .sidebar .nav-link:hover,
 aside#sidebarMenu .nav-link:hover {
     color: #1e3a8a !important;
@@ -518,17 +596,21 @@ aside#sidebarMenu .nav-link.active {
     background-color: #dbeafe !important;
     border-left: 3px solid #f59e0b !important;
 }
+.sidebar .nav-link.active i,
+aside#sidebarMenu .nav-link.active i {
+    color: #1e3a8a !important;
+}
 .sidebar-brand i,
 .mobile-header .text-danger {
     color: #1e3a8a !important;
 }
 .sidebar-footer .btn-danger,
-.main-content .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="reject"]):not([onclick*="void"]) {
+.main-content .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]):not([onclick*="factoryReset"]):not([onclick*="clearCart"]) {
     background-color: #1e3a8a !important;
     border-color: #1e3a8a !important;
 }
 .sidebar-footer .btn-danger:hover,
-.main-content .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="reject"]):not([onclick*="void"]):hover {
+.main-content .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]):not([onclick*="factoryReset"]):not([onclick*="clearCart"]):hover {
     background-color: #172554 !important;
     border-color: #172554 !important;
 }
@@ -536,6 +618,10 @@ aside#sidebarMenu .nav-link.active {
 .stat-card-red {
     background: linear-gradient(135deg, #111827 0%, #1e3a8a 100%) !important;
 }
+.section-tag {
+    background-color: #f59e0b !important;
+}
+
 
 
 

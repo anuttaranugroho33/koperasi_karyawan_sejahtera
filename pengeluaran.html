@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -7,7 +7,7 @@
     <!-- Open Graph / WhatsApp / Facebook / Telegram Meta Tags -->
     <meta name="description" content="Catatan Beban Operasional dan Pengeluaran Kas Koperasi KKMP.">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Koperasi Konsumen Karyawan APP Abadi Kelurahan Merah Putih">
+    <meta property="og:site_name" content="Koperasi Konsumen Karyawan APP Abadi">
     <meta property="og:title" content="Koperasi Konsumen Karyawan APP Abadi - Pengeluaran Kas">
     <meta property="og:description" content="Catatan Beban Operasional dan Pengeluaran Kas Koperasi KKMP.">
     <meta property="og:image" content="assets/og-image.png">
@@ -26,7 +26,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css?v=4.2">
+    <link rel="stylesheet" href="css/style.css?v=20.0">
     
 
     <style id="kkmp-bulletproof-layout">
@@ -264,7 +264,7 @@ body {
             <button class="btn btn-light me-3 border-0 shadow-sm" onclick="toggleSidebar()">
                 <i class="fas fa-bars"></i>
             </button>
-            <span class="fw-bold fs-5 text-danger"><i class="fas fa-store me-2"></i>KKMP</span>
+            <span class="fw-bold fs-5 text-danger"><i class="fas fa-store me-2"></i>APP ABADI</span>
         </div>
         <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="logoutUser()">
             <i class="fas fa-sign-out-alt"></i>
@@ -279,7 +279,7 @@ body {
         <div class="brand-wrapper">
             <a class="sidebar-brand" href="app.html">
                 <i class="fas fa-store text-danger"></i>
-                <span class="text-dark">KKMP <span class="text-danger">CILILITAN</span></span>
+                <span class="text-dark">KOPKAR <span style="color:#f59e0b">APP ABADI</span></span>
             </a>
         </div>
         <ul class="nav">
@@ -306,25 +306,25 @@ body {
     <main class="main-content">
         <div class="container-fluid px-lg-5 my-5">
             <div class="row mb-4 align-items-center">
-                <div class="col-md-6">
-                    <h2 class="fw-bold"><i class="fas fa-wallet me-2 text-danger"></i>Manajemen Pengeluaran</h2>
-                    <p class="text-muted">Pantau beban operasional dan biaya rutin koperasi.</p>
+                <div class="col-md-7">
+                    <h1 class="page-title mb-1"><i class="fas fa-wallet me-2"></i>Manajemen Pengeluaran</h1>
+                    <p class="text-muted mb-0">Pantau beban operasional dan biaya rutin koperasi.</p>
                 </div>
-                <div class="col-md-6 text-md-end">
-                    <button class="btn btn-primary shadow-sm rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#modalBeban" onclick="resetBebanForm()">
+                <div class="col-md-5 text-md-end mt-3 mt-md-0">
+                    <button class="btn btn-kop-amber shadow-sm rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#modalBeban" onclick="resetBebanForm()">
                         <i class="fas fa-plus-circle me-2"></i>Tambah Pengeluaran
                     </button>
                 </div>
             </div>
 
             <!-- Stats Bar -->
-            <div class="row g-4 mb-4">
+            <div class="row g-3 mb-4">
                 <div class="col-md-4">
-                    <div class="card shadow-sm p-4 h-100" style="border-top: 5px solid #1e3a8a !important; border: 1.5px solid rgba(30, 58, 138, 0.85) !important; border-radius: 24px;">
+                    <div class="card shadow-sm p-4 h-100" style="border: 1px solid #e5e7eb !important; border-top: 4px solid #f59e0b !important; border-radius: 16px;">
                         <div class="d-flex align-items-center justify-content-between">
                             <div class="d-flex align-items-center">
-                                <div class="bg-danger bg-opacity-10 text-danger p-3 rounded-3 me-3">
-                                    <i class="fas fa-calendar-day fs-4"></i>
+                                <div class="icon-box-amber p-3 rounded-3 me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                    <i class="fas fa-calendar-day fs-5"></i>
                                 </div>
                                 <div>
                                     <small class="text-muted fw-bold text-uppercase d-block" style="font-size: 0.7rem;">Hari Ini</small>
@@ -335,11 +335,11 @@ body {
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card shadow-sm p-4 h-100" style="border-top: 5px solid #1e3a8a !important; border: 1.5px solid rgba(30, 58, 138, 0.85) !important; border-radius: 24px;">
+                    <div class="card shadow-sm p-4 h-100" style="border: 1px solid #e5e7eb !important; border-top: 4px solid #1e3a8a !important; border-radius: 16px;">
                        <div class="d-flex align-items-center justify-content-between">
                             <div class="d-flex align-items-center">
-                                <div class="bg-danger bg-opacity-10 text-danger p-3 rounded-3 me-3">
-                                    <i class="fas fa-calendar-alt fs-4"></i>
+                                <div class="icon-box-blue p-3 rounded-3 me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                    <i class="fas fa-calendar-alt fs-5"></i>
                                 </div>
                                 <div>
                                     <small class="text-muted fw-bold text-uppercase d-block" style="font-size: 0.7rem;">Bulan Ini</small>
@@ -351,10 +351,10 @@ body {
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <div class="card shadow-sm p-4 h-100" style="border-top: 5px solid #1e293b !important; border: 1.5px solid rgba(30, 41, 59, 0.85) !important; border-radius: 24px;">
+                    <div class="card shadow-sm p-4 h-100" style="border: 1px solid #e5e7eb !important; border-top: 4px solid #111827 !important; border-radius: 16px;">
                         <div class="d-flex align-items-center">
-                            <div class="bg-dark bg-opacity-10 text-dark p-3 rounded-3 me-3">
-                                <i class="fas fa-chart-pie fs-4"></i>
+                            <div class="bg-dark bg-opacity-10 text-dark p-3 rounded-3 me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; flex-shrink: 0;">
+                                <i class="fas fa-chart-pie fs-5"></i>
                             </div>
                             <div>
                                 <small class="text-muted fw-bold text-uppercase d-block" style="font-size: 0.7rem;">Kategori Terbesar</small>
@@ -368,15 +368,15 @@ body {
             <div class="row g-4">
                 <!-- Data Table -->
                 <div class="col-xl-8">
-                    <div class="card shadow-sm border-0 rounded-4 overflow-hidden h-100" style="border-top: 5px solid #1e3a8a !important; border: 1.5px solid rgba(30, 58, 138, 0.85) !important; border-radius: 24px;">
-                       <div class="card-header bg-white border-0 py-4 px-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div class="card shadow-sm border-0 rounded-4 overflow-hidden h-100" style="border: 1px solid #e5e7eb !important; border-top: 4px solid #1e3a8a !important; border-radius: 16px;">
+                       <div class="card-header bg-white border-0 py-3 px-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
                             <h5 class="fw-bold mb-0">Riwayat Pengeluaran</h5>
-                            <div class="d-flex gap-2 flex-grow-1 flex-md-grow-0">
-                                <div class="input-group input-group-sm rounded-pill overflow-hidden bg-light border-0">
+                            <div class="d-flex flex-wrap gap-2 flex-grow-1 flex-md-grow-0">
+                                <div class="input-group input-group-sm rounded-pill overflow-hidden bg-light border-0" style="width: auto; min-width: 170px;">
                                     <span class="input-group-text bg-transparent border-0"><i class="fas fa-search text-muted"></i></span>
                                     <input type="text" id="search-beban" class="form-control bg-transparent border-0" placeholder="Cari pengeluaran..." onkeyup="loadBebanList()">
                                 </div>
-                                <select class="form-select form-select-sm border-0 bg-light rounded-pill px-3" id="filter-bulan" onchange="loadBebanList()" style="width: auto;">
+                                <select class="form-select form-select-sm border-0 bg-light rounded-pill ps-3" id="filter-bulan" onchange="loadBebanList()" style="width: auto; min-width: 135px; padding-right: 2rem;">
                                     <option value="">Semua Bulan</option>
                                     <option value="01">Januari</option>
                                     <option value="02">Februari</option>
@@ -391,7 +391,7 @@ body {
                                     <option value="11">November</option>
                                     <option value="12">Desember</option>
                                 </select>
-                                <select class="form-select form-select-sm border-0 bg-light rounded-pill px-3" id="filter-tahun" onchange="loadBebanList()" style="width: auto;">
+                                <select class="form-select form-select-sm border-0 bg-light rounded-pill ps-3" id="filter-tahun" onchange="loadBebanList()" style="width: auto; min-width: 135px; padding-right: 2rem;">
                                     <option value="" selected>Semua Tahun</option>
                                     <option value="2025">2025</option>
                                     <option value="2026">2026</option>
@@ -433,7 +433,7 @@ body {
 
                 <!-- Analytics Sidebar -->
                 <div class="col-xl-4">
-                    <div class="card shadow-sm border-0 rounded-4 p-4 h-100" style="border-top: 5px solid #1e3a8a !important; border: 1.5px solid rgba(30, 58, 138, 0.85) !important; border-radius: 24px;">
+                    <div class="card shadow-sm border-0 rounded-4 p-4 h-100" style="border: 1px solid #e5e7eb !important; border-top: 4px solid #1e3a8a !important; border-radius: 16px;">
                        <h6 class="fw-bold mb-4 text-dark text-uppercase letter-spacing-1" style="font-size: 0.8rem;">Proporsi Biaya per Kategori</h6>
                         <div style="height: 250px; position: relative;">
                             <canvas id="expenseChart"></canvas>
@@ -446,7 +446,7 @@ body {
             </div>
             
             <footer class="text-center mt-5 mb-4">
-                <p class="text-muted small">&copy; 2026 KKMP Merah Putih</p>
+                <p class="text-muted small">&copy; 2026 Koperasi Konsumen Karyawan APP Abadi</p>
             </footer>
         </div>
     </main>
@@ -505,7 +505,7 @@ body {
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script src="js/config.js?v=9.0"></script>
-    <script src="js/app.js?v=9.0"></script>
+    <script src="js/app.js?v=20.0"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>

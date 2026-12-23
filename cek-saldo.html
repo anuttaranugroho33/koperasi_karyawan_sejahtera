@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 
 <head>
@@ -37,22 +37,28 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/member-card.css?v=1.1">
+    <link rel="stylesheet" href="css/member-card.css?v=20.0">
     <style>
-        :root {
+        :root, [data-bs-theme="light"] {
             --kkmp-red: #1e3a8a;
-            --kkmp-dark: #1d3557;
-            --kkmp-blue: #457b9d;
+            --kkmp-dark: #111827;
+            --kkmp-blue: #1e3a8a;
+            --bs-primary: #1e3a8a;
+            --bs-primary-rgb: 30, 58, 138;
+            --bs-danger: #1e3a8a;
+            --bs-danger-rgb: 30, 58, 138;
+            --bs-danger-bg-subtle: #eff6ff;
+            --bs-danger-border-subtle: #bfdbfe;
         }
 
         body {
             font-family: 'Outfit', sans-serif;
-            background-color: #f8f9fa;
+            background-color: #f9fafb;
             color: var(--kkmp-dark);
         }
 
         .bg-kkmp {
-            background: linear-gradient(135deg, var(--kkmp-red), #172554);
+            background: linear-gradient(135deg, #111827, #1e3a8a);
         }
 
         .card-auth {
@@ -60,22 +66,23 @@
             margin: 80px auto;
             border: none;
             border-radius: 20px;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 15px 35px rgba(17, 24, 39, 0.10);
             overflow: hidden;
         }
 
         .btn-kkmp {
-            background-color: var(--kkmp-red);
+            background-color: #f59e0b;
             border: none;
             padding: 12px;
             border-radius: 10px;
-            font-weight: 600;
+            font-weight: 700;
             transition: 0.3s;
             color: white;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.30);
         }
 
         .btn-kkmp:hover {
-            background-color: #172554;
+            background-color: #d97706;
             transform: translateY(-2px);
             color: white;
         }
@@ -112,7 +119,7 @@
                 <div class="bg-kkmp p-5 text-center text-white">
                     <img src="assets/logo.png" height="80" class="bg-white p-2 rounded-circle mb-3 shadow">
                     <h3 class="fw-bold mb-0">PORTAL ANGGOTA</h3>
-                    <p class="small opacity-75" id="portal-coop-title">KKMP KOPERASI KELURAHAN</p>
+                    <p class="small opacity-75" id="portal-coop-title">Koperasi Konsumen Karyawan APP Abadi</p>
                 </div>
                 <div class="card-body p-4">
                     <form id="form-cek-saldo" autocomplete="off">
@@ -141,7 +148,7 @@
                     <div class="text-center mt-4 pt-3 border-top">
                         <a href="login.html" class="text-muted small text-decoration-none d-block mb-3"><i class="fas fa-arrow-left me-1"></i>Kembali ke Halaman Admin</a>
                         <div class="text-muted mb-2" style="font-size: 0.82rem;">
-                            Powered by <a href="https://digitalforapp.com/" target="_blank" class="fw-bold text-danger text-decoration-none">digitalforapp</a>
+                            Powered by <a href="https://digitalforapp.com/" target="_blank" class="fw-bold text-decoration-none" style="color: #1e3a8a;">digitalforapp</a>
                         </div>
                         <a href="https://wa.me/628561411425?text=Halo%20Admin%20DigitalForApp%2C%20saya%20butuh%20bantuan%20terkait%20Portal%20Anggota%20KKMP" target="_blank" class="btn btn-outline-success btn-sm rounded-pill px-3 py-1 fw-bold" style="font-size: 0.78rem; display: inline-flex; align-items: center; gap: 6px;">
                             <i class="fab fa-whatsapp fs-6"></i>
@@ -465,7 +472,7 @@
                                     <img src="assets/logo.png" alt="Logo" class="card-logo-white mb-3"
                                         style="height: 80px; filter: brightness(0) invert(1);">
                                     <h4 class="fw-bold mb-1">KKMP DIGITAL CARD</h4>
-                                    <p class="small opacity-75" id="card-back-sub">Koperasi Konsumen Karyawan APP Abadi Kelurahan Merah Putih</p>
+                                    <p class="small opacity-75" id="card-back-sub">Koperasi Konsumen Karyawan APP Abadi</p>
                                     <div class="mt-auto pt-4 border-top border-white border-opacity-25 w-100">
                                         <p class="x-small mb-0">Kartu ini adalah kartu identitas resmi anggota Koperasi Konsumen Karyawan APP Abadi.</p>
                                     </div>
@@ -694,7 +701,7 @@
             doc.setTextColor(100, 100, 100);
             doc.setFontSize(4.5);
             doc.setFont("Helvetica", "normal");
-            doc.text("KOPERASI KELURAHAN MERAH PUTIH", w/2, 25.5, { align: 'center' });
+            doc.text("KOPERASI KONSUMEN KARYAWAN APP ABADI", w/2, 25.5, { align: 'center' });
 
             // Photo Placeholder Box
             doc.setDrawColor(220, 220, 220);
