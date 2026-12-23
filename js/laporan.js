@@ -240,12 +240,12 @@ window.renderRevenueChart = (data) => {
             datasets: [{
                 label: 'Omzet',
                 data: values,
-                borderColor: '#dc3545',
-                backgroundColor: 'rgba(220, 53, 69, 0.08)',
+                borderColor: '#1e3a8a',
+                backgroundColor: 'rgba(30, 58, 138, 0.08)',
                 borderWidth: 3,
                 tension: 0.35,
                 fill: true,
-                pointBackgroundColor: '#dc3545',
+                pointBackgroundColor: '#1e3a8a',
                 pointBorderColor: '#ffffff',
                 pointBorderWidth: 2,
                 pointRadius: 5,
@@ -1428,7 +1428,7 @@ window.exportLabaRugiPDF = async () => {
     const doc = new jsPDF();
     const pw = doc.internal.pageSize.getWidth();
     doc.setFontSize(15); doc.setFont(undefined, 'bold');
-    doc.text((settings.nama_koperasi || settings.name || 'KKMP CILILITAN').toUpperCase(), pw / 2, 15, { align: 'center' });
+    doc.text((settings.nama_koperasi || settings.name || 'KOPKAR APP ABADI').toUpperCase(), pw / 2, 15, { align: 'center' });
     doc.setFontSize(12);
     doc.text('LAPORAN LABA RUGI', pw / 2, 22, { align: 'center' });
     doc.setFontSize(10); doc.setFont(undefined, 'normal');
@@ -1550,7 +1550,7 @@ window.renderArusKas = async () => {
         const settings = (settingsRes && settingsRes.status === 'success' && settingsRes.data) ? settingsRes.data : {};
 
         const headerNameEl = document.getElementById('cf-header-name');
-        if (headerNameEl) headerNameEl.innerText = (settings.nama_koperasi || settings.name || 'KKMP CILILITAN').toUpperCase();
+        if (headerNameEl) headerNameEl.innerText = (settings.nama_koperasi || settings.name || 'KOPKAR APP ABADI').toUpperCase();
 
         // A.1 Kas Masuk Operasional (Penjualan Tunai & Non-Tunai)
         let inTunai = 0, inNonTunai = 0;
@@ -2079,7 +2079,7 @@ window.exportArusKasPDF = async () => {
 
     doc.setFontSize(14); doc.setFont(undefined, 'bold');
     doc.setTextColor(15, 23, 42);
-    doc.text((settings.nama_koperasi || settings.name || 'KKMP CILILITAN').toUpperCase(), pw / 2, 14, { align: 'center' });
+    doc.text((settings.nama_koperasi || settings.name || 'KOPKAR APP ABADI').toUpperCase(), pw / 2, 14, { align: 'center' });
     doc.setFontSize(11);
     doc.setTextColor(13, 148, 136);
     doc.text('LAPORAN ARUS KAS (STATEMENT OF CASH FLOWS)', pw / 2, 20, { align: 'center' });

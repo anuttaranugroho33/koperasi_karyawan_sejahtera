@@ -8,7 +8,7 @@ const CATEGORY_COLORS = {
     'Gaji & Upah': '#10b981',
     'Listrik, Air & WiFi': '#3a86ff',
     'Sewa & Maintenance': '#f59e0b',
-    'Pajak & Retribusi': '#ef4444',
+    'Pajak & Retribusi': '#3b82f6',
     'Lain-lain': '#6b7280'
 };
 
@@ -351,7 +351,7 @@ window.exportBebanPDF = () => {
         body: tableRows,
         startY: 35,
         theme: 'striped',
-        headStyles: { fillColor: [220, 53, 69] },
+        headStyles: { fillColor: [30, 58, 138] },
         styles: { fontSize: 9 }
     });
 

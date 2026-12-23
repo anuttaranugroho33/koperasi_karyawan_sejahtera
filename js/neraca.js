@@ -169,12 +169,12 @@ window.exportNeracaPDF = async () => {
 
     doc.setFontSize(10);
     doc.setFont(undefined, 'normal');
-    const addr = settings.alamat || settings.address || 'Koperasi Kelurahan Merah Putih';
+    const addr = settings.alamat || settings.address || 'Koperasi Konsumen Karyawan APP Abadi';
     doc.text(addr, pageWidth / 2, 23, { align: 'center' });
 
     doc.setFontSize(14);
     doc.setFont(undefined, 'bold');
-    doc.setTextColor(220, 53, 69);
+    doc.setTextColor(30, 58, 138);
     doc.text("LAPORAN NERACA KEUANGAN", pageWidth / 2, 33, { align: 'center' });
 
     doc.setFontSize(10);
@@ -182,7 +182,7 @@ window.exportNeracaPDF = async () => {
     doc.setTextColor(100);
     doc.text(`Tahun Buku ${selectedYear} | Per Tanggal: ${new Date().toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'})}`, pageWidth / 2, 38, { align: 'center' });
 
-    doc.setDrawColor(220, 53, 69);
+    doc.setDrawColor(30, 58, 138);
     doc.setLineWidth(0.5);
     doc.line(14, 42, 196, 42);
 
@@ -195,7 +195,7 @@ window.exportNeracaPDF = async () => {
         ],
         startY: startY + 5,
         theme: 'grid',
-        headStyles: {fillColor: [220, 53, 69]},
+        headStyles: {fillColor: [30, 58, 138]},
         columnStyles: {1: {halign: 'right'}}
     });
 

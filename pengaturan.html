@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KKMP Koperasi - Pengaturan Sistem</title>
+    <title>Koperasi Konsumen Karyawan APP Abadi - Pengaturan Sistem</title>
     <!-- Open Graph / WhatsApp / Facebook / Telegram Meta Tags -->
     <meta name="description" content="Konfigurasi Profil Koperasi, Pengguna, dan Backup Database KKMP.">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="KKMP Koperasi Kelurahan Merah Putih">
-    <meta property="og:title" content="KKMP Koperasi - Pengaturan Sistem">
+    <meta property="og:site_name" content="Koperasi Konsumen Karyawan APP Abadi Kelurahan Merah Putih">
+    <meta property="og:title" content="Koperasi Konsumen Karyawan APP Abadi - Pengaturan Sistem">
     <meta property="og:description" content="Konfigurasi Profil Koperasi, Pengguna, dan Backup Database KKMP.">
     <meta property="og:image" content="assets/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="KKMP Koperasi - Pengaturan Sistem">
+    <meta name="twitter:title" content="Koperasi Konsumen Karyawan APP Abadi - Pengaturan Sistem">
     <meta name="twitter:description" content="Konfigurasi Profil Koperasi, Pengguna, dan Backup Database KKMP.">
     <meta name="twitter:image" content="assets/og-image.png">
     <!-- Favicon -->
@@ -30,14 +30,14 @@
 
     <!-- PWA Meta Tags -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#dc3545">
+    <meta name="theme-color" content="#1e3a8a">
     <link rel="apple-touch-icon" href="assets/logo.png">
 
     
 
     <style>
         :root {
-            --kkmp-red: #dc3545;
+            --kkmp-red: #1e3a8a;
             --kkmp-dark: #212529;
             --soft-bg: #f8f9fa;
             --glass-bg: rgba(255, 255, 255, 0.8);
@@ -47,10 +47,10 @@
         .card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08) !important; }
         .glass-header { backdrop-filter: blur(10px); background: var(--glass-bg); border-bottom: 1px solid rgba(255,255,255,0.3); }
         .form-control, .form-select { border-radius: 12px; padding: 12px 18px; border: 1px solid #eee; transition: all 0.3s; }
-        .form-control:focus { box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.1); border-color: var(--kkmp-red); }
+        .form-control:focus { box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.1); border-color: var(--kkmp-red); }
         .btn-pill { border-radius: 50px; padding: 12px 28px; font-weight: 700; letter-spacing: 0.5px; transition: all 0.3s; }
-        .btn-pill:hover { transform: scale(1.02); box-shadow: 0 8px 20px rgba(220, 53, 69, 0.3); }
-        .section-tag { width: 40px; height: 6px; border-radius: 10px; background: var(--kkmp-red); margin-right: 15px; box-shadow: 0 2px 10px rgba(220, 53, 69, 0.3); }
+        .btn-pill:hover { transform: scale(1.02); box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3); }
+        .section-tag { width: 40px; height: 6px; border-radius: 10px; background: var(--kkmp-red); margin-right: 15px; box-shadow: 0 2px 10px rgba(30, 58, 138, 0.3); }
         .pulse-dot { width: 10px; height: 10px; background: #28a745; border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
         @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(40, 167, 69, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); } }
         .premium-dark-card { background: linear-gradient(145deg, #212529, #343a40); border: 1px solid rgba(255,255,255,0.05); }
@@ -58,8 +58,8 @@
         .audit-table tbody tr { border-bottom: 8px solid var(--soft-bg); background: white; border-radius: 15px; overflow: hidden; transition: background 0.3s; }
         .audit-table tbody tr:hover { background: #fff8f8; }
         .audit-table td { padding: 15px; border: none; }
-        #form-branding .form-control { border: 1px solid rgba(220, 53, 69, 0.20) !important; background-color: #fff9f9 !important; }
-        #form-branding .form-control:focus { border-color: rgba(220, 53, 69, 0.55) !important; background-color: #fff !important; box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.08); }
+        #form-branding .form-control { border: 1px solid rgba(30, 58, 138, 0.20) !important; background-color: #fff9f9 !important; }
+        #form-branding .form-control:focus { border-color: rgba(30, 58, 138, 0.55) !important; background-color: #fff !important; box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.08); }
     </style>
     <style id="flicker-fix">
         body { opacity: 0; animation: pageEnter 0.1s ease-out forwards; }
@@ -72,9 +72,9 @@
     <style id="kkmp-bulletproof-layout">
 /* ===== KKMP BULLETPROOF SIDEBAR & LAYOUT (Gambar 1 Match) ===== */
 :root {
-    --kkmp-red: #dc2626;
-    --kkmp-red-dark: #b91c1c;
-    --kkmp-red-light: #fee2e2;
+    --kkmp-red: #1e3a8a;
+    --kkmp-red-dark: #172554;
+    --kkmp-red-light: #dbeafe;
     --kkmp-dark: #0f172a;
     --kkmp-text: #334155;
     --kkmp-bg: #f8fafc;
@@ -186,7 +186,7 @@ body {
 }
 
 .sidebar .nav-link:hover {
-    background-color: #fef2f2 !important;
+    background-color: #eff6ff !important;
     color: var(--kkmp-red) !important;
 }
 
@@ -197,7 +197,7 @@ body {
 .sidebar .nav-link.active {
     background: var(--kkmp-red) !important;
     color: #ffffff !important;
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3) !important;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3) !important;
 }
 
 .sidebar .nav-link.active i {
@@ -221,7 +221,7 @@ body {
     letter-spacing: 0.5px !important;
     font-size: 0.88rem !important;
     width: 100% !important;
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25) !important;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25) !important;
 }
 
 .sidebar-footer .btn-danger:hover {
@@ -365,7 +365,7 @@ body {
 
             <div class="col-lg-8">
                 <!-- Card: Branding Settings -->
-                <div class="card h-100 border-0 shadow-sm overflow-hidden" style="border: 1px solid rgba(220, 53, 69, 0.15) !important;">
+                <div class="card h-100 border-0 shadow-sm overflow-hidden" style="border: 1px solid rgba(30, 58, 138, 0.15) !important;">
                     <div class="card-body p-4 p-lg-5">
                         <div class="d-flex align-items-center mb-5">
                             <div class="bg-danger bg-opacity-10 p-3 rounded-4 me-4 text-danger">
@@ -443,7 +443,7 @@ body {
 
             <div class="col-lg-4">
                 <!-- Card: Payment Settings (Beside Branding) -->
-                <div class="card h-100 border-0 shadow-sm border-top border-danger border-5" style="border: 1px solid rgba(220, 53, 69, 0.15) !important; border-top: 5px solid #dc3545 !important;">
+                <div class="card h-100 border-0 shadow-sm border-top border-danger border-5" style="border: 1px solid rgba(30, 58, 138, 0.15) !important; border-top: 5px solid #1e3a8a !important;">
                     <div class="card-body p-4">
                         <div class="d-flex align-items-center mb-4">
                             <div class="bg-danger bg-opacity-10 p-3 rounded-4 me-3 text-danger">
@@ -483,7 +483,7 @@ body {
 
             <div class="col-12 mt-4">
                 <!-- Card: Portal Mandiri (Banner Full-Width Vibrant Red) -->
-                <div class="card border-0 shadow-lg overflow-hidden position-relative" style="background: linear-gradient(135deg, #dc3545, #ff4d5a); min-height: auto; border-radius: 24px;">
+                <div class="card border-0 shadow-lg overflow-hidden position-relative" style="background: linear-gradient(135deg, #1e3a8a, #ff4d5a); min-height: auto; border-radius: 24px;">
                     <div class="position-absolute end-0 top-0 h-100 w-50 bg-white" style="opacity: 0.1; filter: blur(80px); border-radius: 50%; pointer-events: none;"></div>
                     <div class="card-body p-4 p-md-4 text-white">
                         <div class="row align-items-center">

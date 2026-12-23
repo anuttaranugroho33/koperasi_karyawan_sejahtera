@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KKMP Koperasi - Cek Saldo Anggota</title>
+    <title>Koperasi Konsumen Karyawan APP Abadi - Cek Saldo Anggota</title>
     <!-- Open Graph / WhatsApp / Facebook / Telegram Meta Tags -->
     <meta name="description" content="Portal Mandiri Anggota KKMP: Cek Simpanan Pokok, Wajib, Sukarela & Poin Belanja secara real-time.">
     <meta property="og:type" content="website">
@@ -40,7 +40,7 @@
     <link rel="stylesheet" href="css/member-card.css?v=1.1">
     <style>
         :root {
-            --kkmp-red: #e63946;
+            --kkmp-red: #1e3a8a;
             --kkmp-dark: #1d3557;
             --kkmp-blue: #457b9d;
         }
@@ -52,7 +52,7 @@
         }
 
         .bg-kkmp {
-            background: linear-gradient(135deg, var(--kkmp-red), #b91c1c);
+            background: linear-gradient(135deg, var(--kkmp-red), #172554);
         }
 
         .card-auth {
@@ -75,7 +75,7 @@
         }
 
         .btn-kkmp:hover {
-            background-color: #c1121f;
+            background-color: #172554;
             transform: translateY(-2px);
             color: white;
         }
@@ -98,7 +98,7 @@
 
     <!-- PWA Meta Tags -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#dc3545">
+    <meta name="theme-color" content="#1e3a8a">
     <link rel="apple-touch-icon" href="assets/logo.png">
 
 </head>
@@ -432,9 +432,9 @@
                                 <div class="card-content d-flex flex-column align-items-center text-center p-3">
                                     <img src="assets/logo.png" alt="Logo" class="card-logo-standard mb-1"
                                         style="height: 48px;">
-                                    <h6 class="card-coop-name fw-bold text-danger mb-0" id="card-coop-name" style="font-size: 0.95rem;">KKMP CILILITAN</h6>
+                                    <h6 class="card-coop-name fw-bold text-danger mb-0" id="card-coop-name" style="font-size: 0.95rem;">KOPKAR APP ABADI</h6>
                                     <p class="x-small text-muted mb-2 text-uppercase fw-600" id="card-coop-sub"
-                                        style="font-size: 0.58rem; letter-spacing: 0.5px;">Koperasi Kelurahan Merah Putih</p>
+                                        style="font-size: 0.58rem; letter-spacing: 0.5px;">Koperasi Konsumen Karyawan APP Abadi</p>
 
                                     <div class="member-photo-placeholder mb-2">
                                         <div class="photo-box bg-light border-dashed rounded-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 95px;">
@@ -465,9 +465,9 @@
                                     <img src="assets/logo.png" alt="Logo" class="card-logo-white mb-3"
                                         style="height: 80px; filter: brightness(0) invert(1);">
                                     <h4 class="fw-bold mb-1">KKMP DIGITAL CARD</h4>
-                                    <p class="small opacity-75" id="card-back-sub">KKMP Koperasi Kelurahan Merah Putih</p>
+                                    <p class="small opacity-75" id="card-back-sub">Koperasi Konsumen Karyawan APP Abadi Kelurahan Merah Putih</p>
                                     <div class="mt-auto pt-4 border-top border-white border-opacity-25 w-100">
-                                        <p class="x-small mb-0">Kartu ini adalah kartu identitas resmi anggota Koperasi Kelurahan Merah Putih.</p>
+                                        <p class="x-small mb-0">Kartu ini adalah kartu identitas resmi anggota Koperasi Konsumen Karyawan APP Abadi.</p>
                                     </div>
                                 </div>
                             </div>
@@ -674,7 +674,7 @@
             doc.rect(0, 0, w, h, 'F');
 
             // Red diagonal strips
-            doc.setFillColor(220, 53, 69);
+            doc.setFillColor(30, 58, 138);
             doc.triangle(0, 0, w, 0, w, 15, 'F');
             doc.triangle(0, 0, w, 15, 0, 25, 'F');
             
@@ -686,7 +686,7 @@
                 doc.addImage('assets/logo.png', 'PNG', w/2 - 9, 5, 18, 14, undefined, 'FAST');
             } catch (e) {}
 
-            doc.setTextColor(220, 53, 69);
+            doc.setTextColor(30, 58, 138);
             doc.setFontSize(8);
             doc.setFont("Helvetica", "bold");
             doc.text((coopName || formattedTenantName).toUpperCase(), w/2, 22, { align: 'center', maxWidth: 45 });
@@ -1254,7 +1254,7 @@
                 return `${idx + 1}. *${it.nama}*\n   ${it.qty} x ${formatRupiah(it.harga)} = ${formatRupiah(subtotal)}`;
             }).join('\n');
 
-            const tenantName = (formattedTenantName || 'KKMP CILILITAN').toUpperCase();
+            const tenantName = (formattedTenantName || 'KOPKAR APP ABADI').toUpperCase();
 
             let msg = `*🛒 PESANAN ONLINE - TOKO ${tenantName}*\n`;
             msg += `----------------------------------------\n`;
@@ -1625,7 +1625,7 @@
                         <i class="fab fa-whatsapp fa-2x me-3"></i>
                         <div>
                             <h5 class="modal-title fw-bold mb-0">Keranjang Belanja & Pesan WhatsApp</h5>
-                            <small class="opacity-75" id="checkout-coop-subtitle">Toko Koperasi Kelurahan Merah Putih</small>
+                            <small class="opacity-75" id="checkout-coop-subtitle">Toko Koperasi Konsumen Karyawan APP Abadi</small>
                         </div>
                     </div>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>

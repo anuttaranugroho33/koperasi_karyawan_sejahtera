@@ -36,21 +36,50 @@ const API = window.API_BASE_URL || '/api';
         .sidebar-brand,
         .sidebar-brand i,
         .sidebar-brand .text-danger,
-        .mobile-header .text-danger {
+        .mobile-header .text-danger,
+        .main-content h1 .text-danger,
+        .main-content h2 .text-danger,
+        .main-content h3 .text-danger,
+        .main-content h4 .text-danger,
+        .main-content h5 .text-danger,
+        .main-content .text-danger:not(.badge):not(.alert):not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="void"]):not([onclick*="reject"]) {
             color: #1e3a8a !important;
+        }
+        .bg-danger:not(.badge):not(.alert) {
+            background-color: #1e3a8a !important;
+        }
+        .bg-danger-subtle {
+            background-color: #dbeafe !important;
+        }
+        .border-danger {
+            border-color: #1e3a8a !important;
         }
         .sidebar-footer .btn-danger,
         .btn-action-primary,
-        .main-content .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="reject"]):not([onclick*="void"]) {
+        .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]) {
             background: #1e3a8a !important;
             border-color: #1e3a8a !important;
             color: #ffffff !important;
         }
         .sidebar-footer .btn-danger:hover,
         .btn-action-primary:hover,
-        .main-content .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="reject"]):not([onclick*="void"]):hover {
+        .btn-danger:not(.btn-sm):not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]):hover {
             background: #172554 !important;
             border-color: #172554 !important;
+        }
+        .btn-outline-danger:not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]) {
+            color: #1e3a8a !important;
+            border-color: #1e3a8a !important;
+        }
+        .btn-outline-danger:not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]):hover,
+        .btn-outline-danger:not([onclick*="delete"]):not([onclick*="hapus"]):not([onclick*="reject"]):not([onclick*="void"]).active {
+            background: #1e3a8a !important;
+            border-color: #1e3a8a !important;
+            color: #ffffff !important;
+        }
+        .nav-pills .nav-link.active {
+            background-color: #1e3a8a !important;
+            color: #ffffff !important;
         }
         .btn-pos-amber {
             background: #f59e0b !important;

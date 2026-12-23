@@ -856,7 +856,7 @@ async function generateCardPDF(name, nik, coopName) {
     doc.setFillColor(255, 255, 255);
     doc.rect(0, 0, w, h, 'F');
 
-    doc.setFillColor(220, 53, 69);
+    doc.setFillColor(30, 58, 138);
     doc.triangle(0, 0, w, 0, w, 15, 'F');
     doc.triangle(0, 0, w, 15, 0, 25, 'F');
     

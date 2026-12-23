@@ -359,7 +359,7 @@ window.printLabels = async () => {
                     display: flex; flex-direction: column; justify-content: space-between; background: #fff; 
                     page-break-inside: avoid; box-sizing: border-box; margin-bottom: 5px;
                 }
-                .label-coop-name { font-size: 7pt; font-weight: 800; border-bottom: 1px dashed #ccc; margin-bottom: 2px; color: #dc3545; white-space: nowrap; overflow: hidden; }
+                .label-coop-name { font-size: 7pt; font-weight: 800; border-bottom: 1px dashed #ccc; margin-bottom: 2px; color: #1e3a8a; white-space: nowrap; overflow: hidden; }
                 .label-prod-name { font-size: 9pt; font-weight: 700; height: 2.4em; overflow: hidden; line-height: 1.1; color: #000 !important; margin-bottom: 2px; }
                 .label-price-box { text-align: right; margin: 0; line-height: 1; }
                 .label-price-val { font-size: 18pt; font-weight: 800; color: #000 !important; }

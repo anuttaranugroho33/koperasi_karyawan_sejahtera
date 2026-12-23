@@ -90,7 +90,7 @@ const initDashboard = async () => {
                     if (noLowStock) noLowStock.classList.add('d-none');
                     lowStockItems.forEach(p => {
                         const stockPercent = Math.min(100, (p.stok / 10) * 100);
-                        const progressColor = p.stok <= 2 ? '#ef4444' : (p.stok <= 5 ? '#f59e0b' : '#3b82f6');
+                        const progressColor = p.stok <= 2 ? '#3b82f6' : (p.stok <= 5 ? '#f59e0b' : '#3b82f6');
                         
                         const item = document.createElement('div');
                         item.className = 'modern-list-item d-flex align-items-center mb-2 p-2 rounded-3 bg-light';
